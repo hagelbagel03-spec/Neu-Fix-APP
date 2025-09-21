@@ -10644,6 +10644,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                       value={incidentFormData.location}
                       onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, location: text }))}
                       placeholder="Adresse oder Ort des Vorfalls"
+                      placeholderTextColor={colors.textMuted}
+                      maxLength={200}
+                    />
+                  </View>
                     placeholderTextColor={colors.textMuted}
                     maxLength={200}
                   />
