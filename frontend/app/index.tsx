@@ -2780,11 +2780,35 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         description: incidentFormData.description.trim(),
         status: 'open',
         priority: incidentFormData.priority,
-        location: {
-          // ✅ FIX: Verwende echte GPS-Koordinaten wenn verfügbar
-          lat: incidentFormData.coordinates?.lat || 51.2878,  // Fallback: Schwelm coordinates
-          lng: incidentFormData.coordinates?.lng || 7.3372
-        },
+        location: (() => {
+          // ⚠️ KRITISCH: Prüfe ob echte GPS-Daten vorhanden sind
+          const hasRealGPS = incidentFormData.coordinates?.lat && incidentFormData.coordinates?.lng;
+          
+          if (hasRealGPS) {
+            console.log('✅ Verwende echte GPS-Koordinaten:', incidentFormData.coordinates);
+            return {
+              lat: incidentFormData.coordinates.lat,
+              lng: incidentFormData.coordinates.lng,
+              isRealGPS: true
+            };
+          } else {
+            console.warn('⚠️ KEINE echten GPS-Daten - verwende Fallback für Schwelm!');
+            // Zeige Warnung an User
+            setTimeout(() => {
+              Alert.alert(
+                '⚠️ GPS-Warnung',
+                'Es wurden Standard-Koordinaten verwendet! Für genaue Ortung bitte GPS-Button drücken.',
+                [{ text: 'OK' }]
+              );
+            }, 1000);
+            
+            return {
+              lat: 51.2878,  // Schwelm Stadtzentrum
+              lng: 7.3372,
+              isRealGPS: false
+            };
+          }
+        })(),
         address: incidentFormData.location.trim(),
         images: incidentFormData.photo ? [incidentFormData.photo] : []
       };
