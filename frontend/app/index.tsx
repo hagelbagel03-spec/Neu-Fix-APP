@@ -8743,20 +8743,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       showsVerticalScrollIndicator={false}
     >
-      {/* Modern Header */}
-      <View style={dynamicStyles.homeHeader}>
-        <View style={dynamicStyles.headerContent}>
-          <View style={dynamicStyles.headerLeft}>
-            <Text style={dynamicStyles.welcomeText}>{appConfig.app_name}</Text>
-            <Text style={dynamicStyles.userName}>{appConfig.app_subtitle}</Text>
-            <View style={dynamicStyles.statusBadge}>
-              <View style={[dynamicStyles.statusDot, { backgroundColor: getStatusColor(userStatus) }]} />
-              <Text style={dynamicStyles.userRole}>
-                {user?.role === 'admin' ? 'Administrator' : 'Wächter'} • {userStatus}
-              </Text>
-            </View>
-          </View>
-          <View style={dynamicStyles.headerButtons}>
+      {/* Alter Header entfernt - nutzen jetzt modernen Header oben */}
             {/* Admin Settings Button - Only visible for admins */}
             {user?.role === 'admin' && (
               <TouchableOpacity 
