@@ -16824,12 +16824,9 @@ class MainAppErrorBoundary extends React.Component {
 }
 
 // AppContent component - the main rendering logic
-const AppContent = () => {
+const AppContent = ({ appConfig, setAppConfig }) => {
   const { user, loading } = useAuth();
   const { colors } = useTheme();
-  
-  // App Configuration States
-  const [appConfig, setAppConfig] = useState({
     app_name: 'Stadtwache',
     app_subtitle: 'Polizei Management System',
     app_icon: null,
