@@ -9145,16 +9145,33 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   };
 
   const renderAdminScreen = () => (
-    <View style={dynamicStyles.content}>
-      {/* Modern Admin Header */}
-      <View style={dynamicStyles.header}>
-        <View style={dynamicStyles.headerLeft}>
-          <Text style={dynamicStyles.welcomeText}>⚙️ Admin-Dashboard</Text>
-          <Text style={dynamicStyles.usernameText}>System-Verwaltung</Text>
+    <View style={dynamicStyles.modernScreen}>
+      {/* MODERNER ADMIN HEADER */}
+      <View style={dynamicStyles.modernScreenHeader}>
+        <View style={dynamicStyles.modernScreenHeaderIcon}>
+          <Ionicons name="shield-checkmark" size={32} color={colors.primary} />
         </View>
+        <View style={dynamicStyles.modernScreenHeaderText}>
+          <Text style={dynamicStyles.modernScreenTitle}>Admin-Dashboard</Text>
+          <Text style={dynamicStyles.modernScreenSubtitle}>
+            Systemverwaltung und Konfiguration
+          </Text>
+        </View>
+        <TouchableOpacity 
+          style={[dynamicStyles.modernScreenAction, { backgroundColor: colors.success }]}
+          onPress={() => {
+            Alert.alert('ℹ️ Hilfe', 'Admin-Dashboard für Systemverwaltung, Benutzerverwaltung und App-Konfiguration.');
+          }}
+        >
+          <Ionicons name="help-circle" size={24} color="#FFFFFF" />
+        </TouchableOpacity>
       </View>
 
-      <ScrollView style={dynamicStyles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView 
+        style={dynamicStyles.modernContent}
+        contentContainerStyle={dynamicStyles.modernContentContainer}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Modern Admin Cards */}
         <View style={dynamicStyles.statsContainer}>
           <TouchableOpacity 
