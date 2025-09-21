@@ -16764,10 +16764,20 @@ Beispielinhalt:
 
 // Main App Component
 export default function App() {
+  const [globalAppConfig, setGlobalAppConfig] = useState({
+    app_name: "Stadtwache",
+    app_subtitle: "Polizei Management System",
+    organization_name: "Sicherheitsbehörde Schwelm",
+    primary_color: "#1E40AF",
+    success_color: "#10B981",
+    warning_color: "#F59E0B",
+    error_color: "#EF4444"
+  });
+
   return (
-    <ThemeProvider>
+    <ThemeProvider appConfig={globalAppConfig}>
       <AuthProvider>
-        <AppContent />
+        <AppContent appConfig={globalAppConfig} setAppConfig={setGlobalAppConfig} />
       </AuthProvider>
     </ThemeProvider>
   );
