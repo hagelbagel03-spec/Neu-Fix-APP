@@ -9338,8 +9338,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           </TouchableOpacity>
 
         <View style={{ height: 100 }} />
-
-        <View style={{ height: 100 }} />
       </ScrollView>
     </View>
   );
