@@ -8743,70 +8743,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       showsVerticalScrollIndicator={false}
     >
-      {/* Alter Header entfernt - nutzen jetzt modernen Header oben */}
-            {/* Admin Settings Button - Only visible for admins */}
-            {user?.role === 'admin' && (
-              <TouchableOpacity 
-                style={[dynamicStyles.headerButton, { 
-                  backgroundColor: colors.primary,
-                  marginRight: 8,
-                  shadowColor: colors.shadow,
-                  shadowOffset: { width: 0, height: 2 },
-                  shadowOpacity: 0.25,
-                  shadowRadius: 4,
-                  elevation: 4,
-                }]} 
-                onPress={() => setShowAdminDashboardModal(true)}
-                accessible={true}
-                accessibilityLabel="Admin-Dashboard öffnen"
-              >
-                <Ionicons 
-                  name="settings" 
-                  size={22} 
-                  color="#FFFFFF" 
-                />
-              </TouchableOpacity>
-            )}
-            
-            {/* Theme Toggle Button */}
-            <TouchableOpacity 
-              style={[dynamicStyles.headerButton, dynamicStyles.themeToggleButton]} 
-              onPress={toggleTheme}
-              accessible={true}
-              accessibilityLabel={isDarkMode ? "Hell-Modus aktivieren" : "Dunkel-Modus aktivieren"}
-            >
-              <Ionicons 
-                name={isDarkMode ? "sunny" : "moon"} 
-                size={20} 
-                color={colors.accent} 
-              />
-            </TouchableOpacity>
-            
-            {/* SOS Button */}
-            <TouchableOpacity 
-              style={[dynamicStyles.headerButton, dynamicStyles.sosHeaderButton]} 
-              onPress={() => setShowSOSModal(true)}
-              accessible={true}
-              accessibilityLabel="SOS Notruf"
-            >
-              <Ionicons name="warning" size={20} color="#FFFFFF" />
-              <Text style={dynamicStyles.sosButtonText}>SOS</Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity style={dynamicStyles.headerButton} onPress={logout}>
-              <Ionicons name="log-out-outline" size={20} color="#FFFFFF" />
-            </TouchableOpacity>
-            <TouchableOpacity 
-              style={dynamicStyles.headerButton} 
-              onPress={() => setShowProfileModal(true)}
-              accessible={true}
-              accessibilityLabel="Profil bearbeiten"
-            >
-              <Ionicons name="person-circle" size={24} color="#FFFFFF" />
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
+      {/* Alter Header entfernt - nutzen jetzt den modernen Header oben */}
 
       {/* Professional Stats Dashboard */}
       <View style={dynamicStyles.statsContainer}>
