@@ -13848,7 +13848,7 @@ Beispielinhalt:
                       </Text>
                     </View>
                   ) : (
-                    pendingVacations.map((vacation, index) => (
+                    pendingVacations.slice(0, 3).map((vacation, index) => (
                       <View key={vacation.id || index}>
                         <View>
                           <Text style={dynamicStyles.shiftModernInputLabel}>{vacation.user_name}</Text>
