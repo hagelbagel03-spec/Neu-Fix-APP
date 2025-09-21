@@ -16828,13 +16828,6 @@ class MainAppErrorBoundary extends React.Component {
 const AppContent = ({ appConfig, setAppConfig }) => {
   const { user, loading } = useAuth();
   const { colors } = useTheme();
-    app_name: 'Stadtwache',
-    app_subtitle: 'Polizei Management System',
-    app_icon: null,
-    organization_name: 'Sicherheitsbehörde Schwelm',
-    primary_color: '#2196F3',
-    secondary_color: '#FF9800'
-  });
 
   // Load app configuration
   const loadAppConfig = async () => {
