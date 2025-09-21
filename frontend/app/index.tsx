@@ -10792,23 +10792,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   </>
                 )}
               </TouchableOpacity>
-
-              <View style={dynamicStyles.modernFormCard}>
-                <TouchableOpacity 
-                  style={[dynamicStyles.modernSubmitButton, { 
-                    backgroundColor: (!incidentFormData.title || !incidentFormData.description) ? colors.textMuted : colors.primary 
-                  }]}
-                  onPress={submitIncident}
-                  disabled={!incidentFormData.title || !incidentFormData.description}
-                >
-                  <Ionicons name="checkmark-circle" size={24} color="#FFFFFF" style={{ marginRight: 12 }} />
-                  <Text style={dynamicStyles.modernSubmitButtonText}>Vorfall Melden</Text>
-                </TouchableOpacity>
-                
-                <Text style={dynamicStyles.modernSubmitNote}>
-                  💡 Alle mit * markierten Felder sind Pflichtfelder
-                </Text>
-              </View>
+              
+              <Text style={dynamicStyles.submitNote}>
+                💡 Alle mit * markierten Felder sind Pflichtfelder.
+              </Text>
+            </View>
             </ScrollView>
           </View>
         );
