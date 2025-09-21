@@ -78,13 +78,14 @@ const ThemeProvider = ({ children, appConfig }) => {
   };
 
   const getColors = (isDarkMode) => ({
-    primary: '#1E40AF',
-    primaryLight: '#3B82F6',
-    secondary: '#059669',
-    accent: '#F59E0B',
-    success: '#10B981',
-    warning: '#F59E0B',
-    error: '#EF4444',
+    // 🎨 DYNAMISCHE FARBEN aus Admin-Konfiguration
+    primary: appConfig?.primary_color || '#1E40AF',
+    primaryLight: appConfig?.primary_color || '#3B82F6', 
+    secondary: appConfig?.success_color || '#059669',
+    accent: appConfig?.warning_color || '#F59E0B',
+    success: appConfig?.success_color || '#10B981',
+    warning: appConfig?.warning_color || '#F59E0B',
+    error: appConfig?.error_color || '#EF4444',
     background: isDarkMode ? '#0F172A' : '#F8FAFC',
     surface: isDarkMode ? '#1E293B' : '#FFFFFF',
     card: isDarkMode ? '#334155' : '#FFFFFF',
