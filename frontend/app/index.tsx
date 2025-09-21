@@ -49,7 +49,7 @@ const useTheme = () => {
   return context;
 };
 
-const ThemeProvider = ({ children }) => {
+const ThemeProvider = ({ children, appConfig }) => {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
