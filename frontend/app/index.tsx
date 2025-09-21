@@ -3710,35 +3710,46 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const useCurrentLocationForIncident = async () => {
     console.log('📍 GPS-Button wurde geklickt - starte Standortabfrage...');
     
+    // Zeige Loading-Feedback
+    Alert.alert('📍 GPS', 'Ermittele aktuelle Position...');
+    
     try {
       const location = await getCurrentLocation();
       if (location) {
-        const locationString = `📍 GPS: ${location.lat.toFixed(6)}, ${location.lng.toFixed(6)}`;
+        const locationString = `📍 ECHTE GPS-Daten: ${location.lat.toFixed(6)}, ${location.lng.toFixed(6)}`;
         
-        // ✅ FIX: Update incident form with location text AND coordinates for map
+        // ✅ KRITISCH: Setze echte GPS-Koordinaten
         setIncidentFormData(prev => ({
           ...prev,
           location: locationString,
-          // ✅ NEU: Koordinaten für Karte speichern
+          // ✅ ECHTE GPS-Koordinaten für Submit
           coordinates: {
             lat: location.lat,
-            lng: location.lng
+            lng: location.lng,
+            accuracy: location.accuracy,
+            isRealGPS: true
           }
         }));
         
-        console.log('✅ Standort für Vorfall gesetzt:', locationString);
-        console.log('🗺️ Koordinaten für Karte gespeichert:', location);
+        console.log('✅ ECHTE GPS-Daten für Vorfall gesetzt:', locationString);
+        console.log('🗺️ Echte Koordinaten für Karte gespeichert:', location);
         
         Alert.alert(
-          '📍 Standort erfasst', 
-          `GPS-Koordinaten wurden automatisch eingetragen und sind nun auf der Karte sichtbar.\n\nKoordinaten: ${location.lat.toFixed(6)}, ${location.lng.toFixed(6)}`
+          '✅ Echte GPS-Daten erfasst!', 
+          `Ihre aktuelle Position wurde präzise ermittelt:\n\n📍 Lat: ${location.lat.toFixed(6)}\n📍 Lng: ${location.lng.toFixed(6)}\n🎯 Genauigkeit: ${location.accuracy?.toFixed(0)}m\n\n✅ Diese echten Koordinaten werden gesendet!`
+        );
+      } else {
+        // Kein GPS verfügbar
+        Alert.alert(
+          '⚠️ GPS nicht verfügbar',
+          'Echte GPS-Koordinaten konnten nicht ermittelt werden.\n\n❗ Es werden Standard-Koordinaten für Schwelm verwendet.\n\nFür genaue Ortung bitte GPS aktivieren und erneut versuchen.'
         );
       }
     } catch (error) {
       console.error('❌ Fehler bei GPS-Standortermittlung:', error);
       Alert.alert(
         '❌ GPS-Fehler',
-        'Standort konnte nicht ermittelt werden. Bitte geben Sie die Adresse manuell ein.'
+        'GPS-Standort konnte nicht ermittelt werden.\n\n❗ Es werden Standard-Koordinaten verwendet.\n\nBitte GPS aktivieren oder Adresse manuell eingeben.'
       );
     }
   };
