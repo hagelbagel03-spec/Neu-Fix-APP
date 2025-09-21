@@ -8160,6 +8160,95 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernContentContainer: {
       padding: 16,
     },
+    
+    // Modern Form Styles
+    modernFormCard: {
+      backgroundColor: colors.surface,
+      borderRadius: 20,
+      padding: 24,
+      marginBottom: 20,
+      elevation: 4,
+      shadowColor: '#000000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 8,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    modernFormHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 24,
+    },
+    modernFormIcon: {
+      width: 56,
+      height: 56,
+      borderRadius: 28,
+      backgroundColor: colors.background,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 16,
+      borderWidth: 2,
+      borderColor: colors.border,
+    },
+    modernFormTitle: {
+      fontSize: 20,
+      fontWeight: '700',
+      color: colors.text,
+      marginBottom: 4,
+    },
+    modernFormSubtitle: {
+      fontSize: 14,
+      color: colors.textMuted,
+      fontWeight: '500',
+    },
+    modernInputGroup: {
+      marginBottom: 24,
+    },
+    modernInputLabel: {
+      fontSize: 16,
+      fontWeight: '700',
+      color: colors.text,
+      marginBottom: 12,
+    },
+    modernInputContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.background,
+      borderWidth: 2,
+      borderColor: colors.border,
+      borderRadius: 16,
+      paddingHorizontal: 16,
+      paddingVertical: 4,
+    },
+    modernInputIcon: {
+      marginRight: 12,
+    },
+    modernInput: {
+      flex: 1,
+      fontSize: 16,
+      color: colors.text,
+      paddingVertical: 16,
+      fontWeight: '500',
+    },
+    modernTextAreaContainer: {
+      alignItems: 'flex-start',
+      paddingVertical: 12,
+    },
+    modernTextArea: {
+      height: 100,
+      textAlignVertical: 'top',
+    },
+    modernInputHint: {
+      fontSize: 13,
+      color: colors.textMuted,
+      marginTop: 8,
+      fontWeight: '500',
+    },
+    modernLocationContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
     modernButtonIcon: {
       width: isSmallScreen ? 44 : 48,
       height: isSmallScreen ? 44 : 48,
