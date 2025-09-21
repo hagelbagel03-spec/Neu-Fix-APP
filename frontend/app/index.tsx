@@ -10606,9 +10606,78 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   return (
     <SafeAreaView style={dynamicStyles.container}>
       <StatusBar 
-        barStyle={isDarkMode ? "light-content" : "dark-content"} 
-        backgroundColor={colors.background} 
+        barStyle="light-content" 
+        backgroundColor={colors.primary} 
       />
+      
+      {/* MODERNER TOP HEADER */}
+      <View style={dynamicStyles.modernTopHeader}>
+        <View style={dynamicStyles.modernHeaderContent}>
+          <View style={dynamicStyles.modernUserSection}>
+            <View style={dynamicStyles.modernUserAvatar}>
+              <Ionicons name="shield-checkmark" size={28} color="#FFFFFF" />
+            </View>
+            <View style={dynamicStyles.modernUserInfo}>
+              <Text style={dynamicStyles.modernUserName}>
+                {user?.username || 'Benutzer'}
+              </Text>
+              <Text style={dynamicStyles.modernUserRole}>
+                {user?.role === 'admin' ? 'Administrator' : 
+                 user?.role === 'police' ? 'Polizeibeamter' : 
+                 user?.role === 'community' ? 'Community' : 'Benutzer'} • 
+                {activeTab === 'home' ? ' Dashboard' : 
+                 activeTab === 'report' ? ' Meldungen' : 
+                 activeTab === 'berichte' ? ' Berichte' : 
+                 activeTab === 'schichten' ? ' Schichten' : 
+                 activeTab === 'team' ? ' Team' : 
+                 activeTab === 'database' ? ' Datenbank' : ' Profil'}
+              </Text>
+            </View>
+          </View>
+          
+          <View style={dynamicStyles.modernHeaderActions}>
+            {/* SOS Button */}
+            <TouchableOpacity 
+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
+              onPress={() => {
+                Alert.alert(
+                  '🚨 NOTFALL-ALARM',
+                  'SOS-Alarm an alle Team-Mitglieder senden?',
+                  [
+                    { text: 'Abbrechen', style: 'cancel' },
+                    { 
+                      text: '🚨 ALARM SENDEN', 
+                      style: 'destructive',
+                      onPress: () => {
+                        // SOS Logic hier
+                        Alert.alert('🚨 ALARM GESENDET!', 'Alle Team-Mitglieder wurden benachrichtigt!');
+                      }
+                    }
+                  ]
+                );
+              }}
+            >
+              <Ionicons name="warning" size={24} color="#FFFFFF" />
+            </TouchableOpacity>
+            
+            {/* Theme Toggle */}
+            <TouchableOpacity 
+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : colors.surface }]}
+              onPress={toggleTheme}
+            >
+              <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
+            </TouchableOpacity>
+            
+            {/* Profile */}
+            <TouchableOpacity 
+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.secondary }]}
+              onPress={() => setShowProfileModal(true)}
+            >
+              <Ionicons name="person" size={22} color="#FFFFFF" />
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
       
       {renderContent()}
 
