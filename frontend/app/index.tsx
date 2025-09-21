@@ -5358,7 +5358,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       opacity: 0.8,
     },
 
-    // Modern Tab Bar
+    // Modern Professional Tab Bar
     tabBar: {
       flexDirection: 'row',
       backgroundColor: colors.surface,
@@ -5368,18 +5368,20 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderTopColor: colors.border,
       elevation: 12,
       shadowColor: '#000000',
-      shadowOffset: { width: 0, height: -4 },
+      shadowOffset: { width: 0, height: -6 },
       shadowOpacity: 0.15,
       shadowRadius: 12,
       paddingBottom: 20,
+      borderTopLeftRadius: 20,
+      borderTopRightRadius: 20,
     },
     tabItem: {
       flex: 1,
       alignItems: 'center',
-      paddingVertical: 16,
+      paddingVertical: 18,
       paddingHorizontal: 12,
-      borderRadius: 20,
-      marginHorizontal: 4,
+      borderRadius: 24,
+      marginHorizontal: 2,
     },
     tabItemActive: {
       backgroundColor: colors.primary,
@@ -5387,13 +5389,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.3,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 6,
     },
     tabLabel: {
       fontSize: 12,
       fontWeight: '700',
       color: colors.textMuted,
-      marginTop: 6,
+      marginTop: 8,
       textAlign: 'center',
     },
     tabLabelActive: {
