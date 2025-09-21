@@ -10943,20 +10943,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             {/* SOS Button */}
             <TouchableOpacity 
               style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
-              onPress={() => {
-                Alert.alert(
-                  '🚨 NOTFALL-ALARM',
-                  'SOS-Alarm an alle Team-Mitglieder senden?',
-                  [
-                    { text: 'Abbrechen', style: 'cancel' },
-                    { 
-                      text: '🚨 ALARM SENDEN', 
-                      style: 'destructive',
-                      onPress: sendSOSAlarm
-                    }
-                  ]
-                );
-              }}
+              onPress={() => setShowSOSModal(true)}
             >
               <Ionicons name="warning" size={24} color="#FFFFFF" />
             </TouchableOpacity>
