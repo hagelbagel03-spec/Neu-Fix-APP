@@ -484,7 +484,7 @@ const LoginScreen = ({ appConfig }) => {
         <View style={dynamicStyles.header}>
           <View style={dynamicStyles.logoContainer}>
             <View style={dynamicStyles.logoCircle}>
-              <Ionicons name="shield-checkmark" size={50} color="#FFFFFF" />
+              <Ionicons name="shield-checkmark" size={56} color="#FFFFFF" />
             </View>
           </View>
           <Text style={dynamicStyles.title}>{appConfig.app_name}</Text>
