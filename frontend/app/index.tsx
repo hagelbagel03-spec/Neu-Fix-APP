@@ -10865,7 +10865,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     </Text>
                   </View>
                 ) : (
-                  myVacations.map(vacation => (
+                  myVacations.slice(0, 3).map(vacation => (
                     <View key={vacation.id} style={dynamicStyles.shiftModernVacationCard}>
                       <View>
                         <View style={dynamicStyles.shiftModernInputContainer}>
