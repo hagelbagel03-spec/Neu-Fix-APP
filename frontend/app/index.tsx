@@ -10381,14 +10381,31 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       case 'home': return renderHomeScreen();
       case 'messages': return renderChatScreen();
       case 'report': return (
-        <View style={dynamicStyles.content}>
-          <View style={dynamicStyles.header}>
-            <Text style={dynamicStyles.title}>📝 Vorfall melden</Text>
-            <Text style={dynamicStyles.subtitle}>Neuen Sicherheitsvorfall erfassen</Text>
+        <View style={dynamicStyles.modernScreen}>
+          {/* MODERNER SCREEN HEADER */}
+          <View style={dynamicStyles.modernScreenHeader}>
+            <View style={dynamicStyles.modernScreenHeaderIcon}>
+              <Ionicons name="alert-circle" size={32} color={colors.error} />
+            </View>
+            <View style={dynamicStyles.modernScreenHeaderText}>
+              <Text style={dynamicStyles.modernScreenTitle}>Vorfall Melden</Text>
+              <Text style={dynamicStyles.modernScreenSubtitle}>
+                Neuen Sicherheitsvorfall schnell erfassen
+              </Text>
+            </View>
+            <TouchableOpacity 
+              style={[dynamicStyles.modernScreenAction, { backgroundColor: colors.primary }]}
+              onPress={() => {
+                Alert.alert('ℹ️ Hilfe', 'Füllen Sie alle Felder aus und senden Sie den Vorfall ab. Ihr GPS-Standort wird automatisch erfasst.');
+              }}
+            >
+              <Ionicons name="help-circle" size={24} color="#FFFFFF" />
+            </TouchableOpacity>
           </View>
 
           <ScrollView 
-            style={dynamicStyles.content}
+            style={dynamicStyles.modernContent}
+            contentContainerStyle={dynamicStyles.modernContentContainer}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
