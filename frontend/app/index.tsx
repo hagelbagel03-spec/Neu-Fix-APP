@@ -9337,40 +9337,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
           </TouchableOpacity>
 
-          <TouchableOpacity 
-            style={[dynamicStyles.adminActionButton, { backgroundColor: colors.warning }]}
-            onPress={() => {
-              Alert.alert(
-                '🔄 System-Neustart',
-                'System neu starten? Dies kann einige Sekunden dauern.',
-                [
-                  { text: 'Abbrechen', style: 'cancel' },
-                  { text: 'Neustart', onPress: () => window.location.reload() }
-                ]
-              );
-            }}
-          >
-            <Ionicons name="refresh" size={20} color="#FFFFFF" />
-            <Text style={dynamicStyles.adminActionButtonText}>System neu starten</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* System Information */}
-        <View style={dynamicStyles.card}>
-          <Text style={dynamicStyles.cardTitle}>ℹ️ System-Information</Text>
-          <View style={dynamicStyles.configItem}>
-            <Text style={dynamicStyles.configLabel}>Aktueller Benutzer:</Text>
-            <Text style={dynamicStyles.configValue}>{user?.username} ({user?.role})</Text>
-          </View>
-          <View style={dynamicStyles.configItem}>
-            <Text style={dynamicStyles.configLabel}>Version:</Text>
-            <Text style={dynamicStyles.configValue}>v1.0.0</Text>
-          </View>
-          <View style={dynamicStyles.configItem}>
-            <Text style={dynamicStyles.configLabel}>Backend:</Text>
-            <Text style={dynamicStyles.configValue}>Online ✅</Text>
-          </View>
-        </View>
+        <View style={{ height: 100 }} />
 
         <View style={{ height: 100 }} />
       </ScrollView>
