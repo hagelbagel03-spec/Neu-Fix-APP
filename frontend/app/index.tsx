@@ -10715,10 +10715,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     { 
                       text: '🚨 ALARM SENDEN', 
                       style: 'destructive',
-                      onPress: () => {
-                        // SOS Logic hier
-                        Alert.alert('🚨 ALARM GESENDET!', 'Alle Team-Mitglieder wurden benachrichtigt!');
-                      }
+                      onPress: sendSOSAlarm
                     }
                   ]
                 );
