@@ -10477,47 +10477,84 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <View style={dynamicStyles.formContainer}>
-              <View style={dynamicStyles.formGroup}>
-                <Text style={dynamicStyles.formLabel}>
-                  🚨 Vorfall-Titel *
-                </Text>
-                <TextInput
-                  style={dynamicStyles.formInput}
-                  value={incidentFormData.title}
-                  onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, title: text }))}
-                  placeholder="Kurze Beschreibung des Vorfalls"
-                  placeholderTextColor={colors.textMuted}
-                  maxLength={100}
-                />
+            {/* MODERNE FORM CARDS */}
+            <View style={dynamicStyles.modernFormCard}>
+              <View style={dynamicStyles.modernFormHeader}>
+                <View style={dynamicStyles.modernFormIcon}>
+                  <Ionicons name="alert-circle" size={28} color={colors.error} />
+                </View>
+                <View>
+                  <Text style={dynamicStyles.modernFormTitle}>Vorfall Details</Text>
+                  <Text style={dynamicStyles.modernFormSubtitle}>Grundinformationen erfassen</Text>
+                </View>
               </View>
-
-              <View style={dynamicStyles.formGroup}>
-                <Text style={dynamicStyles.formLabel}>
-                  📝 Beschreibung *
+              
+              <View style={dynamicStyles.modernInputGroup}>
+                <Text style={dynamicStyles.modernInputLabel}>
+                  Vorfall-Titel *
                 </Text>
-                <TextInput
-                  style={[dynamicStyles.formInput, dynamicStyles.textArea]}
-                  value={incidentFormData.description}
-                  onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, description: text }))}
-                  placeholder="Detaillierte Beschreibung des Vorfalls"
-                  placeholderTextColor={colors.textMuted}
-                  multiline
-                  numberOfLines={4}
-                  maxLength={500}
-                />
-              </View>
-
-              <View style={dynamicStyles.formGroup}>
-                <Text style={dynamicStyles.formLabel}>
-                  📍 Standort *
-                </Text>
-                <View style={dynamicStyles.locationInputContainer}>
+                <View style={dynamicStyles.modernInputContainer}>
+                  <Ionicons name="document-text" size={20} color={colors.primary} style={dynamicStyles.modernInputIcon} />
                   <TextInput
-                    style={[dynamicStyles.formInput, { flex: 1, marginRight: 8 }]}
-                    value={incidentFormData.location}
-                    onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, location: text }))}
-                    placeholder="Adresse oder Ort des Vorfalls"
+                    style={dynamicStyles.modernInput}
+                    value={incidentFormData.title}
+                    onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, title: text }))}
+                    placeholder="Kurze Beschreibung des Vorfalls"
+                    placeholderTextColor={colors.textMuted}
+                    maxLength={100}
+                  />
+                </View>
+                <Text style={dynamicStyles.modernInputHint}>
+                  {incidentFormData.title.length}/100 Zeichen
+                </Text>
+              </View>
+
+              <View style={dynamicStyles.modernInputGroup}>
+                <Text style={dynamicStyles.modernInputLabel}>
+                  Beschreibung *
+                </Text>
+                <View style={[dynamicStyles.modernInputContainer, dynamicStyles.modernTextAreaContainer]}>
+                  <Ionicons name="chatbubble-ellipses" size={20} color={colors.primary} style={dynamicStyles.modernInputIcon} />
+                  <TextInput
+                    style={[dynamicStyles.modernInput, dynamicStyles.modernTextArea]}
+                    value={incidentFormData.description}
+                    onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, description: text }))}
+                    placeholder="Detaillierte Beschreibung des Vorfalls..."
+                    placeholderTextColor={colors.textMuted}
+                    multiline
+                    numberOfLines={4}
+                    maxLength={500}
+                  />
+                </View>
+                <Text style={dynamicStyles.modernInputHint}>
+                  {incidentFormData.description.length}/500 Zeichen
+                </Text>
+              </View>
+            </View>
+
+            <View style={dynamicStyles.modernFormCard}>
+              <View style={dynamicStyles.modernFormHeader}>
+                <View style={dynamicStyles.modernFormIcon}>
+                  <Ionicons name="location" size={28} color={colors.accent} />
+                </View>
+                <View>
+                  <Text style={dynamicStyles.modernFormTitle}>Standort & Priorität</Text>
+                  <Text style={dynamicStyles.modernFormSubtitle}>Ort und Dringlichkeit festlegen</Text>
+                </View>
+              </View>
+              
+              <View style={dynamicStyles.modernInputGroup}>
+                <Text style={dynamicStyles.modernInputLabel}>
+                  Standort *
+                </Text>
+                <View style={dynamicStyles.modernLocationContainer}>
+                  <View style={[dynamicStyles.modernInputContainer, { flex: 1, marginRight: 12 }]}>
+                    <Ionicons name="location" size={20} color={colors.primary} style={dynamicStyles.modernInputIcon} />
+                    <TextInput
+                      style={dynamicStyles.modernInput}
+                      value={incidentFormData.location}
+                      onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, location: text }))}
+                      placeholder="Adresse oder Ort des Vorfalls"
                     placeholderTextColor={colors.textMuted}
                     maxLength={200}
                   />
