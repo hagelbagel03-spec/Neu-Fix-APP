@@ -6529,17 +6529,32 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernHeaderContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      marginBottom: 16,
+      marginBottom: 20,
+      paddingHorizontal: 20,
+      paddingVertical: 16,
+      backgroundColor: colors.surface,
+      borderRadius: 16,
+      marginHorizontal: 16,
+      marginTop: 16,
+      shadowColor: '#000000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 8,
+      elevation: 4,
+      borderWidth: 1,
+      borderColor: colors.border,
     },
     
     headerIconContainer: {
-      width: 48,
-      height: 48,
-      borderRadius: 24,
+      width: 56,
+      height: 56,
+      borderRadius: 28,
       backgroundColor: colors.primary + '15',
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 16,
+      borderWidth: 2,
+      borderColor: colors.primary + '20',
     },
     
     headerTextContainer: {
@@ -6547,16 +6562,18 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     
     modernTitle: {
-      fontSize: 24,
-      fontWeight: '700',
+      fontSize: 26,
+      fontWeight: '800',
       color: colors.text,
-      marginBottom: 4,
+      marginBottom: 6,
+      letterSpacing: -0.5,
     },
     
     modernSubtitle: {
-      fontSize: 14,
+      fontSize: 15,
       color: colors.textMuted,
-      lineHeight: 20,
+      lineHeight: 22,
+      fontWeight: '500',
     },
 
     // Modern Chat Design Styles
