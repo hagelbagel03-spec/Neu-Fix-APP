@@ -10999,6 +10999,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               </TouchableOpacity>
             )}
             
+            {/* Profil */}
+            <TouchableOpacity 
+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.secondary }]}
+              onPress={() => setShowProfileModal(true)}
+            >
+              <Ionicons name="person" size={22} color="#FFFFFF" />
+            </TouchableOpacity>
+            
             {/* Logout */}
             <TouchableOpacity 
               style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
