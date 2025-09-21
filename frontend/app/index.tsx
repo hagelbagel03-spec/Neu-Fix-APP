@@ -11005,12 +11005,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             {user?.role === 'admin' && (
               <TouchableOpacity 
                 style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.accent }]}
-                onPress={() => {
-                  Alert.alert('⚙️ Admin-Bereich', 'Admin-Einstellungen öffnen?', [
-                    { text: 'Abbrechen', style: 'cancel' },
-                    { text: 'Öffnen', onPress: () => setActiveTab('admin') }
-                  ]);
-                }}
+                onPress={() => setShowAdminDashboardModal(true)}
               >
                 <Ionicons name="settings" size={22} color="#FFFFFF" />
               </TouchableOpacity>
