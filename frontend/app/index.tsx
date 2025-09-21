@@ -2780,35 +2780,18 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         description: incidentFormData.description.trim(),
         status: 'open',
         priority: incidentFormData.priority,
-        location: (() => {
-          // ⚠️ KRITISCH: Prüfe ob echte GPS-Daten vorhanden sind
-          const hasRealGPS = incidentFormData.coordinates?.lat && incidentFormData.coordinates?.lng;
-          
-          if (hasRealGPS) {
-            console.log('✅ Verwende echte GPS-Koordinaten:', incidentFormData.coordinates);
-            return {
-              lat: incidentFormData.coordinates.lat,
-              lng: incidentFormData.coordinates.lng,
-              isRealGPS: true
-            };
-          } else {
-            console.warn('⚠️ KEINE echten GPS-Daten - verwende Fallback für Schwelm!');
-            // Zeige Warnung an User
-            setTimeout(() => {
-              Alert.alert(
-                '⚠️ GPS-Warnung',
-                'Es wurden Standard-Koordinaten verwendet! Für genaue Ortung bitte GPS-Button drücken.',
-                [{ text: 'OK' }]
-              );
-            }, 1000);
-            
-            return {
-              lat: 51.2878,  // Schwelm Stadtzentrum
-              lng: 7.3372,
-              isRealGPS: false
-            };
-          }
-        })(),
+        location: incidentFormData.coordinates ? {
+          lat: incidentFormData.coordinates.lat,
+          lng: incidentFormData.coordinates.lng,
+          accuracy: incidentFormData.coordinates.accuracy,
+          isRealGPS: true
+        } : {
+          // NUR wenn kein GPS - dann NULL senden, NICHT Standard-Koordinaten!
+          lat: null,
+          lng: null,
+          isRealGPS: false,
+          error: 'GPS nicht verfügbar - manuelle Adresse erforderlich'
+        },
         address: incidentFormData.location.trim(),
         images: incidentFormData.photo ? [incidentFormData.photo] : []
       };
