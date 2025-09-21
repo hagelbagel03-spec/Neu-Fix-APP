@@ -3778,6 +3778,73 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontWeight: '600',
     },
     
+    // Modern Top Header Styles
+    modernTopHeader: {
+      backgroundColor: colors.primary,
+      paddingHorizontal: 20,
+      paddingTop: 12,
+      paddingBottom: 16,
+      borderBottomLeftRadius: 20,
+      borderBottomRightRadius: 20,
+      elevation: 8,
+      shadowColor: '#000000',
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.3,
+      shadowRadius: 8,
+    },
+    modernHeaderContent: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+    modernUserSection: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flex: 1,
+    },
+    modernUserAvatar: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      backgroundColor: 'rgba(255, 255, 255, 0.2)',
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+      borderWidth: 2,
+      borderColor: 'rgba(255, 255, 255, 0.3)',
+    },
+    modernUserInfo: {
+      flex: 1,
+    },
+    modernUserName: {
+      fontSize: 18,
+      fontWeight: '700',
+      color: '#FFFFFF',
+      marginBottom: 2,
+    },
+    modernUserRole: {
+      fontSize: 13,
+      color: 'rgba(255, 255, 255, 0.85)',
+      fontWeight: '500',
+    },
+    modernHeaderActions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    modernHeaderButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      elevation: 4,
+      shadowColor: '#000000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.25,
+      shadowRadius: 4,
+    },
+    
     // User Selection Styles
     userSelectionContainer: {
       maxHeight: 400,
