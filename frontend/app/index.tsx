@@ -9353,7 +9353,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             <Ionicons name="refresh" size={20} color="#FFFFFF" />
             <Text style={dynamicStyles.adminActionButtonText}>System neu starten</Text>
           </TouchableOpacity>
-        </TouchableOpacity>
+        </View>
 
         {/* System Information */}
         <View style={dynamicStyles.card}>
