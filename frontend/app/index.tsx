@@ -16458,7 +16458,7 @@ Beispielinhalt:
                       </Text>
                     </View>
                   ) : (
-                    pendingSickLeave.map(sickness => (
+                    pendingSickLeave.slice(0, 3).map(sickness => (
                       <View key={sickness.id} style={[dynamicStyles.shiftModernVacationCard, {
                         borderLeftColor: colors.error,
                         borderLeftWidth: 4
