@@ -11745,6 +11745,146 @@ Beispielinhalt:
                   </View>
                 </View>
 
+                {/* FARB-MANAGEMENT-SYSTEM */}
+                <View style={dynamicStyles.formGroup}>
+                  <Text style={dynamicStyles.formLabel}>🎨 Farb-Management</Text>
+                  <Text style={dynamicStyles.formSubLabel}>Button-Farben für alle Benutzer konfigurieren</Text>
+                  
+                  {/* Primary Color */}
+                  <View style={dynamicStyles.colorSection}>
+                    <Text style={dynamicStyles.colorLabel}>🔵 Hauptfarbe (Primary)</Text>
+                    <View style={dynamicStyles.colorGrid}>
+                      {[
+                        { name: 'Polizei-Blau', value: '#1E40AF' },
+                        { name: 'Königsblau', value: '#3B82F6' },
+                        { name: 'Navy', value: '#1E293B' },
+                        { name: 'Slate', value: '#475569' }
+                      ].map((color) => (
+                        <TouchableOpacity
+                          key={color.value}
+                          style={[
+                            dynamicStyles.colorButton,
+                            { 
+                              backgroundColor: color.value,
+                              borderWidth: appConfig.primary_color === color.value ? 3 : 1,
+                              borderColor: '#FFFFFF'
+                            }
+                          ]}
+                          onPress={() => setAppConfig(prev => ({ ...prev, primary_color: color.value }))}
+                        >
+                          {appConfig.primary_color === color.value && (
+                            <Ionicons name="checkmark" size={16} color="#FFFFFF" />
+                          )}
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+
+                  {/* Success Color */}
+                  <View style={dynamicStyles.colorSection}>
+                    <Text style={dynamicStyles.colorLabel}>🟢 Erfolg-Farbe (Success)</Text>
+                    <View style={dynamicStyles.colorGrid}>
+                      {[
+                        { name: 'Smaragd', value: '#10B981' },
+                        { name: 'Grün', value: '#059669' },
+                        { name: 'Waldgrün', value: '#047857' },
+                        { name: 'Teal', value: '#0D9488' }
+                      ].map((color) => (
+                        <TouchableOpacity
+                          key={color.value}
+                          style={[
+                            dynamicStyles.colorButton,
+                            { 
+                              backgroundColor: color.value,
+                              borderWidth: appConfig.success_color === color.value ? 3 : 1,
+                              borderColor: '#FFFFFF'
+                            }
+                          ]}
+                          onPress={() => setAppConfig(prev => ({ ...prev, success_color: color.value }))}
+                        >
+                          {appConfig.success_color === color.value && (
+                            <Ionicons name="checkmark" size={16} color="#FFFFFF" />
+                          )}
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+
+                  {/* Warning Color */}
+                  <View style={dynamicStyles.colorSection}>
+                    <Text style={dynamicStyles.colorLabel}>🟠 Warnung-Farbe (Warning)</Text>
+                    <View style={dynamicStyles.colorGrid}>
+                      {[
+                        { name: 'Amber', value: '#F59E0B' },
+                        { name: 'Orange', value: '#EA580C' },
+                        { name: 'Gelb', value: '#EAB308' },
+                        { name: 'Gold', value: '#D97706' }
+                      ].map((color) => (
+                        <TouchableOpacity
+                          key={color.value}
+                          style={[
+                            dynamicStyles.colorButton,
+                            { 
+                              backgroundColor: color.value,
+                              borderWidth: appConfig.warning_color === color.value ? 3 : 1,
+                              borderColor: '#FFFFFF'
+                            }
+                          ]}
+                          onPress={() => setAppConfig(prev => ({ ...prev, warning_color: color.value }))}
+                        >
+                          {appConfig.warning_color === color.value && (
+                            <Ionicons name="checkmark" size={16} color="#FFFFFF" />
+                          )}
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+
+                  {/* Error Color */}
+                  <View style={dynamicStyles.colorSection}>
+                    <Text style={dynamicStyles.colorLabel}>🔴 Fehler-Farbe (Error)</Text>
+                    <View style={dynamicStyles.colorGrid}>
+                      {[
+                        { name: 'Rot', value: '#EF4444' },
+                        { name: 'Kardinal', value: '#DC2626' },
+                        { name: 'Kirschrot', value: '#B91C1C' },
+                        { name: 'Rose', value: '#F43F5E' }
+                      ].map((color) => (
+                        <TouchableOpacity
+                          key={color.value}
+                          style={[
+                            dynamicStyles.colorButton,
+                            { 
+                              backgroundColor: color.value,
+                              borderWidth: appConfig.error_color === color.value ? 3 : 1,
+                              borderColor: '#FFFFFF'
+                            }
+                          ]}
+                          onPress={() => setAppConfig(prev => ({ ...prev, error_color: color.value }))}
+                        >
+                          {appConfig.error_color === color.value && (
+                            <Ionicons name="checkmark" size={16} color="#FFFFFF" />
+                          )}
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+
+                  <TouchableOpacity 
+                    style={[dynamicStyles.colorApplyButton, { backgroundColor: appConfig.primary_color || colors.primary }]}
+                    onPress={() => {
+                      Alert.alert(
+                        '🎨 Farben anwenden',
+                        'Die neuen Farben werden für alle Benutzer übernommen!',
+                        [{ text: 'OK', onPress: () => window.location.reload() }]
+                      );
+                    }}
+                  >
+                    <Ionicons name="color-palette" size={20} color="#FFFFFF" />
+                    <Text style={dynamicStyles.colorApplyButtonText}>Farben anwenden</Text>
+                  </TouchableOpacity>
+                </View>
+
                 {/* App Icon Upload */}
                 <View style={dynamicStyles.formGroup}>
                   <Text style={dynamicStyles.formLabel}>🎨 App-Icon</Text>
