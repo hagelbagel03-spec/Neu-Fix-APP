@@ -10648,9 +10648,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                       maxLength={200}
                     />
                   </View>
-                    placeholderTextColor={colors.textMuted}
-                    maxLength={200}
-                  />
                   <TouchableOpacity 
                     style={dynamicStyles.gpsButton}
                     onPress={useCurrentLocationForIncident}
