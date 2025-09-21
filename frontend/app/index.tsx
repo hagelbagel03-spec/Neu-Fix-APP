@@ -11045,12 +11045,40 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
             </TouchableOpacity>
             
-            {/* Profile */}
+            {/* Admin Settings - Nur für Admins */}
+            {user?.role === 'admin' && (
+              <TouchableOpacity 
+                style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.accent }]}
+                onPress={() => {
+                  Alert.alert('⚙️ Admin-Bereich', 'Admin-Einstellungen öffnen?', [
+                    { text: 'Abbrechen', style: 'cancel' },
+                    { text: 'Öffnen', onPress: () => setActiveTab('admin') }
+                  ]);
+                }}
+              >
+                <Ionicons name="settings" size={22} color="#FFFFFF" />
+              </TouchableOpacity>
+            )}
+            
+            {/* Logout */}
             <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.secondary }]}
-              onPress={() => setShowProfileModal(true)}
+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
+              onPress={() => {
+                Alert.alert(
+                  'Abmelden',
+                  'Möchten Sie sich wirklich abmelden?',
+                  [
+                    { text: 'Abbrechen', style: 'cancel' },
+                    { 
+                      text: 'Abmelden', 
+                      style: 'destructive',
+                      onPress: logout
+                    }
+                  ]
+                );
+              }}
             >
-              <Ionicons name="person" size={22} color="#FFFFFF" />
+              <Ionicons name="log-out" size={22} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
         </View>
