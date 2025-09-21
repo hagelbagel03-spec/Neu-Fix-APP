@@ -1,610 +1,572 @@
+diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+index f80f735..29bab1e 100644
+--- a/frontend/app/index.tsx
++++ b/frontend/app/index.tsx
+@@ -9337,41 +9337,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+             <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
+           </TouchableOpacity>
+ 
+-          <TouchableOpacity 
+-            style={[dynamicStyles.adminActionButton, { backgroundColor: colors.warning }]}
+-            onPress={() => {
+-              Alert.alert(
+-                '🔄 System-Neustart',
+-                'System neu starten? Dies kann einige Sekunden dauern.',
+-                [
+-                  { text: 'Abbrechen', style: 'cancel' },
+-                  { text: 'Neustart', onPress: () => window.location.reload() }
+-                ]
+-              );
+-            }}
+-          >
+-            <Ionicons name="refresh" size={20} color="#FFFFFF" />
+-            <Text style={dynamicStyles.adminActionButtonText}>System neu starten</Text>
+-          </TouchableOpacity>
+-        </View>
+-
+-        {/* System Information */}
+-        <View style={dynamicStyles.card}>
+-          <Text style={dynamicStyles.cardTitle}>ℹ️ System-Information</Text>
+-          <View style={dynamicStyles.configItem}>
+-            <Text style={dynamicStyles.configLabel}>Aktueller Benutzer:</Text>
+-            <Text style={dynamicStyles.configValue}>{user?.username} ({user?.role})</Text>
+-          </View>
+-          <View style={dynamicStyles.configItem}>
+-            <Text style={dynamicStyles.configLabel}>Version:</Text>
+-            <Text style={dynamicStyles.configValue}>v1.0.0</Text>
+-          </View>
+-          <View style={dynamicStyles.configItem}>
+-            <Text style={dynamicStyles.configLabel}>Backend:</Text>
+-            <Text style={dynamicStyles.configValue}>Online ✅</Text>
+-          </View>
+-        </View>
+-
+         <View style={{ height: 100 }} />
+       </ScrollView>
+     </View>
 diff --git a/model.patch b/model.patch
-index 44dd194..e69de29 100644
+index 11d392f..e69de29 100644
 --- a/model.patch
 +++ b/model.patch
-@@ -1,775 +0,0 @@
--diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
--index 841f6c0..2f0fe98 100644
----- a/frontend/app/index.tsx
--+++ b/frontend/app/index.tsx
--@@ -3627,81 +3627,91 @@ const MainApp = ({ appConfig, setAppConfig }) => {
--     setPendingTimeouts([timeout]);
--   };
-- 
---  // Get current location for incident reporting using Expo Location - FIXED
--+  // REPARIERTE GPS-Funktion mit Web + Mobile Support
--   const getCurrentLocation = async () => {
--     console.log('📍 GPS Button geklickt - starte Standortermittlung...');
--+    
--     try {
---      console.log('📍 Bitte um Standort-Berechtigung...');
---      
---      // Request location permission with error handling
---      let permissionResult;
---      try {
---        permissionResult = await Location.requestForegroundPermissionsAsync();
---      } catch (permError) {
---        console.error('❌ Permission request failed:', permError);
---        Alert.alert(
---          '📍 GPS-Fehler', 
---          'Standort-Berechtigung konnte nicht angefragt werden. Bitte Adresse manuell eingeben.',
---          [{ text: 'OK' }]
---        );
---        return null;
--+      // 🔧 FIX: Web-Browser GPS als Fallback
--+      if (Platform.OS === 'web') {
--+        console.log('🌐 Web-Browser erkannt - verwende HTML5 Geolocation');
--+        
--+        return new Promise((resolve, reject) => {
--+          if (!navigator.geolocation) {
--+            Alert.alert(
--+              '❌ GPS nicht verfügbar',
--+              'Ihr Browser unterstützt keine GPS-Lokalisierung. Bitte Adresse manuell eingeben.'
--+            );
--+            reject(new Error('Geolocation not supported'));
--+            return;
--+          }
--+          
--+          navigator.geolocation.getCurrentPosition(
--+            (position) => {
--+              const locationData = {
--+                lat: position.coords.latitude,
--+                lng: position.coords.longitude,
--+                accuracy: position.coords.accuracy
--+              };
--+              console.log('✅ Web-GPS erfolgreich:', locationData);
--+              resolve(locationData);
--+            },
--+            (error) => {
--+              console.error('❌ Web-GPS Fehler:', error);
--+              Alert.alert(
--+                '❌ GPS-Fehler',
--+                'GPS-Standort im Browser konnte nicht ermittelt werden. Bitte aktivieren Sie die Standort-Berechtigung.'
--+              );
--+              reject(error);
--+            },
--+            {
--+              enableHighAccuracy: true,
--+              timeout: 15000,
--+              maximumAge: 60000
--+            }
--+          );
--+        });
--       }
---
--+      
--+      // 📱 Mobile GPS mit expo-location
--+      console.log('📱 Mobile Gerät erkannt - verwende expo-location');
--+      
--+      // Request location permission
--+      const permissionResult = await Location.requestForegroundPermissionsAsync();
--+      
--       if (permissionResult.status !== 'granted') {
--         console.log('❌ Standort-Berechtigung verweigert');
--         Alert.alert(
--           '📍 Berechtigung erforderlich', 
---          'Bitte erlauben Sie der App den Zugriff auf Ihren Standort, um die GPS-Funktion zu nutzen.',
---          [{ text: 'OK' }]
--+          'Bitte erlauben Sie der App den Zugriff auf Ihren Standort, um die GPS-Funktion zu nutzen.'
--         );
--         return null;
--       }
-- 
---      console.log('✅ Standort-Berechtigung erteilt, ermittle Position...');
--+      console.log('✅ Mobile GPS-Berechtigung erteilt, ermittle Position...');
--       
---      // Get current position with timeout and error handling
---      let location;
---      try {
---        location = await Location.getCurrentPositionAsync({
---          accuracy: Location.Accuracy.Balanced, // Changed from High to Balanced
---          timeout: 10000, // Reduced timeout to 10 seconds
---        });
---      } catch (locationError) {
---        console.error('❌ Location fetch failed:', locationError);
---        Alert.alert(
---          '📍 GPS-Fehler', 
---          'Standort konnte nicht ermittelt werden. Bitte versuchen Sie es erneut oder geben Sie die Adresse manuell ein.',
---          [{ text: 'OK' }]
---        );
---        return null;
---      }
--+      // Get current position
--+      const location = await Location.getCurrentPositionAsync({
--+        accuracy: Location.Accuracy.High,
--+        timeout: 15000,
--+      });
-- 
---      console.log('✅ Standort erfolgreich ermittelt:', location);
--+      console.log('✅ Mobile GPS erfolgreich ermittelt:', location);
--       
---      const locationData = {
--+      return {
--         lat: location.coords.latitude,
--         lng: location.coords.longitude,
--         accuracy: location.coords.accuracy
--       };
--       
---      // Update location field safely - REMOVE this line as it conflicts with incident form
---      // The incident form will be updated separately in useCurrentLocationForIncident
---      try {
---        console.log('✅ Location data prepared successfully:', locationData);
---      } catch (updateError) {
---        console.error('❌ Location update failed:', updateError);
---      }
---      
---      return locationData;
---      
--     } catch (error) {
---      console.error('❌ GPS-Fehler (outer catch):', error);
--+      console.error('❌ GPS-Fehler (alle Versuche):', error);
--       
--       Alert.alert(
---        '📍 GPS-Fehler', 
---        'Ein unerwarteter Fehler ist aufgetreten. Bitte Adresse manuell eingeben.',
---        [{ text: 'OK' }]
--+        '❌ GPS-Fehler',
--+        'Standort konnte nicht ermittelt werden. Mögliche Ursachen:\n\n• GPS ist deaktiviert\n• Berechtigung verweigert\n• Kein GPS-Signal\n\nBitte Adresse manuell eingeben.'
--       );
--+      
--       return null;
--     }
--   };
+@@ -1,780 +0,0 @@
 -diff --git a/model.patch b/model.patch
--index e2c36d4..82e966c 100644
+-index 44dd194..e69de29 100644
 ---- a/model.patch
 -+++ b/model.patch
--@@ -1,623 +0,0 @@
+-@@ -1,775 +0,0 @@
 --diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
---index 3372742..d2f62d7 100644
+--index 841f6c0..2f0fe98 100644
 ----- a/frontend/app/index.tsx
 --+++ b/frontend/app/index.tsx
---@@ -10943,20 +10943,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
---             {/* SOS Button */}
---             <TouchableOpacity 
---               style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
----              onPress={() => {
----                Alert.alert(
----                  '🚨 NOTFALL-ALARM',
----                  'SOS-Alarm an alle Team-Mitglieder senden?',
----                  [
----                    { text: 'Abbrechen', style: 'cancel' },
----                    { 
----                      text: '🚨 ALARM SENDEN', 
----                      style: 'destructive',
----                      onPress: sendSOSAlarm
----                    }
----                  ]
----                );
----              }}
---+              onPress={() => setShowSOSModal(true)}
---             >
---               <Ionicons name="warning" size={24} color="#FFFFFF" />
---             </TouchableOpacity>
+--@@ -3627,81 +3627,91 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+--     setPendingTimeouts([timeout]);
+--   };
+-- 
+---  // Get current location for incident reporting using Expo Location - FIXED
+--+  // REPARIERTE GPS-Funktion mit Web + Mobile Support
+--   const getCurrentLocation = async () => {
+--     console.log('📍 GPS Button geklickt - starte Standortermittlung...');
+--+    
+--     try {
+---      console.log('📍 Bitte um Standort-Berechtigung...');
+---      
+---      // Request location permission with error handling
+---      let permissionResult;
+---      try {
+---        permissionResult = await Location.requestForegroundPermissionsAsync();
+---      } catch (permError) {
+---        console.error('❌ Permission request failed:', permError);
+---        Alert.alert(
+---          '📍 GPS-Fehler', 
+---          'Standort-Berechtigung konnte nicht angefragt werden. Bitte Adresse manuell eingeben.',
+---          [{ text: 'OK' }]
+---        );
+---        return null;
+--+      // 🔧 FIX: Web-Browser GPS als Fallback
+--+      if (Platform.OS === 'web') {
+--+        console.log('🌐 Web-Browser erkannt - verwende HTML5 Geolocation');
+--+        
+--+        return new Promise((resolve, reject) => {
+--+          if (!navigator.geolocation) {
+--+            Alert.alert(
+--+              '❌ GPS nicht verfügbar',
+--+              'Ihr Browser unterstützt keine GPS-Lokalisierung. Bitte Adresse manuell eingeben.'
+--+            );
+--+            reject(new Error('Geolocation not supported'));
+--+            return;
+--+          }
+--+          
+--+          navigator.geolocation.getCurrentPosition(
+--+            (position) => {
+--+              const locationData = {
+--+                lat: position.coords.latitude,
+--+                lng: position.coords.longitude,
+--+                accuracy: position.coords.accuracy
+--+              };
+--+              console.log('✅ Web-GPS erfolgreich:', locationData);
+--+              resolve(locationData);
+--+            },
+--+            (error) => {
+--+              console.error('❌ Web-GPS Fehler:', error);
+--+              Alert.alert(
+--+                '❌ GPS-Fehler',
+--+                'GPS-Standort im Browser konnte nicht ermittelt werden. Bitte aktivieren Sie die Standort-Berechtigung.'
+--+              );
+--+              reject(error);
+--+            },
+--+            {
+--+              enableHighAccuracy: true,
+--+              timeout: 15000,
+--+              maximumAge: 60000
+--+            }
+--+          );
+--+        });
+--       }
+---
+--+      
+--+      // 📱 Mobile GPS mit expo-location
+--+      console.log('📱 Mobile Gerät erkannt - verwende expo-location');
+--+      
+--+      // Request location permission
+--+      const permissionResult = await Location.requestForegroundPermissionsAsync();
+--+      
+--       if (permissionResult.status !== 'granted') {
+--         console.log('❌ Standort-Berechtigung verweigert');
+--         Alert.alert(
+--           '📍 Berechtigung erforderlich', 
+---          'Bitte erlauben Sie der App den Zugriff auf Ihren Standort, um die GPS-Funktion zu nutzen.',
+---          [{ text: 'OK' }]
+--+          'Bitte erlauben Sie der App den Zugriff auf Ihren Standort, um die GPS-Funktion zu nutzen.'
+--         );
+--         return null;
+--       }
+-- 
+---      console.log('✅ Standort-Berechtigung erteilt, ermittle Position...');
+--+      console.log('✅ Mobile GPS-Berechtigung erteilt, ermittle Position...');
+--       
+---      // Get current position with timeout and error handling
+---      let location;
+---      try {
+---        location = await Location.getCurrentPositionAsync({
+---          accuracy: Location.Accuracy.Balanced, // Changed from High to Balanced
+---          timeout: 10000, // Reduced timeout to 10 seconds
+---        });
+---      } catch (locationError) {
+---        console.error('❌ Location fetch failed:', locationError);
+---        Alert.alert(
+---          '📍 GPS-Fehler', 
+---          'Standort konnte nicht ermittelt werden. Bitte versuchen Sie es erneut oder geben Sie die Adresse manuell ein.',
+---          [{ text: 'OK' }]
+---        );
+---        return null;
+---      }
+--+      // Get current position
+--+      const location = await Location.getCurrentPositionAsync({
+--+        accuracy: Location.Accuracy.High,
+--+        timeout: 15000,
+--+      });
+-- 
+---      console.log('✅ Standort erfolgreich ermittelt:', location);
+--+      console.log('✅ Mobile GPS erfolgreich ermittelt:', location);
+--       
+---      const locationData = {
+--+      return {
+--         lat: location.coords.latitude,
+--         lng: location.coords.longitude,
+--         accuracy: location.coords.accuracy
+--       };
+--       
+---      // Update location field safely - REMOVE this line as it conflicts with incident form
+---      // The incident form will be updated separately in useCurrentLocationForIncident
+---      try {
+---        console.log('✅ Location data prepared successfully:', locationData);
+---      } catch (updateError) {
+---        console.error('❌ Location update failed:', updateError);
+---      }
+---      
+---      return locationData;
+---      
+--     } catch (error) {
+---      console.error('❌ GPS-Fehler (outer catch):', error);
+--+      console.error('❌ GPS-Fehler (alle Versuche):', error);
+--       
+--       Alert.alert(
+---        '📍 GPS-Fehler', 
+---        'Ein unerwarteter Fehler ist aufgetreten. Bitte Adresse manuell eingeben.',
+---        [{ text: 'OK' }]
+--+        '❌ GPS-Fehler',
+--+        'Standort konnte nicht ermittelt werden. Mögliche Ursachen:\n\n• GPS ist deaktiviert\n• Berechtigung verweigert\n• Kein GPS-Signal\n\nBitte Adresse manuell eingeben.'
+--       );
+--+      
+--       return null;
+--     }
+--   };
 --diff --git a/model.patch b/model.patch
---index ac9910c..e69de29 100644
+--index e2c36d4..82e966c 100644
 ----- a/model.patch
 --+++ b/model.patch
---@@ -1,592 +0,0 @@
+--@@ -1,623 +0,0 @@
 ---diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
----index cced692..3372742 100644
+---index 3372742..d2f62d7 100644
 ------ a/frontend/app/index.tsx
 ---+++ b/frontend/app/index.tsx
----@@ -3833,9 +3833,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
----       gap: 8,
----     },
----     modernHeaderButton: {
-----      width: 40,
-----      height: 40,
-----      borderRadius: 20,
----+      width: isSmallScreen ? 36 : 40,
----+      height: isSmallScreen ? 36 : 40,
----+      borderRadius: isSmallScreen ? 18 : 20,
----       justifyContent: 'center',
----       alignItems: 'center',
----       elevation: 4,
----@@ -3953,9 +3953,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
----       gap: 8,
----     },
----     modernHeaderButton: {
-----      width: 40,
-----      height: 40,
-----      borderRadius: 20,
----+      width: isSmallScreen ? 36 : 40,
----+      height: isSmallScreen ? 36 : 40,
----+      borderRadius: isSmallScreen ? 18 : 20,
----       justifyContent: 'center',
----       alignItems: 'center',
----       elevation: 4,
+---@@ -10943,20 +10943,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+---             {/* SOS Button */}
+---             <TouchableOpacity 
+---               style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
+----              onPress={() => {
+----                Alert.alert(
+----                  '🚨 NOTFALL-ALARM',
+----                  'SOS-Alarm an alle Team-Mitglieder senden?',
+----                  [
+----                    { text: 'Abbrechen', style: 'cancel' },
+----                    { 
+----                      text: '🚨 ALARM SENDEN', 
+----                      style: 'destructive',
+----                      onPress: sendSOSAlarm
+----                    }
+----                  ]
+----                );
+----              }}
+---+              onPress={() => setShowSOSModal(true)}
+---             >
+---               <Ionicons name="warning" size={24} color="#FFFFFF" />
+---             </TouchableOpacity>
 ---diff --git a/model.patch b/model.patch
----index 04d2e79..e69de29 100644
+---index ac9910c..e69de29 100644
 ------ a/model.patch
 ---+++ b/model.patch
----@@ -1,557 +0,0 @@
+---@@ -1,592 +0,0 @@
 ----diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
-----index 4ce7e6c..cced692 100644
+----index cced692..3372742 100644
 ------- a/frontend/app/index.tsx
 ----+++ b/frontend/app/index.tsx
-----@@ -8743,70 +8743,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-----       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-----       showsVerticalScrollIndicator={false}
-----     >
------      {/* Alter Header entfernt - nutzen jetzt modernen Header oben */}
------            {/* Admin Settings Button - Only visible for admins */}
------            {user?.role === 'admin' && (
------              <TouchableOpacity 
------                style={[dynamicStyles.headerButton, { 
------                  backgroundColor: colors.primary,
------                  marginRight: 8,
------                  shadowColor: colors.shadow,
------                  shadowOffset: { width: 0, height: 2 },
------                  shadowOpacity: 0.25,
------                  shadowRadius: 4,
------                  elevation: 4,
------                }]} 
------                onPress={() => setShowAdminDashboardModal(true)}
------                accessible={true}
------                accessibilityLabel="Admin-Dashboard öffnen"
------              >
------                <Ionicons 
------                  name="settings" 
------                  size={22} 
------                  color="#FFFFFF" 
------                />
------              </TouchableOpacity>
------            )}
------            
------            {/* Theme Toggle Button */}
------            <TouchableOpacity 
------              style={[dynamicStyles.headerButton, dynamicStyles.themeToggleButton]} 
------              onPress={toggleTheme}
------              accessible={true}
------              accessibilityLabel={isDarkMode ? "Hell-Modus aktivieren" : "Dunkel-Modus aktivieren"}
------            >
------              <Ionicons 
------                name={isDarkMode ? "sunny" : "moon"} 
------                size={20} 
------                color={colors.accent} 
------              />
------            </TouchableOpacity>
------            
------            {/* SOS Button */}
------            <TouchableOpacity 
------              style={[dynamicStyles.headerButton, dynamicStyles.sosHeaderButton]} 
------              onPress={() => setShowSOSModal(true)}
------              accessible={true}
------              accessibilityLabel="SOS Notruf"
------            >
------              <Ionicons name="warning" size={20} color="#FFFFFF" />
------              <Text style={dynamicStyles.sosButtonText}>SOS</Text>
------            </TouchableOpacity>
------            
------            <TouchableOpacity style={dynamicStyles.headerButton} onPress={logout}>
------              <Ionicons name="log-out-outline" size={20} color="#FFFFFF" />
------            </TouchableOpacity>
------            <TouchableOpacity 
------              style={dynamicStyles.headerButton} 
------              onPress={() => setShowProfileModal(true)}
------              accessible={true}
------              accessibilityLabel="Profil bearbeiten"
------            >
------              <Ionicons name="person-circle" size={24} color="#FFFFFF" />
------            </TouchableOpacity>
------          </View>
------        </View>
------      </View>
-----+      {/* Alter Header entfernt - nutzen jetzt den modernen Header oben */}
----- 
-----       {/* Professional Stats Dashboard */}
-----       <View style={dynamicStyles.statsContainer}>
+----@@ -3833,9 +3833,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+----       gap: 8,
+----     },
+----     modernHeaderButton: {
+-----      width: 40,
+-----      height: 40,
+-----      borderRadius: 20,
+----+      width: isSmallScreen ? 36 : 40,
+----+      height: isSmallScreen ? 36 : 40,
+----+      borderRadius: isSmallScreen ? 18 : 20,
+----       justifyContent: 'center',
+----       alignItems: 'center',
+----       elevation: 4,
+----@@ -3953,9 +3953,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+----       gap: 8,
+----     },
+----     modernHeaderButton: {
+-----      width: 40,
+-----      height: 40,
+-----      borderRadius: 20,
+----+      width: isSmallScreen ? 36 : 40,
+----+      height: isSmallScreen ? 36 : 40,
+----+      borderRadius: isSmallScreen ? 18 : 20,
+----       justifyContent: 'center',
+----       alignItems: 'center',
+----       elevation: 4,
 ----diff --git a/model.patch b/model.patch
-----index b29b988..e69de29 100644
+----index 04d2e79..e69de29 100644
 ------- a/model.patch
 ----+++ b/model.patch
-----@@ -1,476 +0,0 @@
+----@@ -1,557 +0,0 @@
+-----diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+-----index 4ce7e6c..cced692 100644
+-------- a/frontend/app/index.tsx
+-----+++ b/frontend/app/index.tsx
+-----@@ -8743,70 +8743,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-----       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+-----       showsVerticalScrollIndicator={false}
+-----     >
+------      {/* Alter Header entfernt - nutzen jetzt modernen Header oben */}
+------            {/* Admin Settings Button - Only visible for admins */}
+------            {user?.role === 'admin' && (
+------              <TouchableOpacity 
+------                style={[dynamicStyles.headerButton, { 
+------                  backgroundColor: colors.primary,
+------                  marginRight: 8,
+------                  shadowColor: colors.shadow,
+------                  shadowOffset: { width: 0, height: 2 },
+------                  shadowOpacity: 0.25,
+------                  shadowRadius: 4,
+------                  elevation: 4,
+------                }]} 
+------                onPress={() => setShowAdminDashboardModal(true)}
+------                accessible={true}
+------                accessibilityLabel="Admin-Dashboard öffnen"
+------              >
+------                <Ionicons 
+------                  name="settings" 
+------                  size={22} 
+------                  color="#FFFFFF" 
+------                />
+------              </TouchableOpacity>
+------            )}
+------            
+------            {/* Theme Toggle Button */}
+------            <TouchableOpacity 
+------              style={[dynamicStyles.headerButton, dynamicStyles.themeToggleButton]} 
+------              onPress={toggleTheme}
+------              accessible={true}
+------              accessibilityLabel={isDarkMode ? "Hell-Modus aktivieren" : "Dunkel-Modus aktivieren"}
+------            >
+------              <Ionicons 
+------                name={isDarkMode ? "sunny" : "moon"} 
+------                size={20} 
+------                color={colors.accent} 
+------              />
+------            </TouchableOpacity>
+------            
+------            {/* SOS Button */}
+------            <TouchableOpacity 
+------              style={[dynamicStyles.headerButton, dynamicStyles.sosHeaderButton]} 
+------              onPress={() => setShowSOSModal(true)}
+------              accessible={true}
+------              accessibilityLabel="SOS Notruf"
+------            >
+------              <Ionicons name="warning" size={20} color="#FFFFFF" />
+------              <Text style={dynamicStyles.sosButtonText}>SOS</Text>
+------            </TouchableOpacity>
+------            
+------            <TouchableOpacity style={dynamicStyles.headerButton} onPress={logout}>
+------              <Ionicons name="log-out-outline" size={20} color="#FFFFFF" />
+------            </TouchableOpacity>
+------            <TouchableOpacity 
+------              style={dynamicStyles.headerButton} 
+------              onPress={() => setShowProfileModal(true)}
+------              accessible={true}
+------              accessibilityLabel="Profil bearbeiten"
+------            >
+------              <Ionicons name="person-circle" size={24} color="#FFFFFF" />
+------            </TouchableOpacity>
+------          </View>
+------        </View>
+------      </View>
+-----+      {/* Alter Header entfernt - nutzen jetzt den modernen Header oben */}
+----- 
+-----       {/* Professional Stats Dashboard */}
+-----       <View style={dynamicStyles.statsContainer}>
 -----diff --git a/model.patch b/model.patch
------index 899ea70..e69de29 100644
+-----index b29b988..e69de29 100644
 -------- a/model.patch
 -----+++ b/model.patch
------@@ -1,471 +0,0 @@
-------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
-------index 6b04d27..e8def26 100644
---------- a/frontend/app/index.tsx
-------+++ b/frontend/app/index.tsx
-------@@ -5375,27 +5375,27 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-------       elevation: 12,
-------       shadowColor: '#000000',
-------       shadowOffset: { width: 0, height: -6 },
--------      shadowOpacity: 0.15,
--------      shadowRadius: 12,
--------      paddingBottom: 20,
--------      borderTopLeftRadius: 20,
--------      borderTopRightRadius: 20,
-------+      shadowOpacity: 0.2,
-------+      shadowRadius: 16,
-------+      paddingBottom: 24,
-------+      borderTopLeftRadius: 24,
-------+      borderTopRightRadius: 24,
-------     },
-------     tabItem: {
-------       flex: 1,
-------       alignItems: 'center',
-------       paddingVertical: 18,
-------       paddingHorizontal: 12,
--------      borderRadius: 24,
-------+      borderRadius: 28,
-------       marginHorizontal: 2,
-------     },
-------     tabItemActive: {
-------       backgroundColor: colors.primary,
-------       shadowColor: colors.primary,
--------      shadowOffset: { width: 0, height: 4 },
--------      shadowOpacity: 0.3,
--------      shadowRadius: 8,
--------      elevation: 6,
-------+      shadowOffset: { width: 0, height: 6 },
-------+      shadowOpacity: 0.4,
-------+      shadowRadius: 12,
-------+      elevation: 8,
-------     },
-------     tabLabel: {
-------       fontSize: 12,
-------@@ -5403,6 +5403,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-------       color: colors.textMuted,
-------       marginTop: 8,
-------       textAlign: 'center',
-------+      letterSpacing: 0.3,
-------     },
-------     tabLabelActive: {
-------       color: '#FFFFFF',
+-----@@ -1,476 +0,0 @@
 ------diff --git a/model.patch b/model.patch
-------index 46117d1..e69de29 100644
+------index 899ea70..e69de29 100644
 --------- a/model.patch
 ------+++ b/model.patch
-------@@ -1,416 +0,0 @@
--------diff --git a/frontend/app/index_working.tsx b/frontend/app/index_working.tsx
--------index b038cf8..ea102af 100644
----------- a/frontend/app/index_working.tsx
--------+++ b/frontend/app/index_working.tsx
--------@@ -487,7 +487,7 @@ const LoginScreen = ({ appConfig }) => {
--------         <View style={dynamicStyles.header}>
--------           <View style={dynamicStyles.logoContainer}>
--------             <View style={dynamicStyles.logoCircle}>
---------              <Ionicons name="shield-checkmark" size={50} color="#FFFFFF" />
--------+              <Ionicons name="shield-checkmark" size={64} color="#FFFFFF" />
--------             </View>
--------           </View>
--------           <Text style={dynamicStyles.title}>{appConfig.app_name}</Text>
+------@@ -1,471 +0,0 @@
+-------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+-------index 6b04d27..e8def26 100644
+---------- a/frontend/app/index.tsx
+-------+++ b/frontend/app/index.tsx
+-------@@ -5375,27 +5375,27 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-------       elevation: 12,
+-------       shadowColor: '#000000',
+-------       shadowOffset: { width: 0, height: -6 },
+--------      shadowOpacity: 0.15,
+--------      shadowRadius: 12,
+--------      paddingBottom: 20,
+--------      borderTopLeftRadius: 20,
+--------      borderTopRightRadius: 20,
+-------+      shadowOpacity: 0.2,
+-------+      shadowRadius: 16,
+-------+      paddingBottom: 24,
+-------+      borderTopLeftRadius: 24,
+-------+      borderTopRightRadius: 24,
+-------     },
+-------     tabItem: {
+-------       flex: 1,
+-------       alignItems: 'center',
+-------       paddingVertical: 18,
+-------       paddingHorizontal: 12,
+--------      borderRadius: 24,
+-------+      borderRadius: 28,
+-------       marginHorizontal: 2,
+-------     },
+-------     tabItemActive: {
+-------       backgroundColor: colors.primary,
+-------       shadowColor: colors.primary,
+--------      shadowOffset: { width: 0, height: 4 },
+--------      shadowOpacity: 0.3,
+--------      shadowRadius: 8,
+--------      elevation: 6,
+-------+      shadowOffset: { width: 0, height: 6 },
+-------+      shadowOpacity: 0.4,
+-------+      shadowRadius: 12,
+-------+      elevation: 8,
+-------     },
+-------     tabLabel: {
+-------       fontSize: 12,
+-------@@ -5403,6 +5403,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-------       color: colors.textMuted,
+-------       marginTop: 8,
+-------       textAlign: 'center',
+-------+      letterSpacing: 0.3,
+-------     },
+-------     tabLabelActive: {
+-------       color: '#FFFFFF',
 -------diff --git a/model.patch b/model.patch
--------index 1491338..e69de29 100644
+-------index 46117d1..e69de29 100644
 ---------- a/model.patch
 -------+++ b/model.patch
--------@@ -1,398 +0,0 @@
+-------@@ -1,416 +0,0 @@
+--------diff --git a/frontend/app/index_working.tsx b/frontend/app/index_working.tsx
+--------index b038cf8..ea102af 100644
+----------- a/frontend/app/index_working.tsx
+--------+++ b/frontend/app/index_working.tsx
+--------@@ -487,7 +487,7 @@ const LoginScreen = ({ appConfig }) => {
+--------         <View style={dynamicStyles.header}>
+--------           <View style={dynamicStyles.logoContainer}>
+--------             <View style={dynamicStyles.logoCircle}>
+---------              <Ionicons name="shield-checkmark" size={50} color="#FFFFFF" />
+--------+              <Ionicons name="shield-checkmark" size={64} color="#FFFFFF" />
+--------             </View>
+--------           </View>
+--------           <Text style={dynamicStyles.title}>{appConfig.app_name}</Text>
 --------diff --git a/model.patch b/model.patch
---------index b668253..e69de29 100644
+--------index 1491338..e69de29 100644
 ----------- a/model.patch
 --------+++ b/model.patch
---------@@ -1,393 +0,0 @@
+--------@@ -1,398 +0,0 @@
 ---------diff --git a/model.patch b/model.patch
----------index 88c4f36..e69de29 100644
+---------index b668253..e69de29 100644
 ------------ a/model.patch
 ---------+++ b/model.patch
----------@@ -1,388 +0,0 @@
-----------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
-----------index 1f44134..17ddb4f 100644
-------------- a/frontend/app/index.tsx
-----------+++ b/frontend/app/index.tsx
-----------@@ -5358,7 +5358,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-----------       opacity: 0.8,
-----------     },
----------- 
------------    // Modern Tab Bar
-----------+    // Modern Professional Tab Bar
-----------     tabBar: {
-----------       flexDirection: 'row',
-----------       backgroundColor: colors.surface,
-----------@@ -5368,18 +5368,20 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-----------       borderTopColor: colors.border,
-----------       elevation: 12,
-----------       shadowColor: '#000000',
------------      shadowOffset: { width: 0, height: -4 },
-----------+      shadowOffset: { width: 0, height: -6 },
-----------       shadowOpacity: 0.15,
-----------       shadowRadius: 12,
-----------       paddingBottom: 20,
-----------+      borderTopLeftRadius: 20,
-----------+      borderTopRightRadius: 20,
-----------     },
-----------     tabItem: {
-----------       flex: 1,
-----------       alignItems: 'center',
------------      paddingVertical: 16,
-----------+      paddingVertical: 18,
-----------       paddingHorizontal: 12,
------------      borderRadius: 20,
------------      marginHorizontal: 4,
-----------+      borderRadius: 24,
-----------+      marginHorizontal: 2,
-----------     },
-----------     tabItemActive: {
-----------       backgroundColor: colors.primary,
-----------@@ -5387,13 +5389,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-----------       shadowOffset: { width: 0, height: 4 },
-----------       shadowOpacity: 0.3,
-----------       shadowRadius: 8,
------------      elevation: 4,
-----------+      elevation: 6,
-----------     },
-----------     tabLabel: {
-----------       fontSize: 12,
-----------       fontWeight: '700',
-----------       color: colors.textMuted,
------------      marginTop: 6,
-----------+      marginTop: 8,
-----------       textAlign: 'center',
-----------     },
-----------     tabLabelActive: {
+---------@@ -1,393 +0,0 @@
 ----------diff --git a/model.patch b/model.patch
-----------index 76455a9..e69de29 100644
+----------index 88c4f36..e69de29 100644
 ------------- a/model.patch
 ----------+++ b/model.patch
-----------@@ -1,329 +0,0 @@
+----------@@ -1,388 +0,0 @@
+-----------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+-----------index 1f44134..17ddb4f 100644
+-------------- a/frontend/app/index.tsx
+-----------+++ b/frontend/app/index.tsx
+-----------@@ -5358,7 +5358,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-----------       opacity: 0.8,
+-----------     },
+----------- 
+------------    // Modern Tab Bar
+-----------+    // Modern Professional Tab Bar
+-----------     tabBar: {
+-----------       flexDirection: 'row',
+-----------       backgroundColor: colors.surface,
+-----------@@ -5368,18 +5368,20 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-----------       borderTopColor: colors.border,
+-----------       elevation: 12,
+-----------       shadowColor: '#000000',
+------------      shadowOffset: { width: 0, height: -4 },
+-----------+      shadowOffset: { width: 0, height: -6 },
+-----------       shadowOpacity: 0.15,
+-----------       shadowRadius: 12,
+-----------       paddingBottom: 20,
+-----------+      borderTopLeftRadius: 20,
+-----------+      borderTopRightRadius: 20,
+-----------     },
+-----------     tabItem: {
+-----------       flex: 1,
+-----------       alignItems: 'center',
+------------      paddingVertical: 16,
+-----------+      paddingVertical: 18,
+-----------       paddingHorizontal: 12,
+------------      borderRadius: 20,
+------------      marginHorizontal: 4,
+-----------+      borderRadius: 24,
+-----------+      marginHorizontal: 2,
+-----------     },
+-----------     tabItemActive: {
+-----------       backgroundColor: colors.primary,
+-----------@@ -5387,13 +5389,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-----------       shadowOffset: { width: 0, height: 4 },
+-----------       shadowOpacity: 0.3,
+-----------       shadowRadius: 8,
+------------      elevation: 4,
+-----------+      elevation: 6,
+-----------     },
+-----------     tabLabel: {
+-----------       fontSize: 12,
+-----------       fontWeight: '700',
+-----------       color: colors.textMuted,
+------------      marginTop: 6,
+-----------+      marginTop: 8,
+-----------       textAlign: 'center',
+-----------     },
+-----------     tabLabelActive: {
 -----------diff --git a/model.patch b/model.patch
------------index b5c3151..e69de29 100644
+-----------index 76455a9..e69de29 100644
 -------------- a/model.patch
 -----------+++ b/model.patch
------------@@ -1,324 +0,0 @@
-------------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
-------------index 19dc95b..e26cc45 100644
---------------- a/frontend/app/index.tsx
-------------+++ b/frontend/app/index.tsx
-------------@@ -8092,6 +8092,74 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-------------       shadowRadius: 4,
-------------       elevation: 4,
-------------     },
-------------+    
-------------+    // Modern Screen Styles
-------------+    modernScreen: {
-------------+      flex: 1,
-------------+      backgroundColor: colors.background,
-------------+    },
-------------+    modernScreenHeader: {
-------------+      flexDirection: 'row',
-------------+      alignItems: 'center',
-------------+      backgroundColor: colors.surface,
-------------+      marginHorizontal: 16,
-------------+      marginTop: 16,
-------------+      marginBottom: 8,
-------------+      padding: 20,
-------------+      borderRadius: 20,
-------------+      elevation: 4,
-------------+      shadowColor: '#000000',
-------------+      shadowOffset: { width: 0, height: 2 },
-------------+      shadowOpacity: 0.1,
-------------+      shadowRadius: 8,
-------------+      borderWidth: 1,
-------------+      borderColor: colors.border,
-------------+    },
-------------+    modernScreenHeaderIcon: {
-------------+      width: 56,
-------------+      height: 56,
-------------+      borderRadius: 28,
-------------+      backgroundColor: colors.background,
-------------+      justifyContent: 'center',
-------------+      alignItems: 'center',
-------------+      marginRight: 16,
-------------+      borderWidth: 2,
-------------+      borderColor: colors.border,
-------------+    },
-------------+    modernScreenHeaderText: {
-------------+      flex: 1,
-------------+    },
-------------+    modernScreenTitle: {
-------------+      fontSize: 24,
-------------+      fontWeight: '800',
-------------+      color: colors.text,
-------------+      marginBottom: 4,
-------------+      letterSpacing: -0.5,
-------------+    },
-------------+    modernScreenSubtitle: {
-------------+      fontSize: 15,
-------------+      color: colors.textMuted,
-------------+      fontWeight: '500',
-------------+      lineHeight: 22,
-------------+    },
-------------+    modernScreenAction: {
-------------+      width: 48,
-------------+      height: 48,
-------------+      borderRadius: 24,
-------------+      justifyContent: 'center',
-------------+      alignItems: 'center',
-------------+      elevation: 4,
-------------+      shadowColor: '#000000',
-------------+      shadowOffset: { width: 0, height: 2 },
-------------+      shadowOpacity: 0.25,
-------------+      shadowRadius: 4,
-------------+    },
-------------+    modernContent: {
-------------+      flex: 1,
-------------+    },
-------------+    modernContentContainer: {
-------------+      padding: 16,
-------------+    },
-------------     modernButtonIcon: {
-------------       width: isSmallScreen ? 44 : 48,
-------------       height: isSmallScreen ? 44 : 48,
+-----------@@ -1,329 +0,0 @@
 ------------diff --git a/model.patch b/model.patch
-------------index d9d6060..e69de29 100644
+------------index b5c3151..e69de29 100644
 --------------- a/model.patch
 ------------+++ b/model.patch
-------------@@ -1,240 +0,0 @@
+------------@@ -1,324 +0,0 @@
 -------------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
--------------index b940486..a3ea8cd 100644
+-------------index 19dc95b..e26cc45 100644
 ---------------- a/frontend/app/index.tsx
 -------------+++ b/frontend/app/index.tsx
--------------@@ -3897,6 +3897,73 @@ const MainApp = ({ appConfig, setAppConfig }) => {
--------------       alignItems: 'center',
--------------       marginRight: 12,
+-------------@@ -8092,6 +8092,74 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-------------       shadowRadius: 4,
+-------------       elevation: 4,
 -------------     },
 -------------+    
--------------+    // Modern Top Header Styles
--------------+    modernTopHeader: {
--------------+      backgroundColor: colors.primary,
--------------+      paddingHorizontal: 20,
--------------+      paddingTop: 12,
--------------+      paddingBottom: 16,
--------------+      borderBottomLeftRadius: 20,
--------------+      borderBottomRightRadius: 20,
--------------+      elevation: 8,
+-------------+    // Modern Screen Styles
+-------------+    modernScreen: {
+-------------+      flex: 1,
+-------------+      backgroundColor: colors.background,
+-------------+    },
+-------------+    modernScreenHeader: {
+-------------+      flexDirection: 'row',
+-------------+      alignItems: 'center',
+-------------+      backgroundColor: colors.surface,
+-------------+      marginHorizontal: 16,
+-------------+      marginTop: 16,
+-------------+      marginBottom: 8,
+-------------+      padding: 20,
+-------------+      borderRadius: 20,
+-------------+      elevation: 4,
 -------------+      shadowColor: '#000000',
--------------+      shadowOffset: { width: 0, height: 4 },
--------------+      shadowOpacity: 0.3,
+-------------+      shadowOffset: { width: 0, height: 2 },
+-------------+      shadowOpacity: 0.1,
 -------------+      shadowRadius: 8,
+-------------+      borderWidth: 1,
+-------------+      borderColor: colors.border,
 -------------+    },
--------------+    modernHeaderContent: {
--------------+      flexDirection: 'row',
--------------+      justifyContent: 'space-between',
+-------------+    modernScreenHeaderIcon: {
+-------------+      width: 56,
+-------------+      height: 56,
+-------------+      borderRadius: 28,
+-------------+      backgroundColor: colors.background,
+-------------+      justifyContent: 'center',
 -------------+      alignItems: 'center',
+-------------+      marginRight: 16,
+-------------+      borderWidth: 2,
+-------------+      borderColor: colors.border,
 -------------+    },
--------------+    modernUserSection: {
--------------+      flexDirection: 'row',
--------------+      alignItems: 'center',
+-------------+    modernScreenHeaderText: {
 -------------+      flex: 1,
 -------------+    },
--------------+    modernUserAvatar: {
+-------------+    modernScreenTitle: {
+-------------+      fontSize: 24,
+-------------+      fontWeight: '800',
+-------------+      color: colors.text,
+-------------+      marginBottom: 4,
+-------------+      letterSpacing: -0.5,
+-------------+    },
+-------------+    modernScreenSubtitle: {
+-------------+      fontSize: 15,
+-------------+      color: colors.textMuted,
+-------------+      fontWeight: '500',
+-------------+      lineHeight: 22,
+-------------+    },
+-------------+    modernScreenAction: {
 -------------+      width: 48,
 -------------+      height: 48,
 -------------+      borderRadius: 24,
--------------+      backgroundColor: 'rgba(255, 255, 255, 0.2)',
--------------+      justifyContent: 'center',
--------------+      alignItems: 'center',
--------------+      marginRight: 12,
--------------+      borderWidth: 2,
--------------+      borderColor: 'rgba(255, 255, 255, 0.3)',
--------------+    },
--------------+    modernUserInfo: {
--------------+      flex: 1,
--------------+    },
--------------+    modernUserName: {
--------------+      fontSize: 18,
--------------+      fontWeight: '700',
--------------+      color: '#FFFFFF',
--------------+      marginBottom: 2,
--------------+    },
--------------+    modernUserRole: {
--------------+      fontSize: 13,
--------------+      color: 'rgba(255, 255, 255, 0.85)',
--------------+      fontWeight: '500',
--------------+    },
--------------+    modernHeaderActions: {
--------------+      flexDirection: 'row',
--------------+      alignItems: 'center',
--------------+      gap: 8,
--------------+    },
--------------+    modernHeaderButton: {
--------------+      width: 40,
--------------+      height: 40,
--------------+      borderRadius: 20,
 -------------+      justifyContent: 'center',
 -------------+      alignItems: 'center',
 -------------+      elevation: 4,
@@ -613,22 +575,29 @@ index 44dd194..e69de29 100644
 -------------+      shadowOpacity: 0.25,
 -------------+      shadowRadius: 4,
 -------------+    },
--------------     userSelectionAvatarImage: {
--------------       width: 40,
--------------       height: 40,
+-------------+    modernContent: {
+-------------+      flex: 1,
+-------------+    },
+-------------+    modernContentContainer: {
+-------------+      padding: 16,
+-------------+    },
+-------------     modernButtonIcon: {
+-------------       width: isSmallScreen ? 44 : 48,
+-------------       height: isSmallScreen ? 44 : 48,
 -------------diff --git a/model.patch b/model.patch
--------------index 2c504ce..e69de29 100644
+-------------index d9d6060..e69de29 100644
 ---------------- a/model.patch
 -------------+++ b/model.patch
--------------@@ -1,157 +0,0 @@
+-------------@@ -1,240 +0,0 @@
 --------------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
---------------index 07dd8f7..b940486 100644
+--------------index b940486..a3ea8cd 100644
 ----------------- a/frontend/app/index.tsx
 --------------+++ b/frontend/app/index.tsx
---------------@@ -3778,6 +3778,73 @@ const MainApp = ({ appConfig, setAppConfig }) => {
---------------       fontWeight: '600',
+--------------@@ -3897,6 +3897,73 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+--------------       alignItems: 'center',
+--------------       marginRight: 12,
 --------------     },
---------------     
+--------------+    
 --------------+    // Modern Top Header Styles
 --------------+    modernTopHeader: {
 --------------+      backgroundColor: colors.primary,
@@ -695,86 +664,168 @@ index 44dd194..e69de29 100644
 --------------+      shadowOpacity: 0.25,
 --------------+      shadowRadius: 4,
 --------------+    },
---------------+    
---------------     // User Selection Styles
---------------     userSelectionContainer: {
---------------       maxHeight: 400,
---------------@@ -10606,10 +10673,76 @@ const MainApp = ({ appConfig, setAppConfig }) => {
---------------   return (
---------------     <SafeAreaView style={dynamicStyles.container}>
---------------       <StatusBar 
----------------        barStyle={isDarkMode ? "light-content" : "dark-content"} 
----------------        backgroundColor={colors.background} 
---------------+        barStyle="light-content" 
---------------+        backgroundColor={colors.primary} 
---------------       />
---------------       
---------------+      {/* MODERNER TOP HEADER */}
---------------+      <View style={dynamicStyles.modernTopHeader}>
---------------+        <View style={dynamicStyles.modernHeaderContent}>
---------------+          <View style={dynamicStyles.modernUserSection}>
---------------+            <View style={dynamicStyles.modernUserAvatar}>
---------------+              <Ionicons name="shield-checkmark" size={28} color="#FFFFFF" />
---------------+            </View>
---------------+            <View style={dynamicStyles.modernUserInfo}>
---------------+              <Text style={dynamicStyles.modernUserName}>
---------------+                {user?.username || 'Benutzer'}
---------------+              </Text>
---------------+              <Text style={dynamicStyles.modernUserRole}>
---------------+                {user?.role === 'admin' ? 'Administrator' : 
---------------+                 user?.role === 'police' ? 'Polizeibeamter' : 
---------------+                 user?.role === 'community' ? 'Community' : 'Benutzer'} • 
---------------+                {activeTab === 'home' ? ' Dashboard' : 
---------------+                 activeTab === 'report' ? ' Meldungen' : 
---------------+                 activeTab === 'berichte' ? ' Berichte' : 
---------------+                 activeTab === 'schichten' ? ' Schichten' : 
---------------+                 activeTab === 'team' ? ' Team' : 
---------------+                 activeTab === 'database' ? ' Datenbank' : ' Profil'}
---------------+              </Text>
---------------+            </View>
---------------+          </View>
---------------+          
---------------+          <View style={dynamicStyles.modernHeaderActions}>
---------------+            {/* SOS Button */}
---------------+            <TouchableOpacity 
---------------+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
---------------+              onPress={() => {
---------------+                Alert.alert(
---------------+                  '🚨 NOTFALL-ALARM',
---------------+                  'SOS-Alarm an alle Team-Mitglieder senden?',
---------------+                  [
---------------+                    { text: 'Abbrechen', style: 'cancel' },
---------------+                    { 
---------------+                      text: '🚨 ALARM SENDEN', 
---------------+                      style: 'destructive',
---------------+                      onPress: sendSOSAlarm
---------------+                    }
---------------+                  ]
---------------+                );
---------------+              }}
---------------+            >
---------------+              <Ionicons name="warning" size={24} color="#FFFFFF" />
---------------+            </TouchableOpacity>
---------------+            
---------------+            {/* Theme Toggle */}
---------------+            <TouchableOpacity 
---------------+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : colors.surface }]}
---------------+              onPress={toggleTheme}
---------------+            >
---------------+              <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
---------------+            </TouchableOpacity>
---------------+            
---------------+            {/* Profile */}
---------------+            <TouchableOpacity 
---------------+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.secondary }]}
---------------+              onPress={() => setShowProfileModal(true)}
---------------+            >
---------------+              <Ionicons name="person" size={22} color="#FFFFFF" />
---------------+            </TouchableOpacity>
---------------+          </View>
---------------+        </View>
---------------+      </View>
---------------+      
---------------       {renderContent()}
--------------- 
---------------       {/* Modern Tab Navigation */}
+--------------     userSelectionAvatarImage: {
+--------------       width: 40,
+--------------       height: 40,
+--------------diff --git a/model.patch b/model.patch
+--------------index 2c504ce..e69de29 100644
+----------------- a/model.patch
+--------------+++ b/model.patch
+--------------@@ -1,157 +0,0 @@
+---------------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+---------------index 07dd8f7..b940486 100644
+------------------ a/frontend/app/index.tsx
+---------------+++ b/frontend/app/index.tsx
+---------------@@ -3778,6 +3778,73 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+---------------       fontWeight: '600',
+---------------     },
+---------------     
+---------------+    // Modern Top Header Styles
+---------------+    modernTopHeader: {
+---------------+      backgroundColor: colors.primary,
+---------------+      paddingHorizontal: 20,
+---------------+      paddingTop: 12,
+---------------+      paddingBottom: 16,
+---------------+      borderBottomLeftRadius: 20,
+---------------+      borderBottomRightRadius: 20,
+---------------+      elevation: 8,
+---------------+      shadowColor: '#000000',
+---------------+      shadowOffset: { width: 0, height: 4 },
+---------------+      shadowOpacity: 0.3,
+---------------+      shadowRadius: 8,
+---------------+    },
+---------------+    modernHeaderContent: {
+---------------+      flexDirection: 'row',
+---------------+      justifyContent: 'space-between',
+---------------+      alignItems: 'center',
+---------------+    },
+---------------+    modernUserSection: {
+---------------+      flexDirection: 'row',
+---------------+      alignItems: 'center',
+---------------+      flex: 1,
+---------------+    },
+---------------+    modernUserAvatar: {
+---------------+      width: 48,
+---------------+      height: 48,
+---------------+      borderRadius: 24,
+---------------+      backgroundColor: 'rgba(255, 255, 255, 0.2)',
+---------------+      justifyContent: 'center',
+---------------+      alignItems: 'center',
+---------------+      marginRight: 12,
+---------------+      borderWidth: 2,
+---------------+      borderColor: 'rgba(255, 255, 255, 0.3)',
+---------------+    },
+---------------+    modernUserInfo: {
+---------------+      flex: 1,
+---------------+    },
+---------------+    modernUserName: {
+---------------+      fontSize: 18,
+---------------+      fontWeight: '700',
+---------------+      color: '#FFFFFF',
+---------------+      marginBottom: 2,
+---------------+    },
+---------------+    modernUserRole: {
+---------------+      fontSize: 13,
+---------------+      color: 'rgba(255, 255, 255, 0.85)',
+---------------+      fontWeight: '500',
+---------------+    },
+---------------+    modernHeaderActions: {
+---------------+      flexDirection: 'row',
+---------------+      alignItems: 'center',
+---------------+      gap: 8,
+---------------+    },
+---------------+    modernHeaderButton: {
+---------------+      width: 40,
+---------------+      height: 40,
+---------------+      borderRadius: 20,
+---------------+      justifyContent: 'center',
+---------------+      alignItems: 'center',
+---------------+      elevation: 4,
+---------------+      shadowColor: '#000000',
+---------------+      shadowOffset: { width: 0, height: 2 },
+---------------+      shadowOpacity: 0.25,
+---------------+      shadowRadius: 4,
+---------------+    },
+---------------+    
+---------------     // User Selection Styles
+---------------     userSelectionContainer: {
+---------------       maxHeight: 400,
+---------------@@ -10606,10 +10673,76 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+---------------   return (
+---------------     <SafeAreaView style={dynamicStyles.container}>
+---------------       <StatusBar 
+----------------        barStyle={isDarkMode ? "light-content" : "dark-content"} 
+----------------        backgroundColor={colors.background} 
+---------------+        barStyle="light-content" 
+---------------+        backgroundColor={colors.primary} 
+---------------       />
+---------------       
+---------------+      {/* MODERNER TOP HEADER */}
+---------------+      <View style={dynamicStyles.modernTopHeader}>
+---------------+        <View style={dynamicStyles.modernHeaderContent}>
+---------------+          <View style={dynamicStyles.modernUserSection}>
+---------------+            <View style={dynamicStyles.modernUserAvatar}>
+---------------+              <Ionicons name="shield-checkmark" size={28} color="#FFFFFF" />
+---------------+            </View>
+---------------+            <View style={dynamicStyles.modernUserInfo}>
+---------------+              <Text style={dynamicStyles.modernUserName}>
+---------------+                {user?.username || 'Benutzer'}
+---------------+              </Text>
+---------------+              <Text style={dynamicStyles.modernUserRole}>
+---------------+                {user?.role === 'admin' ? 'Administrator' : 
+---------------+                 user?.role === 'police' ? 'Polizeibeamter' : 
+---------------+                 user?.role === 'community' ? 'Community' : 'Benutzer'} • 
+---------------+                {activeTab === 'home' ? ' Dashboard' : 
+---------------+                 activeTab === 'report' ? ' Meldungen' : 
+---------------+                 activeTab === 'berichte' ? ' Berichte' : 
+---------------+                 activeTab === 'schichten' ? ' Schichten' : 
+---------------+                 activeTab === 'team' ? ' Team' : 
+---------------+                 activeTab === 'database' ? ' Datenbank' : ' Profil'}
+---------------+              </Text>
+---------------+            </View>
+---------------+          </View>
+---------------+          
+---------------+          <View style={dynamicStyles.modernHeaderActions}>
+---------------+            {/* SOS Button */}
+---------------+            <TouchableOpacity 
+---------------+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
+---------------+              onPress={() => {
+---------------+                Alert.alert(
+---------------+                  '🚨 NOTFALL-ALARM',
+---------------+                  'SOS-Alarm an alle Team-Mitglieder senden?',
+---------------+                  [
+---------------+                    { text: 'Abbrechen', style: 'cancel' },
+---------------+                    { 
+---------------+                      text: '🚨 ALARM SENDEN', 
+---------------+                      style: 'destructive',
+---------------+                      onPress: sendSOSAlarm
+---------------+                    }
+---------------+                  ]
+---------------+                );
+---------------+              }}
+---------------+            >
+---------------+              <Ionicons name="warning" size={24} color="#FFFFFF" />
+---------------+            </TouchableOpacity>
+---------------+            
+---------------+            {/* Theme Toggle */}
+---------------+            <TouchableOpacity 
+---------------+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : colors.surface }]}
+---------------+              onPress={toggleTheme}
+---------------+            >
+---------------+              <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
+---------------+            </TouchableOpacity>
+---------------+            
+---------------+            {/* Profile */}
+---------------+            <TouchableOpacity 
+---------------+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.secondary }]}
+---------------+              onPress={() => setShowProfileModal(true)}
+---------------+            >
+---------------+              <Ionicons name="person" size={22} color="#FFFFFF" />
+---------------+            </TouchableOpacity>
+---------------+          </View>
+---------------+        </View>
+---------------+      </View>
+---------------+      
+---------------       {renderContent()}
+--------------- 
+---------------       {/* Modern Tab Navigation */}
