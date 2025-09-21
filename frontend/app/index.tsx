@@ -9172,24 +9172,31 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         contentContainerStyle={dynamicStyles.modernContentContainer}
         showsVerticalScrollIndicator={false}
       >
-        {/* Modern Admin Cards */}
-        <View style={dynamicStyles.statsContainer}>
-          <TouchableOpacity 
-            style={[dynamicStyles.statCard, { borderLeftColor: colors.primary }]}
-            onPress={() => setShowAdminSettingsModal(true)}
-            activeOpacity={0.7}
-          >
-            <View style={dynamicStyles.statContent}>
-              <View style={dynamicStyles.statHeader}>
-                <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.primary + '15' }]}>
-                  <Ionicons name="settings" size={24} color={colors.primary} />
-                </View>
-              </View>
-              <Text style={dynamicStyles.statNumber}>⚙️</Text>
-              <Text style={dynamicStyles.statLabel}>App-Konfiguration</Text>
-              <Text style={dynamicStyles.statSubtext}>Name, Icon, Branding</Text>
+        {/* MODERNE ADMIN CARDS */}
+        <TouchableOpacity 
+          style={dynamicStyles.modernFormCard}
+          onPress={() => setShowAdminSettingsModal(true)}
+          activeOpacity={0.8}
+        >
+          <View style={dynamicStyles.modernFormHeader}>
+            <View style={[dynamicStyles.modernFormIcon, { backgroundColor: colors.primary + '15' }]}>
+              <Ionicons name="settings" size={28} color={colors.primary} />
             </View>
-          </TouchableOpacity>
+            <View>
+              <Text style={dynamicStyles.modernFormTitle}>App-Konfiguration</Text>
+              <Text style={dynamicStyles.modernFormSubtitle}>Name, Branding und Einstellungen verwalten</Text>
+            </View>
+          </View>
+          <View style={dynamicStyles.modernInputGroup}>
+            <Text style={dynamicStyles.modernInputLabel}>Verfügbare Einstellungen:</Text>
+            <Text style={dynamicStyles.modernInputHint}>
+              • App-Name und Untertitel{'\n'}
+              • Organisationsname{'\n'}
+              • Farb-Schema{'\n'}
+              • Logo und Branding
+            </Text>
+          </View>
+        </TouchableOpacity>
           
           <TouchableOpacity 
             style={[dynamicStyles.statCard, { borderLeftColor: colors.success }]}
