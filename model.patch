@@ -1,0 +1,157 @@
+diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+index 07dd8f7..b940486 100644
+--- a/frontend/app/index.tsx
++++ b/frontend/app/index.tsx
+@@ -3778,6 +3778,73 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+       fontWeight: '600',
+     },
+     
++    // Modern Top Header Styles
++    modernTopHeader: {
++      backgroundColor: colors.primary,
++      paddingHorizontal: 20,
++      paddingTop: 12,
++      paddingBottom: 16,
++      borderBottomLeftRadius: 20,
++      borderBottomRightRadius: 20,
++      elevation: 8,
++      shadowColor: '#000000',
++      shadowOffset: { width: 0, height: 4 },
++      shadowOpacity: 0.3,
++      shadowRadius: 8,
++    },
++    modernHeaderContent: {
++      flexDirection: 'row',
++      justifyContent: 'space-between',
++      alignItems: 'center',
++    },
++    modernUserSection: {
++      flexDirection: 'row',
++      alignItems: 'center',
++      flex: 1,
++    },
++    modernUserAvatar: {
++      width: 48,
++      height: 48,
++      borderRadius: 24,
++      backgroundColor: 'rgba(255, 255, 255, 0.2)',
++      justifyContent: 'center',
++      alignItems: 'center',
++      marginRight: 12,
++      borderWidth: 2,
++      borderColor: 'rgba(255, 255, 255, 0.3)',
++    },
++    modernUserInfo: {
++      flex: 1,
++    },
++    modernUserName: {
++      fontSize: 18,
++      fontWeight: '700',
++      color: '#FFFFFF',
++      marginBottom: 2,
++    },
++    modernUserRole: {
++      fontSize: 13,
++      color: 'rgba(255, 255, 255, 0.85)',
++      fontWeight: '500',
++    },
++    modernHeaderActions: {
++      flexDirection: 'row',
++      alignItems: 'center',
++      gap: 8,
++    },
++    modernHeaderButton: {
++      width: 40,
++      height: 40,
++      borderRadius: 20,
++      justifyContent: 'center',
++      alignItems: 'center',
++      elevation: 4,
++      shadowColor: '#000000',
++      shadowOffset: { width: 0, height: 2 },
++      shadowOpacity: 0.25,
++      shadowRadius: 4,
++    },
++    
+     // User Selection Styles
+     userSelectionContainer: {
+       maxHeight: 400,
+@@ -10606,10 +10673,76 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+   return (
+     <SafeAreaView style={dynamicStyles.container}>
+       <StatusBar 
+-        barStyle={isDarkMode ? "light-content" : "dark-content"} 
+-        backgroundColor={colors.background} 
++        barStyle="light-content" 
++        backgroundColor={colors.primary} 
+       />
+       
++      {/* MODERNER TOP HEADER */}
++      <View style={dynamicStyles.modernTopHeader}>
++        <View style={dynamicStyles.modernHeaderContent}>
++          <View style={dynamicStyles.modernUserSection}>
++            <View style={dynamicStyles.modernUserAvatar}>
++              <Ionicons name="shield-checkmark" size={28} color="#FFFFFF" />
++            </View>
++            <View style={dynamicStyles.modernUserInfo}>
++              <Text style={dynamicStyles.modernUserName}>
++                {user?.username || 'Benutzer'}
++              </Text>
++              <Text style={dynamicStyles.modernUserRole}>
++                {user?.role === 'admin' ? 'Administrator' : 
++                 user?.role === 'police' ? 'Polizeibeamter' : 
++                 user?.role === 'community' ? 'Community' : 'Benutzer'} • 
++                {activeTab === 'home' ? ' Dashboard' : 
++                 activeTab === 'report' ? ' Meldungen' : 
++                 activeTab === 'berichte' ? ' Berichte' : 
++                 activeTab === 'schichten' ? ' Schichten' : 
++                 activeTab === 'team' ? ' Team' : 
++                 activeTab === 'database' ? ' Datenbank' : ' Profil'}
++              </Text>
++            </View>
++          </View>
++          
++          <View style={dynamicStyles.modernHeaderActions}>
++            {/* SOS Button */}
++            <TouchableOpacity 
++              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
++              onPress={() => {
++                Alert.alert(
++                  '🚨 NOTFALL-ALARM',
++                  'SOS-Alarm an alle Team-Mitglieder senden?',
++                  [
++                    { text: 'Abbrechen', style: 'cancel' },
++                    { 
++                      text: '🚨 ALARM SENDEN', 
++                      style: 'destructive',
++                      onPress: sendSOSAlarm
++                    }
++                  ]
++                );
++              }}
++            >
++              <Ionicons name="warning" size={24} color="#FFFFFF" />
++            </TouchableOpacity>
++            
++            {/* Theme Toggle */}
++            <TouchableOpacity 
++              style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : colors.surface }]}
++              onPress={toggleTheme}
++            >
++              <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
++            </TouchableOpacity>
++            
++            {/* Profile */}
++            <TouchableOpacity 
++              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.secondary }]}
++              onPress={() => setShowProfileModal(true)}
++            >
++              <Ionicons name="person" size={22} color="#FFFFFF" />
++            </TouchableOpacity>
++          </View>
++        </View>
++      </View>
++      
+       {renderContent()}
+ 
+       {/* Modern Tab Navigation */}
