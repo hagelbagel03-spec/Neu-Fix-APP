@@ -539,9 +539,7 @@ const LoginScreen = ({ appConfig }) => {
 
         <View style={dynamicStyles.footer}>
           <Text style={dynamicStyles.footerText}>Stadtwache Schwelm</Text>
-          <Text style={dynamicStyles.footerText}>
-           🟢 Sichere Verbindung 
-          </Text>
+          <Text style={dynamicStyles.statusText}>🟢 Sichere Verbindung</Text>
         </View>
 
 
