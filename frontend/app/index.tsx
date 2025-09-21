@@ -78,18 +78,20 @@ const ThemeProvider = ({ children }) => {
   };
 
   const getColors = (isDarkMode) => ({
-    primary: '#2196F3',
-    secondary: '#FF9800',
-    success: '#4CAF50',
-    warning: '#FF9800',
-    error: '#F44336',
-    background: isDarkMode ? '#121212' : '#FFFFFF',
-    surface: isDarkMode ? '#1E1E1E' : '#F5F5F5',
-    card: isDarkMode ? '#2C2C2C' : '#FFFFFF',
-    text: isDarkMode ? '#FFFFFF' : '#000000',
-    textSecondary: isDarkMode ? '#B0B0B0' : '#666666',
-    textMuted: isDarkMode ? '#888888' : '#999999',
-    border: isDarkMode ? '#333333' : '#E0E0E0',
+    primary: '#1E40AF',
+    primaryLight: '#3B82F6',
+    secondary: '#059669',
+    accent: '#F59E0B',
+    success: '#10B981',
+    warning: '#F59E0B',
+    error: '#EF4444',
+    background: isDarkMode ? '#0F172A' : '#F8FAFC',
+    surface: isDarkMode ? '#1E293B' : '#FFFFFF',
+    card: isDarkMode ? '#334155' : '#FFFFFF',
+    text: isDarkMode ? '#F8FAFC' : '#1E293B',
+    textSecondary: isDarkMode ? '#CBD5E1' : '#475569',
+    textMuted: isDarkMode ? '#94A3B8' : '#64748B',
+    border: isDarkMode ? '#475569' : '#E2E8F0',
     overlay: 'rgba(0, 0, 0, 0.5)',
   });
 
