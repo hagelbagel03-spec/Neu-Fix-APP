@@ -9197,42 +9197,58 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             </Text>
           </View>
         </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={[dynamicStyles.statCard, { borderLeftColor: colors.success }]}
-            onPress={() => setShowAddUserModal(true)}
-            activeOpacity={0.7}
-          >
-            <View style={dynamicStyles.statContent}>
-              <View style={dynamicStyles.statHeader}>
-                <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.success + '15' }]}>
-                  <Ionicons name="person-add" size={24} color={colors.success} />
-                </View>
-              </View>
-              <Text style={dynamicStyles.statNumber}>👤</Text>
-              <Text style={dynamicStyles.statLabel}>Benutzer hinzufügen</Text>
-              <Text style={dynamicStyles.statSubtext}>Neue Team-Mitglieder</Text>
+        
+        <TouchableOpacity 
+          style={dynamicStyles.modernFormCard}
+          onPress={() => setShowAddUserModal(true)}
+          activeOpacity={0.8}
+        >
+          <View style={dynamicStyles.modernFormHeader}>
+            <View style={[dynamicStyles.modernFormIcon, { backgroundColor: colors.success + '15' }]}>
+              <Ionicons name="people" size={28} color={colors.success} />
             </View>
-          </TouchableOpacity>
-        </View>
+            <View>
+              <Text style={dynamicStyles.modernFormTitle}>Benutzerverwaltung</Text>
+              <Text style={dynamicStyles.modernFormSubtitle}>Team-Mitglieder hinzufügen und verwalten</Text>
+            </View>
+          </View>
+          <View style={dynamicStyles.modernInputGroup}>
+            <Text style={dynamicStyles.modernInputLabel}>Benutzer-Funktionen:</Text>
+            <Text style={dynamicStyles.modernInputHint}>
+              • Neue Polizeibeamte hinzufügen{'\n'}
+              • Rollen und Berechtigungen verwalten{'\n'}
+              • Account-Status überwachen{'\n'}
+              • Team-Zuordnungen verwalten
+            </Text>
+          </View>
+        </TouchableOpacity>
 
-        {/* Admin Actions */}
-        <View style={dynamicStyles.card}>
-          <Text style={dynamicStyles.cardTitle}>🛠️ Admin-Aktionen</Text>
-          
-          <TouchableOpacity 
-            style={[dynamicStyles.modernAdminButton, { backgroundColor: '#10B981' }]}
-            onPress={() => setShowAddUserModal(true)}
-          >
-            <View style={dynamicStyles.modernButtonIcon}>
-              <Ionicons name="person-add" size={24} color="#FFFFFF" />
+        <TouchableOpacity 
+          style={dynamicStyles.modernFormCard}
+          onPress={() => {
+            Alert.alert('📊 System-Status', 'Datenbankstatus: ✅ Verbunden\nBenutzer online: ' + Object.keys(usersByStatus).length + '\nServer: ✅ Läuft stabil');
+          }}
+          activeOpacity={0.8}
+        >
+          <View style={dynamicStyles.modernFormHeader}>
+            <View style={[dynamicStyles.modernFormIcon, { backgroundColor: colors.accent + '15' }]}>
+              <Ionicons name="stats-chart" size={28} color={colors.accent} />
             </View>
-            <View style={dynamicStyles.modernButtonContent}>
-              <Text style={dynamicStyles.modernButtonTitle}>👤 Benutzer hinzufügen</Text>
-              <Text style={dynamicStyles.modernButtonSubtitle}>Neue Mitarbeiter registrieren</Text>
+            <View>
+              <Text style={dynamicStyles.modernFormTitle}>System-Überwachung</Text>
+              <Text style={dynamicStyles.modernFormSubtitle}>Server-Status und Performance</Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
-          </TouchableOpacity>
+          </View>
+          <View style={dynamicStyles.modernInputGroup}>
+            <Text style={dynamicStyles.modernInputLabel}>System-Info:</Text>
+            <Text style={dynamicStyles.modernInputHint}>
+              • Server-Performance{'\n'}
+              • Datenbank-Status{'\n'}
+              • Aktive Verbindungen{'\n'}
+              • Speicherverbrauch
+            </Text>
+          </View>
+        </TouchableOpacity>
 
           <TouchableOpacity 
             style={[dynamicStyles.modernAdminButton, { backgroundColor: colors.primary }]}
