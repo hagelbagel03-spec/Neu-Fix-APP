@@ -3627,81 +3627,91 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     setPendingTimeouts([timeout]);
   };
 
-  // Get current location for incident reporting using Expo Location - FIXED
+  // REPARIERTE GPS-Funktion mit Web + Mobile Support
   const getCurrentLocation = async () => {
     console.log('📍 GPS Button geklickt - starte Standortermittlung...');
+    
     try {
-      console.log('📍 Bitte um Standort-Berechtigung...');
-      
-      // Request location permission with error handling
-      let permissionResult;
-      try {
-        permissionResult = await Location.requestForegroundPermissionsAsync();
-      } catch (permError) {
-        console.error('❌ Permission request failed:', permError);
-        Alert.alert(
-          '📍 GPS-Fehler', 
-          'Standort-Berechtigung konnte nicht angefragt werden. Bitte Adresse manuell eingeben.',
-          [{ text: 'OK' }]
-        );
-        return null;
+      // 🔧 FIX: Web-Browser GPS als Fallback
+      if (Platform.OS === 'web') {
+        console.log('🌐 Web-Browser erkannt - verwende HTML5 Geolocation');
+        
+        return new Promise((resolve, reject) => {
+          if (!navigator.geolocation) {
+            Alert.alert(
+              '❌ GPS nicht verfügbar',
+              'Ihr Browser unterstützt keine GPS-Lokalisierung. Bitte Adresse manuell eingeben.'
+            );
+            reject(new Error('Geolocation not supported'));
+            return;
+          }
+          
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              const locationData = {
+                lat: position.coords.latitude,
+                lng: position.coords.longitude,
+                accuracy: position.coords.accuracy
+              };
+              console.log('✅ Web-GPS erfolgreich:', locationData);
+              resolve(locationData);
+            },
+            (error) => {
+              console.error('❌ Web-GPS Fehler:', error);
+              Alert.alert(
+                '❌ GPS-Fehler',
+                'GPS-Standort im Browser konnte nicht ermittelt werden. Bitte aktivieren Sie die Standort-Berechtigung.'
+              );
+              reject(error);
+            },
+            {
+              enableHighAccuracy: true,
+              timeout: 15000,
+              maximumAge: 60000
+            }
+          );
+        });
       }
-
+      
+      // 📱 Mobile GPS mit expo-location
+      console.log('📱 Mobile Gerät erkannt - verwende expo-location');
+      
+      // Request location permission
+      const permissionResult = await Location.requestForegroundPermissionsAsync();
+      
       if (permissionResult.status !== 'granted') {
         console.log('❌ Standort-Berechtigung verweigert');
         Alert.alert(
           '📍 Berechtigung erforderlich', 
-          'Bitte erlauben Sie der App den Zugriff auf Ihren Standort, um die GPS-Funktion zu nutzen.',
-          [{ text: 'OK' }]
+          'Bitte erlauben Sie der App den Zugriff auf Ihren Standort, um die GPS-Funktion zu nutzen.'
         );
         return null;
       }
 
-      console.log('✅ Standort-Berechtigung erteilt, ermittle Position...');
+      console.log('✅ Mobile GPS-Berechtigung erteilt, ermittle Position...');
       
-      // Get current position with timeout and error handling
-      let location;
-      try {
-        location = await Location.getCurrentPositionAsync({
-          accuracy: Location.Accuracy.Balanced, // Changed from High to Balanced
-          timeout: 10000, // Reduced timeout to 10 seconds
-        });
-      } catch (locationError) {
-        console.error('❌ Location fetch failed:', locationError);
-        Alert.alert(
-          '📍 GPS-Fehler', 
-          'Standort konnte nicht ermittelt werden. Bitte versuchen Sie es erneut oder geben Sie die Adresse manuell ein.',
-          [{ text: 'OK' }]
-        );
-        return null;
-      }
+      // Get current position
+      const location = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.High,
+        timeout: 15000,
+      });
 
-      console.log('✅ Standort erfolgreich ermittelt:', location);
+      console.log('✅ Mobile GPS erfolgreich ermittelt:', location);
       
-      const locationData = {
+      return {
         lat: location.coords.latitude,
         lng: location.coords.longitude,
         accuracy: location.coords.accuracy
       };
       
-      // Update location field safely - REMOVE this line as it conflicts with incident form
-      // The incident form will be updated separately in useCurrentLocationForIncident
-      try {
-        console.log('✅ Location data prepared successfully:', locationData);
-      } catch (updateError) {
-        console.error('❌ Location update failed:', updateError);
-      }
-      
-      return locationData;
-      
     } catch (error) {
-      console.error('❌ GPS-Fehler (outer catch):', error);
+      console.error('❌ GPS-Fehler (alle Versuche):', error);
       
       Alert.alert(
-        '📍 GPS-Fehler', 
-        'Ein unerwarteter Fehler ist aufgetreten. Bitte Adresse manuell eingeben.',
-        [{ text: 'OK' }]
+        '❌ GPS-Fehler',
+        'Standort konnte nicht ermittelt werden. Mögliche Ursachen:\n\n• GPS ist deaktiviert\n• Berechtigung verweigert\n• Kein GPS-Signal\n\nBitte Adresse manuell eingeben.'
       );
+      
       return null;
     }
   };
