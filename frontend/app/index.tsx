@@ -9525,7 +9525,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         ) : null}
         
         {/* Bestehende Status-Gruppierung */}
-        {Object.entries(usersByStatus).map(([status, users]) => (
+        {usersByStatus && Object.entries(usersByStatus).map(([status, users]) => (
           <View key={status} style={dynamicStyles.statusGroup}>
             <View style={dynamicStyles.statusHeader}>
               <View style={[dynamicStyles.statusDot, { backgroundColor: getStatusColor(status) }]} />
