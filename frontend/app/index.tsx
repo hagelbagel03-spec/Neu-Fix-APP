@@ -275,11 +275,29 @@ const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    setUser(null);
-    setToken(null);
-    await AsyncStorage.removeItem('stadtwache_token');
-    await AsyncStorage.removeItem('stadtwache_user');
-    delete axios.defaults.headers.common['Authorization'];
+    try {
+      console.log('🚪 Logout gestartet...');
+      
+      // Clear user state
+      setUser(null);
+      setToken(null);
+      
+      // Clear stored data
+      await AsyncStorage.removeItem('stadtwache_token');
+      await AsyncStorage.removeItem('stadtwache_user');
+      
+      // Clear axios authorization header
+      delete axios.defaults.headers.common['Authorization'];
+      
+      console.log('✅ Logout erfolgreich abgeschlossen');
+      
+      // Optional: Show success message
+      Alert.alert('Abgemeldet', 'Sie wurden erfolgreich abgemeldet.');
+      
+    } catch (error) {
+      console.error('❌ Fehler beim Logout:', error);
+      Alert.alert('Fehler', 'Fehler beim Abmelden. Versuchen Sie es erneut.');
+    }
   };
 
   return (
