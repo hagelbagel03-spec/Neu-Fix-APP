@@ -6715,9 +6715,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernHeaderContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      marginBottom: 20,
-      paddingHorizontal: 20,
-      paddingVertical: 16,
+      marginBottom: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
+      paddingHorizontal: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
+      paddingVertical: isVerySmallScreen ? 10 : isSmallScreen ? 13 : 16,
       backgroundColor: colors.surface,
       borderRadius: 16,
       marginHorizontal: 16,
