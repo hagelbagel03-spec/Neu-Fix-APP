@@ -15457,8 +15457,8 @@ Beispielinhalt:
                     </View>
                   ) : (
                     <>
-                      {Object.entries(usersByStatus).map(([status, users]) => 
-                        users.length > 0 ? users.map((user, index) => (
+                      {Object.entries(usersByStatus || {}).map(([status, users]) => 
+                        (users || []).length > 0 ? (users || []).map((user, index) => (
                           <View key={`${status}-${user.id || index}`}>
                             <View style={dynamicStyles.shiftModernInputContainer}>
                               <Ionicons name="person" size={20} color={getStatusColor(status)} />
