@@ -9187,11 +9187,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernChannelsTitle: {
       fontSize: 20,
       fontWeight: 'bold',
-      color: '#FFFFFF',
     },
     modernChannelsSubtitle: {
       fontSize: 14,
-      color: 'rgba(255,255,255,0.8)',
       marginTop: 2,
     },
     modernChannelsAddButton: {
