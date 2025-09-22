@@ -2942,7 +2942,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       console.error('❌ Error loading messages:', error);
       // Fallback: load all messages if unread_only fails
       try {
-        const fallbackResponse = await axios.get(`${API_URL}/api/messages/private`, config);
+        const fallbackConfig = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+        const fallbackResponse = await axios.get(`${API_URL}/api/messages/private`, fallbackConfig);
         // Filter for recent messages (last 24 hours)
         const recent = fallbackResponse.data.filter(msg => {
           const msgDate = new Date(msg.created_at);
