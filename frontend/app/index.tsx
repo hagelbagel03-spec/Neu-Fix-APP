@@ -11220,15 +11220,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           </TouchableOpacity>
         </View>
       </View>
-
-      <ScrollView 
-        style={dynamicStyles.teamList}
-        refreshControl={<RefreshControl refreshing={teamLoading} onRefresh={() => {
-          loadUsersByStatus();
-          loadTeamStatus();
-        }} />}
-        showsVerticalScrollIndicator={false}
-      >
       {/* Modern Teams Section */}
       {teamStatusList && Array.isArray(teamStatusList) && teamStatusList.length > 0 && (
         <View style={[dynamicStyles.modernSectionContainer, { backgroundColor: colors.surface, marginHorizontal: 16, marginBottom: 16 }]}>
