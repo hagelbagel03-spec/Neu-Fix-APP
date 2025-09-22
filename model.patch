@@ -1,0 +1,30 @@
+diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+index 551dc35..65918e4 100644
+--- a/frontend/app/index.tsx
++++ b/frontend/app/index.tsx
+@@ -3863,9 +3863,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+       gap: 8,
+     },
+     modernHeaderButton: {
+-      width: isSmallScreen ? 36 : 40,
+-      height: isSmallScreen ? 36 : 40,
+-      borderRadius: isSmallScreen ? 18 : 20,
++      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
++      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
++      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
+       justifyContent: 'center',
+       alignItems: 'center',
+       elevation: 4,
+@@ -3983,9 +3983,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+       gap: 8,
+     },
+     modernHeaderButton: {
+-      width: isSmallScreen ? 36 : 40,
+-      height: isSmallScreen ? 36 : 40,
+-      borderRadius: isSmallScreen ? 18 : 20,
++      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
++      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
++      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
+       justifyContent: 'center',
+       alignItems: 'center',
+       elevation: 4,
