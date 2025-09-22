@@ -370,15 +370,15 @@ const LoginScreen = ({ appConfig }) => {
       borderColor: 'rgba(255, 255, 255, 0.3)',
     },
     title: {
-      fontSize: 42,
+      fontSize: isVerySmallScreen ? 28 : isSmallScreen ? 32 : 42,
       fontWeight: '800',
       color: '#FFFFFF',
-      marginBottom: 12,
+      marginBottom: isSmallScreen ? 8 : 12,
       textAlign: 'center',
       letterSpacing: -1,
     },
     subtitle: {
-      fontSize: 18,
+      fontSize: isVerySmallScreen ? 14 : isSmallScreen ? 16 : 18,
       color: 'rgba(255, 255, 255, 0.9)',
       textAlign: 'center',
       fontWeight: '500',
