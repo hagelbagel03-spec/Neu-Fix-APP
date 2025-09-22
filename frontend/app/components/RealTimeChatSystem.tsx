@@ -86,6 +86,8 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
   // Load messages when channel changes
   useEffect(() => {
     if (activeChannel) {
+      // Clear messages immediately when switching channels
+      setMessages([]);
       loadMessages(activeChannel);
       joinChannel(activeChannel);
     }
