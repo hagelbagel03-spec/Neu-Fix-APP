@@ -12132,7 +12132,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   >
                     <View style={[
                       dynamicStyles.statusDot,
-                      { backgroundColor: getStatusColor() }
+                      { backgroundColor: getUserStatusColor() }
                     ]} />
                     <Text style={[
                       dynamicStyles.statusOptionText,
