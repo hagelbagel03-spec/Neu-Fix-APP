@@ -227,11 +227,12 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
         message_type: 'text'
       };
 
+      console.log(`📤 Sende Text-Nachricht an Channel: ${activeChannel}`);
       await axios.post(`${apiUrl}/api/messages`, messageData, config);
       
       setNewMessage('');
       
-      // Nachrichten neu laden
+      // Nachrichten für den aktuellen Channel neu laden
       setTimeout(() => loadMessages(activeChannel), 500);
       
     } catch (error) {
@@ -257,11 +258,12 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
         audio_duration: duration
       };
 
+      console.log(`📤 Sende Sprachnachricht an Channel: ${activeChannel}`);
       await axios.post(`${apiUrl}/api/messages`, messageData, config);
       
       Alert.alert('✅ Erfolg', 'Sprachnachricht wurde gesendet!');
       
-      // Nachrichten neu laden
+      // Nachrichten für den aktuellen Channel neu laden
       setTimeout(() => loadMessages(activeChannel), 500);
       
     } catch (error) {
