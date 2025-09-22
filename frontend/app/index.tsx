@@ -3423,6 +3423,152 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     });
   };
 
+  // Voice Message Functions
+  const requestAudioPermission = async () => {
+    try {
+      const permission = await Audio.requestPermissionsAsync();
+      setAudioPermission(permission.status === 'granted');
+      return permission.status === 'granted';
+    } catch (error) {
+      console.error('❌ Audio permission error:', error);
+      return false;
+    }
+  };
+
+  const startRecording = async () => {
+    try {
+      const hasPermission = await requestAudioPermission();
+      if (!hasPermission) {
+        Alert.alert('❌ Berechtigung erforderlich', 'Mikrofon-Berechtigung ist erforderlich für Sprachnachrichten');
+        return;
+      }
+
+      await Audio.setAudioModeAsync({
+        allowsRecordingIOS: true,
+        playsInSilentModeIOS: true,
+      });
+
+      const recording = new Audio.Recording();
+      await recording.prepareToRecordAsync(Audio.RECORDING_OPTIONS_PRESET_HIGH_QUALITY);
+      await recording.startAsync();
+
+      setAudioRecording(recording);
+      setIsRecording(true);
+      setRecordingDuration(0);
+      
+      // Timer für Aufnahmedauer
+      const timer = setInterval(() => {
+        setRecordingDuration(prev => prev + 1);
+      }, 1000);
+
+      console.log('🎙️ Audio-Aufnahme gestartet');
+      
+      // Timer nach 60 Sekunden stoppen
+      setTimeout(() => {
+        if (isRecording) {
+          stopRecording();
+        }
+        clearInterval(timer);
+      }, 60000);
+
+    } catch (error) {
+      console.error('❌ Recording start error:', error);
+      Alert.alert('❌ Fehler', 'Aufnahme konnte nicht gestartet werden');
+    }
+  };
+
+  const stopRecording = async () => {
+    try {
+      if (!audioRecording) return;
+
+      setIsRecording(false);
+      await audioRecording.stopAndUnloadAsync();
+      
+      const uri = audioRecording.getURI();
+      setAudioRecording(null);
+
+      console.log('🎙️ Aufnahme gestoppt:', uri);
+      return uri;
+    } catch (error) {
+      console.error('❌ Recording stop error:', error);
+      return null;
+    }
+  };
+
+  const sendVoiceMessage = async () => {
+    try {
+      const audioUri = await stopRecording();
+      if (!audioUri) return;
+
+      // Audio-Datei zu base64 konvertieren
+      const audioBase64 = await FileSystem.readAsStringAsync(audioUri, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+
+      const response = await fetch(`${API_URL}/api/messages`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          content: `🎙️ Sprachnachricht (${recordingDuration}s)`,
+          channel: selectedChannel,
+          sender_id: user.id,
+          sender_name: user.username,
+          timestamp: new Date().toISOString(),
+          message_type: 'voice',
+          audio_data: audioBase64,
+          duration: recordingDuration
+        })
+      });
+
+      if (response.ok) {
+        console.log('✅ Sprachnachricht gesendet');
+        await loadChannelMessages(selectedChannel);
+        setRecordingDuration(0);
+      } else {
+        Alert.alert('❌ Fehler', 'Sprachnachricht konnte nicht gesendet werden');
+      }
+    } catch (error) {
+      console.error('❌ Voice message send error:', error);
+      Alert.alert('❌ Fehler', 'Sprachnachricht konnte nicht gesendet werden');
+    }
+  };
+
+  const playVoiceMessage = async (audioData, messageId) => {
+    try {
+      if (playingAudioId === messageId) {
+        // Stop current playback
+        setPlayingAudioId(null);
+        return;
+      }
+
+      setPlayingAudioId(messageId);
+
+      // Erstelle temporäre Datei
+      const audioUri = FileSystem.documentDirectory + `temp_audio_${messageId}.mp3`;
+      await FileSystem.writeAsStringAsync(audioUri, audioData, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+
+      const { sound } = await Audio.Sound.createAsync({ uri: audioUri });
+      
+      sound.setOnPlaybackStatusUpdate((status) => {
+        if (status.didJustFinish) {
+          setPlayingAudioId(null);
+          sound.unloadAsync();
+        }
+      });
+
+      await sound.playAsync();
+      
+    } catch (error) {
+      console.error('❌ Voice playback error:', error);
+      setPlayingAudioId(null);
+    }
+  };
+
   // Load messages for a specific channel (for chat modal)
   const loadMessages = async (channel) => {
     // This function is now handled by the new loadChannelMessages above
