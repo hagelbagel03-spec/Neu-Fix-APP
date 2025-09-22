@@ -13813,56 +13813,62 @@ Beispielinhalt:
                       </Text>
                     )}
                     
-                    {/* Message Content */}
+                    {/* Modern Message Content */}
                     {message.message_type === 'voice' ? (
                       <TouchableOpacity
                         style={[
-                          dynamicStyles.voiceMessageContainer,
-                          { backgroundColor: isMyMessage ? 'rgba(255,255,255,0.2)' : colors.background }
+                          dynamicStyles.modernVoiceMessageContainer,
+                          { backgroundColor: isMyMessage ? 'rgba(255,255,255,0.15)' : colors.background }
                         ]}
                         onPress={() => playVoiceMessage(message.audio_data, message.id || index)}
-                        activeOpacity={0.7}
+                        activeOpacity={0.8}
                       >
                         <View style={[
-                          dynamicStyles.voicePlayButton,
-                          { backgroundColor: isMyMessage ? '#FFFFFF' : colors.primary }
+                          dynamicStyles.modernVoicePlayButton,
+                          { backgroundColor: isMyMessage ? 'rgba(255,255,255,0.9)' : colors.primary }
                         ]}>
                           <Ionicons 
                             name={playingAudioId === (message.id || index) ? "pause" : "play"} 
-                            size={16} 
+                            size={18} 
                             color={isMyMessage ? colors.primary : '#FFFFFF'} 
                           />
                         </View>
-                        <View style={dynamicStyles.voiceMessageInfo}>
-                          <Text style={[
-                            dynamicStyles.voiceMessageText,
-                            { color: isMyMessage ? '#FFFFFF' : colors.text }
+                        
+                        <View style={dynamicStyles.modernVoiceContent}>
+                          <View style={[
+                            dynamicStyles.modernVoiceWaveform,
+                            { backgroundColor: isMyMessage ? 'rgba(255,255,255,0.2)' : colors.border }
                           ]}>
-                            Sprachnachricht
-                          </Text>
-                          <Text style={[
-                            dynamicStyles.voiceMessageDuration,
-                            { color: isMyMessage ? 'rgba(255,255,255,0.8)' : colors.textMuted }
-                          ]}>
-                            {message.duration ? `${Math.floor(message.duration / 60)}:${(message.duration % 60).toString().padStart(2, '0')}` : '0:00'}
-                          </Text>
-                        </View>
-                        <View style={[
-                          dynamicStyles.voiceWaveform,
-                          { backgroundColor: isMyMessage ? 'rgba(255,255,255,0.3)' : colors.border }
-                        ]}>
-                          {[...Array(8)].map((_, i) => (
-                            <View
-                              key={i}
-                              style={[
-                                dynamicStyles.voiceWaveBar,
-                                { 
-                                  height: Math.random() * 20 + 8,
-                                  backgroundColor: isMyMessage ? '#FFFFFF' : colors.primary
-                                }
-                              ]}
-                            />
-                          ))}
+                            {[...Array(12)].map((_, i) => (
+                              <View
+                                key={i}
+                                style={[
+                                  dynamicStyles.modernVoiceWaveBar,
+                                  { 
+                                    height: (playingAudioId === (message.id || index) ? 
+                                      Math.sin(i * 0.5) * 8 + 12 : Math.random() * 12 + 6),
+                                    backgroundColor: isMyMessage ? 'rgba(255,255,255,0.8)' : colors.primary,
+                                    opacity: playingAudioId === (message.id || index) ? 0.8 : 0.6
+                                  }
+                                ]}
+                              />
+                            ))}
+                          </View>
+                          
+                          <View style={dynamicStyles.modernVoiceInfo}>
+                            <Text style={[
+                              dynamicStyles.modernVoiceLabel,
+                              { color: isMyMessage ? 'rgba(255,255,255,0.9)' : colors.text }
+                            ]}>
+                              🎙️ Sprachnachricht
+                            </Text>
+                            <Text style={[
+                              dynamicStyles.modernVoiceDuration,
+                              { color: isMyMessage ? 'rgba(255,255,255,0.7)' : colors.textMuted }
+                            ]}>
+                              {message.duration ? `${Math.floor(message.duration / 60)}:${(message.duration % 60).toString().padStart(2, '0')}` : '0:00'}
+                            </Text>
+                          </View>
                         </View>
                       </TouchableOpacity>
                     ) : (
