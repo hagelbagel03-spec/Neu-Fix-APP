@@ -8888,6 +8888,165 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
     },
     
+    // Professional Chat Styles
+    chatContainer: {
+      flex: 1,
+    },
+    chatHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      elevation: 4,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 4,
+    },
+    chatBackButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    chatHeaderInfo: {
+      flex: 1,
+    },
+    chatHeaderTitle: {
+      fontSize: 18,
+      fontWeight: 'bold',
+      color: '#FFFFFF',
+    },
+    chatHeaderSubtitle: {
+      fontSize: 14,
+      color: 'rgba(255,255,255,0.8)',
+      marginTop: 2,
+    },
+    chatRefreshButton: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    chatMessagesContainer: {
+      flex: 1,
+      backgroundColor: '#F5F5F5',
+    },
+    chatMessagesContent: {
+      paddingVertical: 16,
+      paddingHorizontal: 12,
+    },
+    messageRow: {
+      marginBottom: 8,
+      flexDirection: 'row',
+    },
+    myMessageRow: {
+      justifyContent: 'flex-end',
+    },
+    otherMessageRow: {
+      justifyContent: 'flex-start',
+    },
+    messageAvatarContainer: {
+      width: 40,
+      marginRight: 8,
+    },
+    messageAvatar: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    messageAvatarText: {
+      color: '#FFFFFF',
+      fontSize: 14,
+      fontWeight: 'bold',
+    },
+    messageAvatarSpacer: {
+      width: 32,
+      height: 32,
+    },
+    messageBubble: {
+      maxWidth: '75%',
+      paddingHorizontal: 16,
+      paddingVertical: 10,
+      borderRadius: 16,
+      elevation: 1,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.1,
+      shadowRadius: 2,
+    },
+    myMessageBubble: {
+      marginLeft: 'auto',
+      borderBottomRightRadius: 4,
+    },
+    otherMessageBubble: {
+      borderBottomLeftRadius: 4,
+    },
+    messageSender: {
+      fontSize: 12,
+      fontWeight: '600',
+      marginBottom: 4,
+    },
+    messageText: {
+      fontSize: 16,
+      lineHeight: 20,
+      marginBottom: 4,
+    },
+    messageTime: {
+      fontSize: 12,
+      textAlign: 'right',
+    },
+    chatEmptyState: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingVertical: 60,
+    },
+    chatEmptyText: {
+      fontSize: 18,
+      fontWeight: '600',
+      marginTop: 16,
+      marginBottom: 8,
+    },
+    chatEmptySubtext: {
+      fontSize: 14,
+    },
+    chatInputContainer: {
+      borderTopWidth: 1,
+      borderTopColor: 'rgba(0,0,0,0.1)',
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+    },
+    chatInputRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+    },
+    chatInputWrapper: {
+      flex: 1,
+      borderRadius: 20,
+      paddingHorizontal: 16,
+      paddingVertical: 8,
+      marginRight: 8,
+      maxHeight: 100,
+    },
+    chatInput: {
+      fontSize: 16,
+      lineHeight: 20,
+      maxHeight: 80,
+    },
+    chatSendButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    
     // Team Übersicht Styles
     sectionTitle: {
       fontSize: isSmallScreen ? 16 : 18,
