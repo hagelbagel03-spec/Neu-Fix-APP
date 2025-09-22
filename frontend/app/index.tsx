@@ -12516,7 +12516,7 @@ Beispielinhalt:
           
           {/* Channels List */}
           <ScrollView 
-            style={dynamicStyles.modernChannelsList}
+            style={[dynamicStyles.modernChannelsList, { backgroundColor: colors.background }]}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{ paddingBottom: 20 }}
           >
