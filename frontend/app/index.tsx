@@ -11014,17 +11014,20 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         </View>
       )}
         
-        {/* Bestehende Status-Gruppierung */}
-        {usersByStatus && Object.entries(usersByStatus).map(([status, users]) => (
-          <View key={status} style={dynamicStyles.statusGroup}>
-            <View style={dynamicStyles.statusHeader}>
-              <View style={[dynamicStyles.statusDot, { backgroundColor: getStatusColor(status) }]} />
-              <Text style={dynamicStyles.statusTitle}>{status}</Text>
-              <View style={dynamicStyles.statusCount}>
-                <Text style={dynamicStyles.statusCountText}>{users.length}</Text>
-              </View>
+      {/* Modern Status Groups */}
+      {usersByStatus && Object.entries(usersByStatus).map(([status, users]) => (
+        <View key={status} style={[dynamicStyles.modernStatusGroup, { backgroundColor: colors.surface, marginHorizontal: 16, marginBottom: 16 }]}>
+          <View style={dynamicStyles.modernStatusHeader}>
+            <View style={dynamicStyles.modernStatusTitleContainer}>
+              <View style={[dynamicStyles.modernStatusIndicator, { backgroundColor: getStatusColor(status) }]} />
+              <Text style={[dynamicStyles.modernStatusTitle, { color: colors.text }]}>{status}</Text>
             </View>
-            
+            <View style={[dynamicStyles.modernStatusBadge, { backgroundColor: getStatusColor(status) }]}>
+              <Text style={dynamicStyles.modernStatusBadgeText}>{users.length}</Text>
+            </View>
+          </View>
+          
+          <View style={dynamicStyles.modernUsersGrid}>
             {users && Array.isArray(users) && users.map((officer) => (
               <TouchableOpacity 
                 key={officer.id} 
