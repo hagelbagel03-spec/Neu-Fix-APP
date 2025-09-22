@@ -9197,6 +9197,41 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontSize: 11,
       marginLeft: 8,
     },
+    
+    // Status Modal Styles
+    statusOptions: {
+      marginTop: 8,
+    },
+    statusOption: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      padding: 16,
+      borderRadius: 12,
+      marginBottom: 8,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    statusOptionActive: {
+      borderColor: colors.primary,
+      borderWidth: 2,
+    },
+    statusDot: {
+      width: 12,
+      height: 12,
+      borderRadius: 6,
+      marginRight: 12,
+    },
+    statusOptionText: {
+      flex: 1,
+      fontSize: 16,
+      fontWeight: '600',
+      color: colors.text,
+    },
+    statusOptionDesc: {
+      fontSize: 12,
+      color: colors.textMuted,
+      marginLeft: 24,
+    },
   });
 
   // 🏠 MODERN HOME DASHBOARD - Complete Redesign
