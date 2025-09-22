@@ -5457,6 +5457,35 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       color: '#FFFFFF',
       fontWeight: '800',
     },
+    // Compact tab styles for mobile
+    compactTabItem: {
+      flex: 1,
+      alignItems: 'center',
+      paddingVertical: 12,
+      paddingHorizontal: 8,
+      borderRadius: 20,
+      marginHorizontal: 1,
+    },
+    compactTabItemActive: {
+      backgroundColor: colors.primary,
+      shadowColor: colors.primary,
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.3,
+      shadowRadius: 8,
+      elevation: 6,
+    },
+    compactTabLabel: {
+      fontSize: 10,
+      fontWeight: '600',
+      color: colors.textMuted,
+      marginTop: 4,
+      textAlign: 'center',
+      letterSpacing: 0.2,
+    },
+    compactTabLabelActive: {
+      color: '#FFFFFF',
+      fontWeight: '700',
+    },
 
     // Screen Headers
     screenHeader: {
