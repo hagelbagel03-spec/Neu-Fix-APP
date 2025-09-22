@@ -12043,6 +12043,202 @@ Beispielinhalt:
         </View>
       </Modal>
 
+      {/* Professional Modern Chat Modal */}
+      <Modal
+        visible={showModernChatModal}
+        animationType="slide"
+        onRequestClose={() => {
+          stopChatRealtime();
+          setShowModernChatModal(false);
+        }}
+      >
+        <SafeAreaView style={[dynamicStyles.chatContainer, { backgroundColor: colors.background }]}>
+          {/* Chat Header */}
+          <View style={[dynamicStyles.chatHeader, { backgroundColor: colors.primary }]}>
+            <TouchableOpacity 
+              onPress={() => {
+                stopChatRealtime();
+                setShowModernChatModal(false);
+              }}
+              style={dynamicStyles.chatBackButton}
+            >
+              <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+            </TouchableOpacity>
+            
+            <View style={dynamicStyles.chatHeaderInfo}>
+              <Text style={dynamicStyles.chatHeaderTitle}>
+                {availableChannels.find(ch => ch.id === selectedChannel)?.name || 'Chat'}
+              </Text>
+              <Text style={dynamicStyles.chatHeaderSubtitle}>
+                {currentChannelMessages.length} Nachrichten
+              </Text>
+            </View>
+            
+            <TouchableOpacity 
+              onPress={() => loadChannelMessages(selectedChannel)}
+              style={dynamicStyles.chatRefreshButton}
+            >
+              <Ionicons name="refresh" size={20} color="#FFFFFF" />
+            </TouchableOpacity>
+          </View>
+
+          {/* Chat Messages */}
+          <ScrollView
+            ref={(ref) => setChatScrollViewRef(ref)}
+            style={dynamicStyles.chatMessagesContainer}
+            contentContainerStyle={dynamicStyles.chatMessagesContent}
+            showsVerticalScrollIndicator={false}
+            onContentSizeChange={() => {
+              if (chatScrollViewRef) {
+                chatScrollViewRef.scrollToEnd({ animated: true });
+              }
+            }}
+          >
+            {currentChannelMessages.map((message, index) => {
+              const isMyMessage = message.sender_id === user?.id || message.sender_name === user?.username;
+              const showAvatar = !isMyMessage && (index === 0 || currentChannelMessages[index - 1].sender_id !== message.sender_id);
+              const isLastInSequence = index === currentChannelMessages.length - 1 || 
+                                     currentChannelMessages[index + 1].sender_id !== message.sender_id;
+
+              return (
+                <View 
+                  key={message.id || index} 
+                  style={[
+                    dynamicStyles.messageRow,
+                    isMyMessage ? dynamicStyles.myMessageRow : dynamicStyles.otherMessageRow
+                  ]}
+                >
+                  {/* Avatar für andere Nachrichten */}
+                  {!isMyMessage && (
+                    <View style={dynamicStyles.messageAvatarContainer}>
+                      {showAvatar ? (
+                        <View style={[dynamicStyles.messageAvatar, { backgroundColor: colors.primary }]}>
+                          <Text style={dynamicStyles.messageAvatarText}>
+                            {(message.sender_name || 'U')[0].toUpperCase()}
+                          </Text>
+                        </View>
+                      ) : (
+                        <View style={dynamicStyles.messageAvatarSpacer} />
+                      )}
+                    </View>
+                  )}
+
+                  {/* Message Bubble */}
+                  <View style={[
+                    dynamicStyles.messageBubble,
+                    isMyMessage ? dynamicStyles.myMessageBubble : dynamicStyles.otherMessageBubble,
+                    {
+                      backgroundColor: isMyMessage ? colors.primary : colors.surface,
+                      borderBottomRightRadius: isMyMessage && isLastInSequence ? 4 : 16,
+                      borderBottomLeftRadius: !isMyMessage && isLastInSequence ? 4 : 16,
+                    }
+                  ]}>
+                    {/* Sender Name für andere Nachrichten */}
+                    {!isMyMessage && showAvatar && (
+                      <Text style={[dynamicStyles.messageSender, { color: colors.primary }]}>
+                        {message.sender_name || 'Benutzer'}
+                      </Text>
+                    )}
+                    
+                    {/* Message Content */}
+                    <Text style={[
+                      dynamicStyles.messageText,
+                      { color: isMyMessage ? '#FFFFFF' : colors.text }
+                    ]}>
+                      {message.content}
+                    </Text>
+                    
+                    {/* Timestamp */}
+                    <Text style={[
+                      dynamicStyles.messageTime,
+                      { color: isMyMessage ? 'rgba(255,255,255,0.7)' : colors.textMuted }
+                    ]}>
+                      {new Date(message.timestamp || message.created_at).toLocaleTimeString('de-DE', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                      })}
+                    </Text>
+                  </View>
+                </View>
+              );
+            })}
+            
+            {/* Typing Indicator */}
+            {isTyping && (
+              <View style={[dynamicStyles.messageRow, dynamicStyles.otherMessageRow]}>
+                <View style={dynamicStyles.messageAvatarContainer}>
+                  <View style={dynamicStyles.messageAvatarSpacer} />
+                </View>
+                <View style={[dynamicStyles.messageBubble, dynamicStyles.otherMessageBubble, { backgroundColor: colors.surface }]}>
+                  <Text style={[dynamicStyles.messageText, { color: colors.textMuted, fontStyle: 'italic' }]}>
+                    Jemand schreibt...
+                  </Text>
+                </View>
+              </View>
+            )}
+            
+            {/* Empty State */}
+            {currentChannelMessages.length === 0 && (
+              <View style={dynamicStyles.chatEmptyState}>
+                <Ionicons name="chatbubbles-outline" size={60} color={colors.textMuted} />
+                <Text style={[dynamicStyles.chatEmptyText, { color: colors.textMuted }]}>
+                  Noch keine Nachrichten
+                </Text>
+                <Text style={[dynamicStyles.chatEmptySubtext, { color: colors.textMuted }]}>
+                  Starte die Unterhaltung!
+                </Text>
+              </View>
+            )}
+          </ScrollView>
+
+          {/* Chat Input */}
+          <KeyboardAvoidingView 
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            style={[dynamicStyles.chatInputContainer, { backgroundColor: colors.surface }]}
+          >
+            <View style={dynamicStyles.chatInputRow}>
+              <View style={[dynamicStyles.chatInputWrapper, { backgroundColor: colors.background }]}>
+                <TextInput
+                  style={[dynamicStyles.chatInput, { color: colors.text }]}
+                  value={newMessage}
+                  onChangeText={setNewMessage}
+                  placeholder="Nachricht schreiben..."
+                  placeholderTextColor={colors.textMuted}
+                  multiline
+                  maxLength={500}
+                  onFocus={() => {
+                    // Auto-scroll when input is focused
+                    setTimeout(() => {
+                      if (chatScrollViewRef) {
+                        chatScrollViewRef.scrollToEnd({ animated: true });
+                      }
+                    }, 200);
+                  }}
+                />
+              </View>
+              
+              <TouchableOpacity
+                style={[
+                  dynamicStyles.chatSendButton,
+                  { 
+                    backgroundColor: newMessage.trim() ? colors.primary : colors.border,
+                    opacity: sendingMessage ? 0.6 : 1
+                  }
+                ]}
+                onPress={sendChatMessage}
+                disabled={!newMessage.trim() || sendingMessage}
+              >
+                {sendingMessage ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Ionicons name="send" size={20} color="#FFFFFF" />
+                )}
+              </TouchableOpacity>
+            </View>
+          </KeyboardAvoidingView>
+        </SafeAreaView>
+      </Modal>
+
       {/* Admin Settings Modal */}
       <Modal
         visible={showAdminSettingsModal}
