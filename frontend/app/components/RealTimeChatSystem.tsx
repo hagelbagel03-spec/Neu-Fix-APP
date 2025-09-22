@@ -637,7 +637,7 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
           />
 
           {/* Voice Recorder */}
-          <VoiceRecorderFixed
+          <VoiceRecorderSimple
             onAudioRecorded={sendVoiceMessage}
             colors={colors}
             disabled={sending}
