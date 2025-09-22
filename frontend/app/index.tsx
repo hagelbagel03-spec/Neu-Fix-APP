@@ -9535,7 +9535,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               </View>
             </View>
             
-            {users.map((officer) => (
+            {users && Array.isArray(users) && users.map((officer) => (
               <TouchableOpacity 
                 key={officer.id} 
                 style={dynamicStyles.officerCard}
