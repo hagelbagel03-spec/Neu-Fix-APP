@@ -5398,8 +5398,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     tabBar: {
       flexDirection: 'row',
       backgroundColor: colors.surface,
-      paddingVertical: 16,
-      paddingHorizontal: 12,
+      paddingVertical: isVerySmallScreen ? 8 : isSmallScreen ? 12 : 16,
+      paddingHorizontal: isVerySmallScreen ? 6 : isSmallScreen ? 8 : 12,
       borderTopWidth: 1,
       borderTopColor: colors.border,
       elevation: 12,
