@@ -10850,7 +10850,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 ) : (
                   <>
                     <Ionicons name="send" size={20} color="#FFFFFF" />
-                    <Text style={dynamicStyles.submitButtonText}>Vorfall melden</Text>
+                    <Text style={dynamicStyles.submitButtonText}>Meldung senden</Text>
                   </>
                 )}
               </TouchableOpacity>
