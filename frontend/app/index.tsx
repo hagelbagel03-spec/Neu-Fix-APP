@@ -12582,7 +12582,11 @@ Beispielinhalt:
             </View>
             
             <TouchableOpacity 
-              onPress={() => setShowCreateChannelModal(true)}
+              onPress={() => {
+                setShowCreateChannelModal(true);
+                // Lade verfügbare Mitglieder wenn Modal geöffnet wird
+                loadAvailableMembers();
+              }}
               style={dynamicStyles.modernChannelsAddButton}
             >
               <Ionicons name="add-circle" size={28} color="#FFFFFF" />
