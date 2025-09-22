@@ -9130,7 +9130,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     return (
       <View style={dynamicStyles.content}>
         <View style={dynamicStyles.screenHeader}>
-          <Text style={dynamicStyles.screenTitle}>🚨 Vorfall melden</Text>
+          <Text style={dynamicStyles.screenTitle}>📋 Schnellmeldung</Text>
         </View>
 
         <ScrollView style={dynamicStyles.form} showsVerticalScrollIndicator={false}>
