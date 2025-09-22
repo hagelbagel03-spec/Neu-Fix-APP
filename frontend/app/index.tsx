@@ -277,11 +277,17 @@ const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    setUser(null);
-    setToken(null);
-    await AsyncStorage.removeItem('stadtwache_token');
-    await AsyncStorage.removeItem('stadtwache_user');
-    delete axios.defaults.headers.common['Authorization'];
+    try {
+      console.log('🚪 Logout gestartet...');
+      setUser(null);
+      setToken(null);
+      await AsyncStorage.removeItem('stadtwache_token');
+      await AsyncStorage.removeItem('stadtwache_user');
+      delete axios.defaults.headers.common['Authorization'];
+      console.log('✅ Logout erfolgreich');
+    } catch (error) {
+      console.error('❌ Logout Fehler:', error);
+    }
   };
 
   return (
