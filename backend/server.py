@@ -1247,7 +1247,7 @@ async def update_incident(incident_id: str, updates: Dict[str, Any], current_use
 @api_router.post("/channels")
 async def create_channel(
     channel_data: dict, 
-    current_user: dict = Depends(get_current_user)
+    current_user: User = Depends(get_current_user)
 ):
     """Create a new channel with member permissions"""
     try:
@@ -1258,8 +1258,8 @@ async def create_channel(
             "emoji": channel_data.get("emoji", "💬"),
             "color": channel_data.get("color", "#6B7280"),
             "visibility": channel_data.get("visibility", "public"),
-            "creator_id": current_user['_id'],
-            "creator_name": current_user['username'],
+            "creator_id": current_user.id,
+            "creator_name": current_user.username,
             "members": channel_data.get("members", []),
             "allowed_users": channel_data.get("allowedUsers", []),
             "created_at": datetime.now()
@@ -1273,15 +1273,15 @@ async def create_channel(
         raise HTTPException(status_code=500, detail="Channel creation failed")
 
 @api_router.get("/channels")
-async def get_user_channels(current_user: dict = Depends(get_current_user)):
+async def get_user_channels(current_user: User = Depends(get_current_user)):
     """Get channels accessible to current user"""
     try:
         # Get public channels + private channels where user is member
         query = {
             "$or": [
                 {"visibility": "public"},
-                {"allowed_users": current_user['_id']},
-                {"creator_id": current_user['_id']}
+                {"allowed_users": current_user.id},
+                {"creator_id": current_user.id}
             ]
         }
         
@@ -1289,7 +1289,7 @@ async def get_user_channels(current_user: dict = Depends(get_current_user)):
         for channel in channels:
             channel['_id'] = str(channel['_id'])
             
-        print(f"📋 Found {len(channels)} channels for user {current_user['username']}")
+        print(f"📋 Found {len(channels)} channels for user {current_user.username}")
         return channels
     except Exception as e:
         print(f"❌ Channel fetch error: {e}")
