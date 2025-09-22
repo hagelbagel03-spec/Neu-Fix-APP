@@ -10901,13 +10901,35 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   };
 
   const renderTeamScreen = () => (
-    <View style={dynamicStyles.content}>
-      <View style={dynamicStyles.screenHeader}>
-        <Text style={dynamicStyles.screenTitle}>👥 Team Übersicht</Text>
-        <View style={dynamicStyles.headerActions}>
+    <ScrollView 
+      style={[dynamicStyles.modernScreen, { backgroundColor: colors.background }]}
+      refreshControl={<RefreshControl refreshing={teamLoading} onRefresh={() => {
+        loadUsersByStatus();
+        loadTeamStatus();
+      }} />}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: 20 }}
+    >
+      {/* Modern Team Header */}
+      <View style={[dynamicStyles.modernTeamHeader, { backgroundColor: colors.surface }]}>
+        <View style={dynamicStyles.modernTeamHeaderContent}>
+          <View style={[dynamicStyles.modernTeamIcon, { backgroundColor: colors.primary + '15' }]}>
+            <Ionicons name="people" size={28} color={colors.primary} />
+          </View>
+          <View style={dynamicStyles.modernTeamTitleContainer}>
+            <Text style={[dynamicStyles.modernTeamTitle, { color: colors.text }]}>
+              Team Management
+            </Text>
+            <Text style={[dynamicStyles.modernTeamSubtitle, { color: colors.textSecondary }]}>
+              {Object.values(usersByStatus).flat().length} Mitglieder • {Object.values(usersByStatus).flat().filter(u => u.status === 'Im Dienst').length} aktiv
+            </Text>
+          </View>
+        </View>
+        
+        <View style={dynamicStyles.modernTeamActions}>
           {/* Chat-Symbol */}
           <TouchableOpacity 
-            style={[dynamicStyles.addButton, { backgroundColor: colors.secondary, marginRight: 8 }]}
+            style={[dynamicStyles.modernActionButton, { backgroundColor: colors.secondary }]}
             onPress={() => setShowChannelChatModal(true)}
           >
             <Ionicons name="chatbubbles" size={20} color="#FFFFFF" />
@@ -10915,17 +10937,21 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           
           {user?.role === 'admin' && (
             <TouchableOpacity 
-              style={dynamicStyles.addButton}
+              style={[dynamicStyles.modernActionButton, { backgroundColor: colors.primary }]}
               onPress={() => setShowAddUserModal(true)}
             >
               <Ionicons name="person-add" size={20} color="#FFFFFF" />
             </TouchableOpacity>
           )}
-          <TouchableOpacity onPress={() => {
-            loadUsersByStatus();
-            loadTeamStatus();
-          }}>
-            <Ionicons name="refresh" size={24} color={colors.primary} />
+          
+          <TouchableOpacity 
+            style={[dynamicStyles.modernActionButton, { backgroundColor: colors.textMuted + '20' }]}
+            onPress={() => {
+              loadUsersByStatus();
+              loadTeamStatus();
+            }}
+          >
+            <Ionicons name="refresh" size={20} color={colors.textMuted} />
           </TouchableOpacity>
         </View>
       </View>
