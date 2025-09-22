@@ -190,7 +190,9 @@ class Message(BaseModel):
     recipient_id: Optional[str] = None  # None for group messages
     channel: str = "general"  # general, emergency, incidents
     timestamp: datetime = Field(default_factory=datetime.utcnow)
-    message_type: str = "text"  # text, location, image
+    message_type: str = "text"  # text, location, image, audio
+    audio_data: Optional[str] = None  # base64 encoded audio data
+    duration: Optional[float] = None  # audio duration in seconds
 
 class MessageCreate(BaseModel):
     content: str
