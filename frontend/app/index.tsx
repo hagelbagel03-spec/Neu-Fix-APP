@@ -9517,8 +9517,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     
     // Member Selection Styles
     membersScrollView: {
-      maxHeight: 200,
-      marginBottom: 16,
+      maxHeight: 150,
+      marginBottom: 12,
     },
     memberSelectionItem: {
       flexDirection: 'row',
