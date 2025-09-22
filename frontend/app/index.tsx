@@ -12122,12 +12122,33 @@ Beispielinhalt:
 
                   <TouchableOpacity 
                     style={[dynamicStyles.colorApplyButton, { backgroundColor: appConfig.primary_color || colors.primary }]}
-                    onPress={() => {
-                      Alert.alert(
-                        '🎨 Farben anwenden',
-                        'Die neuen Farben werden für alle Benutzer übernommen!',
-                        [{ text: 'OK', onPress: () => window.location.reload() }]
-                      );
+                    onPress={async () => {
+                      try {
+                        const response = await fetch(`${API_BASE_URL}/admin/config`, {
+                          method: 'PUT',
+                          headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                          },
+                          body: JSON.stringify(appConfig)
+                        });
+                        
+                        if (response.ok) {
+                          Alert.alert(
+                            '✅ Erfolg',
+                            'Farben wurden erfolgreich gespeichert und übernommen!',
+                            [{ text: 'OK', onPress: () => {
+                              // Reload colors in app
+                              loadAppConfig();
+                            }}]
+                          );
+                        } else {
+                          throw new Error('Fehler beim Speichern');
+                        }
+                      } catch (error) {
+                        console.error('❌ Farb-Config Fehler:', error);
+                        Alert.alert('❌ Fehler', 'Farben konnten nicht gespeichert werden. Versuchen Sie es erneut.');
+                      }
                     }}
                   >
                     <Ionicons name="color-palette" size={20} color="#FFFFFF" />
