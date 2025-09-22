@@ -11031,16 +11031,18 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             {users && Array.isArray(users) && users.map((officer) => (
               <TouchableOpacity 
                 key={officer.id} 
-                style={dynamicStyles.officerCard}
+                style={[
+                  dynamicStyles.modernUserCard, 
+                  { backgroundColor: colors.background }
+                ]}
                 onPress={() => {
-                  // Zeige Benutzerinfo bei Klick
                   Alert.alert(
                     '👤 ' + officer.username,
                     `Abteilung: ${officer.department || 'Allgemein'}\nRang: ${officer.rank || 'Beamter'}\nStatus: ${officer.status || 'Im Dienst'}\nDienstnummer: ${officer.service_number || 'N/A'}`,
                     [{ text: 'OK' }]
                   );
                 }}
-                disabled={!user}
+                activeOpacity={0.8}
               >
                 <View style={dynamicStyles.officerInfo}>
                   <View style={dynamicStyles.officerHeader}>
