@@ -1084,6 +1084,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   
+  // Status Modal State
+  const [showStatusModal, setShowStatusModal] = useState(false);
+  
+  // Messages alias for modern home screen
+  const messages = recentMessages;
+  
   // Database states
   const [persons, setPersons] = useState([]);  
   const [showPersonModal, setShowPersonModal] = useState(false);
