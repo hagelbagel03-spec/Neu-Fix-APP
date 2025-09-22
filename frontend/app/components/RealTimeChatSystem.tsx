@@ -55,6 +55,7 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
 }) => {
   // States
   const [messages, setMessages] = useState<Message[]>([]);
+  const [channelMessages, setChannelMessages] = useState<{[key: string]: Message[]}>({});
   const [channels, setChannels] = useState<Channel[]>([]);
   const [activeChannel, setActiveChannel] = useState<string>('allgemein');
   const [newMessage, setNewMessage] = useState('');
