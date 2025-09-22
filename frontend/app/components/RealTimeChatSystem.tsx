@@ -87,12 +87,22 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
   // Load messages when channel changes
   useEffect(() => {
     if (activeChannel) {
-      // Clear messages immediately when switching channels
-      setMessages([]);
+      // Zeige sofort gecachte Nachrichten für den Channel
+      const cachedMessages = channelMessages[activeChannel] || [];
+      setMessages(cachedMessages);
+      
+      // Lade neue Nachrichten für den Channel
       loadMessages(activeChannel);
       joinChannel(activeChannel);
     }
   }, [activeChannel]);
+
+  // Update messages when channelMessages cache changes
+  useEffect(() => {
+    if (activeChannel && channelMessages[activeChannel]) {
+      setMessages(channelMessages[activeChannel]);
+    }
+  }, [channelMessages, activeChannel]);
 
   const initializeSocket = () => {
     try {
