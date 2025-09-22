@@ -16,8 +16,6 @@ import uuid
 from datetime import datetime, timedelta
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-import hashlib
-import secrets
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -383,7 +381,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
         
         if user_identifier is None:
             raise credentials_exception
-    except JWTError as e:
+    except JWTError:
         raise credentials_exception
     
     # Try to find user by different methods
@@ -1128,7 +1126,7 @@ async def broadcast_emergency_alert(
                 if lat is not None and lng is not None and isinstance(lat, (int, float)) and isinstance(lng, (int, float)):
                     location_info = f" at GPS: {float(lat):.6f}, {float(lng):.6f} (±{float(accuracy):.0f}m)"
                 else:
-                    location_info = f" - GPS: Invalid coordinates provided"
+                    location_info = " - GPS: Invalid coordinates provided"
             except (ValueError, TypeError) as e:
                 location_info = f" - GPS: Error formatting coordinates ({str(e)})"
         else:
@@ -1827,12 +1825,12 @@ async def request_vacation(vacation_data: VacationCreate, current_user: User = D
         # Log vacation request
         print(f"📅 URLAUBSANTRAG: {current_user.username} ({current_user.id}) beantragt Urlaub vom {vacation_data.start_date} bis {vacation_data.end_date}")
         print(f"   Grund: {vacation_data.reason}")
-        print(f"   Status: pending")
+        print("   Status: pending")
         print(f"   ID: {vacation_dict['id']}")
         
         await db.vacations.insert_one(vacation_dict)
         
-        print(f"✅ Urlaubsantrag erfolgreich in Datenbank gespeichert")
+        print("✅ Urlaubsantrag erfolgreich in Datenbank gespeichert")
         
         return serialize_mongo_data(vacation_dict)
     except Exception as e:
@@ -1920,7 +1918,7 @@ async def approve_vacation(vacation_id: str, approval_data: VacationApproval, cu
         )
         
         if result.matched_count > 0:
-            print(f"✅ Urlaubsentscheidung erfolgreich in Datenbank gespeichert")
+            print("✅ Urlaubsentscheidung erfolgreich in Datenbank gespeichert")
         else:
             print(f"❌ Fehler: Urlaubsantrag {vacation_id} nicht gefunden")
         
