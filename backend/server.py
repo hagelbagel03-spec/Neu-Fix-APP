@@ -182,6 +182,20 @@ class IncidentCreate(BaseModel):
     address: str
     images: List[str] = []
 
+class Channel(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    description: Optional[str] = None
+    created_by: str
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    members: List[str] = Field(default_factory=list)
+    type: str = "public"  # public, private
+
+class ChannelCreate(BaseModel):
+    name: str
+    description: Optional[str] = None
+    type: str = "public"
+
 class Message(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     content: str
