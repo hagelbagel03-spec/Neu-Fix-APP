@@ -426,9 +426,9 @@ const LoginScreen = ({ appConfig }) => {
     },
     loginButtonText: {
       color: colors.primary,
-      fontSize: 18,
+      fontSize: isVerySmallScreen ? 14 : isSmallScreen ? 16 : 18,
       fontWeight: '700',
-      marginLeft: 12,
+      marginLeft: isVerySmallScreen ? 8 : 12,
     },
     registerLink: {
       alignItems: 'center',
