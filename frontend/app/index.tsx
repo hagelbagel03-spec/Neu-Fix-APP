@@ -11138,104 +11138,104 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       
       {renderContent()}
 
-      {/* Modern Tab Navigation */}
+      {/* Modern Tab Navigation - Compact for mobile */}
       <View style={dynamicStyles.tabBar}>
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'home' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.compactTabItem, activeTab === 'home' && dynamicStyles.compactTabItemActive]}
           onPress={() => setActiveTab('home')}
         >
           <Ionicons 
             name={activeTab === 'home' ? 'home' : 'home-outline'} 
-            size={24} 
+            size={20} 
             color={activeTab === 'home' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'home' && dynamicStyles.tabLabelActive]}>
-            Übersicht
+          <Text style={[dynamicStyles.compactTabLabel, activeTab === 'home' && dynamicStyles.compactTabLabelActive]}>
+            Home
           </Text>
         </TouchableOpacity>
         
         {/* Chat Tab für Sprachnachrichten */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'chat' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.compactTabItem, activeTab === 'chat' && dynamicStyles.compactTabItemActive]}
           onPress={() => setActiveTab('chat')}
         >
           <Ionicons 
             name={activeTab === 'chat' ? 'chatbubbles' : 'chatbubbles-outline'} 
-            size={24} 
+            size={20} 
             color={activeTab === 'chat' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'chat' && dynamicStyles.tabLabelActive]}>
+          <Text style={[dynamicStyles.compactTabLabel, activeTab === 'chat' && dynamicStyles.compactTabLabelActive]}>
             Chat
           </Text>
         </TouchableOpacity>
         
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'report' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.compactTabItem, activeTab === 'report' && dynamicStyles.compactTabItemActive]}
           onPress={() => setActiveTab('report')}
         >
           <Ionicons 
             name={activeTab === 'report' ? 'alert-circle' : 'alert-circle-outline'} 
-            size={24} 
+            size={20} 
             color={activeTab === 'report' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'report' && dynamicStyles.tabLabelActive]}>
+          <Text style={[dynamicStyles.compactTabLabel, activeTab === 'report' && dynamicStyles.compactTabLabelActive]}>
             Melden
           </Text>
         </TouchableOpacity>
         
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'berichte' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.compactTabItem, activeTab === 'berichte' && dynamicStyles.compactTabItemActive]}
           onPress={() => setActiveTab('berichte')}
         >
           <Ionicons 
             name={activeTab === 'berichte' ? 'document-text' : 'document-text-outline'} 
-            size={24} 
+            size={20} 
             color={activeTab === 'berichte' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'berichte' && dynamicStyles.tabLabelActive]}>
+          <Text style={[dynamicStyles.compactTabLabel, activeTab === 'berichte' && dynamicStyles.compactTabLabelActive]}>
             Berichte
           </Text>
         </TouchableOpacity>
         
         {/* Schichtverwaltung Tab */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'schichten' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.compactTabItem, activeTab === 'schichten' && dynamicStyles.compactTabItemActive]}
           onPress={() => setActiveTab('schichten')}
         >
           <Ionicons 
             name={activeTab === 'schichten' ? 'time' : 'time-outline'} 
-            size={24} 
+            size={20} 
             color={activeTab === 'schichten' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'schichten' && dynamicStyles.tabLabelActive]}>
+          <Text style={[dynamicStyles.compactTabLabel, activeTab === 'schichten' && dynamicStyles.compactTabLabelActive]}>
             Schichten
           </Text>
         </TouchableOpacity>
         
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'database' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.compactTabItem, activeTab === 'database' && dynamicStyles.compactTabItemActive]}
           onPress={() => setActiveTab('database')}
         >
           <Ionicons 
             name={activeTab === 'database' ? 'library' : 'library-outline'} 
-            size={24} 
+            size={20} 
             color={activeTab === 'database' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'database' && dynamicStyles.tabLabelActive]}>
-            Datenbank
+          <Text style={[dynamicStyles.compactTabLabel, activeTab === 'database' && dynamicStyles.compactTabLabelActive]}>
+            DB
           </Text>
         </TouchableOpacity>
         
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'team' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.compactTabItem, activeTab === 'team' && dynamicStyles.compactTabItemActive]}
           onPress={() => setActiveTab('team')}
         >
           <Ionicons 
             name={activeTab === 'team' ? 'people' : 'people-outline'} 
-            size={24} 
+            size={20} 
             color={activeTab === 'team' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'team' && dynamicStyles.tabLabelActive]}>
+          <Text style={[dynamicStyles.compactTabLabel, activeTab === 'team' && dynamicStyles.compactTabLabelActive]}>
             Team
           </Text>
         </TouchableOpacity>
