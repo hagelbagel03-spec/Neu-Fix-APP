@@ -10641,9 +10641,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               <Ionicons name="alert-circle" size={32} color={colors.error} />
             </View>
             <View style={dynamicStyles.modernScreenHeaderText}>
-              <Text style={dynamicStyles.modernScreenTitle}>Vorfall Melden</Text>
+              <Text style={dynamicStyles.modernScreenTitle}>Schnellmeldung</Text>
               <Text style={dynamicStyles.modernScreenSubtitle}>
-                Neuen Sicherheitsvorfall schnell erfassen
+                Wichtige Meldungen schnell erfassen
               </Text>
             </View>
             <TouchableOpacity 
