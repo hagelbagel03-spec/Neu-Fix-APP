@@ -12812,7 +12812,7 @@ Beispielinhalt:
           >
             <View style={[dynamicStyles.modernCreateModal, { backgroundColor: colors.surface }]}>
               
-              {/* Modern Header */}
+              {/* Modern Header - Fixed */}
               <View style={dynamicStyles.modernCreateHeader}>
                 <TouchableOpacity
                   onPress={() => {
@@ -12835,6 +12835,13 @@ Beispielinhalt:
                 
                 <View style={{ width: 24 }} />
               </View>
+              
+              {/* Scrollable Content */}
+              <ScrollView 
+                style={{ flex: 1 }} 
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ paddingBottom: 100 }}
+              >
               
               {/* Icon Selection */}
               <View style={dynamicStyles.modernCreateSection}>
