@@ -9515,6 +9515,89 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontWeight: '600',
     },
     
+    // Member Selection Styles
+    membersScrollView: {
+      maxHeight: 200,
+      marginBottom: 16,
+    },
+    memberSelectionItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      padding: 12,
+      borderRadius: 12,
+      marginBottom: 8,
+    },
+    memberAvatar: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    memberAvatarText: {
+      fontSize: 16,
+      fontWeight: 'bold',
+    },
+    memberInfo: {
+      flex: 1,
+    },
+    memberName: {
+      fontSize: 16,
+      fontWeight: '600',
+      marginBottom: 2,
+    },
+    memberRole: {
+      fontSize: 14,
+    },
+    memberSelectionIndicator: {
+      width: 24,
+      height: 24,
+      borderRadius: 12,
+      borderWidth: 2,
+      borderColor: 'rgba(0,0,0,0.2)',
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    membersEmptyState: {
+      alignItems: 'center',
+      paddingVertical: 32,
+    },
+    membersEmptyText: {
+      fontSize: 16,
+      textAlign: 'center',
+      marginTop: 12,
+      marginBottom: 16,
+    },
+    refreshMembersButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+      paddingVertical: 8,
+      borderRadius: 20,
+      gap: 8,
+    },
+    refreshMembersText: {
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    selectedMembersSummary: {
+      padding: 16,
+      borderRadius: 12,
+      marginTop: 16,
+      borderWidth: 1,
+      borderColor: 'rgba(0,0,0,0.1)',
+    },
+    selectedMembersTitle: {
+      fontSize: 14,
+      fontWeight: '600',
+      marginBottom: 8,
+    },
+    selectedMembersList: {
+      fontSize: 14,
+      lineHeight: 20,
+    },
+    
     // Team Übersicht Styles
     sectionTitle: {
       fontSize: isSmallScreen ? 16 : 18,
