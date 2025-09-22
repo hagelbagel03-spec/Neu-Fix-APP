@@ -9482,7 +9482,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         showsVerticalScrollIndicator={false}
       >
         {/* Team-basierte Gruppierung */}
-        {teamStatusList.length > 0 ? (
+        {teamStatusList && Array.isArray(teamStatusList) && teamStatusList.length > 0 ? (
           <>
             <Text style={dynamicStyles.sectionTitle}>🚔 Teams nach Bezirken</Text>
             {teamStatusList.map((team) => (
