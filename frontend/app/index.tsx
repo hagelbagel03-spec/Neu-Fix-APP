@@ -12497,7 +12497,7 @@ Beispielinhalt:
                   <View style={dynamicStyles.modernChannelRight}>
                     <View style={[dynamicStyles.modernMessageBadge, { backgroundColor: channel.color }]}>
                       <Text style={dynamicStyles.modernMessageCount}>
-                        {channelMessages[channel.id]?.length || Math.floor(Math.random() * 30)}
+                        {channelMessages[channel.id]?.length || 0}
                       </Text>
                     </View>
                     <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
