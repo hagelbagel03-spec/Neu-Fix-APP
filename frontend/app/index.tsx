@@ -13068,6 +13068,7 @@ Beispielinhalt:
                       setNewChannelDescription('');
                       setSelectedChannelIcon('💬');
                       setChannelVisibility('public');
+                      setSelectedMembers([]);
                       setShowCreateChannelModal(false);
                       
                       // Modern Success Alert
