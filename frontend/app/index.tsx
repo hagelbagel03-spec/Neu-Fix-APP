@@ -9146,6 +9146,15 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginLeft: 8,
     },
     
+    // Modern Chat Messages Styles
+    modernChatMessagesContainer: {
+      flex: 1,
+    },
+    modernChatMessagesContent: {
+      paddingVertical: 16,
+      paddingHorizontal: 12,
+    },
+    
     // Modern Channels Modal Styles
     modernChannelsContainer: {
       flex: 1,
