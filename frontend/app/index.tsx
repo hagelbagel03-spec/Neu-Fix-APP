@@ -15421,8 +15421,8 @@ Beispielinhalt:
                 <View style={dynamicStyles.shiftModernFormSection}>
                   <Text style={dynamicStyles.shiftModernSectionLabel}>📊 Anwesenheits-Status</Text>
                   
-                  {Object.entries(usersByStatus).map(([status, users]) => (
-                    users.length > 0 && (
+                  {Object.entries(usersByStatus || {}).map(([status, users]) => (
+                    (users || []).length > 0 && (
                       <View key={status}>
                         <Text style={dynamicStyles.shiftModernInputLabel}>
                           {status === 'Im Dienst' ? '✅' : 
@@ -15437,7 +15437,7 @@ Beispielinhalt:
                             size={20} 
                             color={getStatusColor(status)} 
                           />
-                          <Text style={dynamicStyles.shiftModernInput}>{users.length} Personen</Text>
+                          <Text style={dynamicStyles.shiftModernInput}>{(users || []).length} Personen</Text>
                         </View>
                       </View>
                     )
