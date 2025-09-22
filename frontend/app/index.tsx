@@ -12732,9 +12732,28 @@ Beispielinhalt:
                 <Text style={[dynamicStyles.modernCreateSectionTitle, { color: colors.text }]}>
                   Sichtbarkeit
                 </Text>
-                <TouchableOpacity style={[dynamicStyles.modernPrivacyOption, { backgroundColor: colors.background }]}>
+                
+                {/* Öffentlich Option */}
+                <TouchableOpacity 
+                  style={[
+                    dynamicStyles.modernPrivacyOption, 
+                    { 
+                      backgroundColor: colors.background,
+                      borderColor: channelVisibility === 'public' ? colors.primary : colors.border,
+                      borderWidth: channelVisibility === 'public' ? 2 : 1
+                    }
+                  ]}
+                  onPress={() => {
+                    setChannelVisibility('public');
+                    console.log('✅ Sichtbarkeit: Öffentlich');
+                  }}
+                  activeOpacity={0.7}
+                >
                   <View style={dynamicStyles.modernPrivacyLeft}>
-                    <View style={[dynamicStyles.modernPrivacyIcon, { backgroundColor: colors.primary + '20' }]}>
+                    <View style={[
+                      dynamicStyles.modernPrivacyIcon, 
+                      { backgroundColor: colors.primary + '20' }
+                    ]}>
                       <Ionicons name="people" size={20} color={colors.primary} />
                     </View>
                     <View>
@@ -12746,7 +12765,51 @@ Beispielinhalt:
                       </Text>
                     </View>
                   </View>
-                  <Ionicons name="checkmark-circle" size={24} color={colors.primary} />
+                  <Ionicons 
+                    name={channelVisibility === 'public' ? "checkmark-circle" : "ellipse-outline"} 
+                    size={24} 
+                    color={channelVisibility === 'public' ? colors.primary : colors.textMuted} 
+                  />
+                </TouchableOpacity>
+                
+                {/* Privat Option */}
+                <TouchableOpacity 
+                  style={[
+                    dynamicStyles.modernPrivacyOption, 
+                    { 
+                      backgroundColor: colors.background,
+                      borderColor: channelVisibility === 'private' ? colors.primary : colors.border,
+                      borderWidth: channelVisibility === 'private' ? 2 : 1,
+                      marginTop: 12
+                    }
+                  ]}
+                  onPress={() => {
+                    setChannelVisibility('private');
+                    console.log('✅ Sichtbarkeit: Privat');
+                  }}
+                  activeOpacity={0.7}
+                >
+                  <View style={dynamicStyles.modernPrivacyLeft}>
+                    <View style={[
+                      dynamicStyles.modernPrivacyIcon, 
+                      { backgroundColor: '#F59E0B' + '20' }
+                    ]}>
+                      <Ionicons name="lock-closed" size={20} color="#F59E0B" />
+                    </View>
+                    <View>
+                      <Text style={[dynamicStyles.modernPrivacyTitle, { color: colors.text }]}>
+                        Privat
+                      </Text>
+                      <Text style={[dynamicStyles.modernPrivacyDesc, { color: colors.textMuted }]}>
+                        Nur ausgewählte Mitglieder
+                      </Text>
+                    </View>
+                  </View>
+                  <Ionicons 
+                    name={channelVisibility === 'private' ? "checkmark-circle" : "ellipse-outline"} 
+                    size={24} 
+                    color={channelVisibility === 'private' ? colors.primary : colors.textMuted} 
+                  />
                 </TouchableOpacity>
               </View>
               
