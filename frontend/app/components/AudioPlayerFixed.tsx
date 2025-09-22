@@ -14,7 +14,11 @@ let FileSystem: any;
 
 try {
   // Try new expo-audio first
-  Audio = require('expo-audio').Audio;
+  const { AudioPlayer } = require('expo-audio');
+  Audio = { 
+    Sound: AudioPlayer,
+    setAudioModeAsync: AudioPlayer.setAudioModeAsync
+  };
   console.log('✅ Using expo-audio for playback');
 } catch (error) {
   try {
