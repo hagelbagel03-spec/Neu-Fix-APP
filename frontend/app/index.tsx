@@ -9203,7 +9203,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     modernChannelsList: {
       flex: 1,
-      backgroundColor: '#F8F9FA',
     },
     modernChannelsSection: {
       marginTop: 24,
