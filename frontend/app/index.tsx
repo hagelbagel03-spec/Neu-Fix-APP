@@ -12223,7 +12223,7 @@ Beispielinhalt:
                     style={[dynamicStyles.colorApplyButton, { backgroundColor: appConfig.primary_color || colors.primary }]}
                     onPress={async () => {
                       try {
-                        const response = await fetch(`${API_BASE_URL}/admin/config`, {
+                        const response = await fetch(`${API_URL}/admin/config`, {
                           method: 'PUT',
                           headers: {
                             'Content-Type': 'application/json',
