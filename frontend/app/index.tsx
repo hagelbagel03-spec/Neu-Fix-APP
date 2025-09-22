@@ -13062,16 +13062,28 @@ Beispielinhalt:
               </View>
             )}
             
-            {/* Empty State */}
+            {/* System-konsistenter Empty State */}
             {currentChannelMessages.length === 0 && (
-              <View style={dynamicStyles.chatEmptyState}>
-                <Ionicons name="chatbubbles-outline" size={60} color={colors.textMuted} />
-                <Text style={[dynamicStyles.chatEmptyText, { color: colors.textMuted }]}>
+              <View style={[dynamicStyles.modernChatEmptyState, { backgroundColor: colors.background }]}>
+                <View style={[dynamicStyles.modernEmptyIcon, { backgroundColor: colors.primary + '10' }]}>
+                  <Text style={dynamicStyles.modernEmptyEmoji}>
+                    {selectedChannel === 'general' ? '💬' : 
+                     selectedChannel === 'emergency' ? '🚨' : 
+                     selectedChannel === 'service' ? '🔧' : '👑'}
+                  </Text>
+                </View>
+                <Text style={[dynamicStyles.modernEmptyTitle, { color: colors.text }]}>
                   Noch keine Nachrichten
                 </Text>
-                <Text style={[dynamicStyles.chatEmptySubtext, { color: colors.textMuted }]}>
-                  Starte die Unterhaltung!
+                <Text style={[dynamicStyles.modernEmptySubtext, { color: colors.textSecondary }]}>
+                  Starte die Unterhaltung im {availableChannels.find(ch => ch.id === selectedChannel)?.name || 'Chat'}-Kanal
                 </Text>
+                <View style={[dynamicStyles.modernEmptyTips, { backgroundColor: colors.surface }]}>
+                  <Text style={[dynamicStyles.modernEmptyTipsTitle, { color: colors.text }]}>💡 Tipp:</Text>
+                  <Text style={[dynamicStyles.modernEmptyTipsText, { color: colors.textSecondary }]}>
+                    Nachrichten werden automatisch alle 3 Sekunden aktualisiert
+                  </Text>
+                </View>
               </View>
             )}
           </ScrollView>
