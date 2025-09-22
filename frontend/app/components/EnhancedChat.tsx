@@ -160,7 +160,7 @@ const EnhancedChat: React.FC<EnhancedChatProps> = ({
           styles.messageContainer,
           isOwnMessage ? styles.ownMessage : styles.otherMessage
         ]}>
-          <AudioPlayer
+          <AudioPlayerFixed
             audioBase64={item.audio_data}
             duration={item.audio_duration}
             colors={colors}
