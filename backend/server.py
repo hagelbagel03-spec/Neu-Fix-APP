@@ -1279,6 +1279,13 @@ async def send_message(message_data: MessageCreate, current_user: User = Depends
     message_dict['sender_name'] = current_user.username  # Add sender name
     message_dict['timestamp'] = datetime.utcnow()  # Add timestamp
     message_dict['created_at'] = datetime.utcnow()  # Add created_at for compatibility
+    
+    # Handle voice messages
+    if message_data.message_type == 'voice':
+        message_dict['content'] = f"🎤 Sprachnachricht ({message_data.audio_duration}s)"
+        message_dict['audio_data'] = message_data.audio_data
+        message_dict['audio_duration'] = message_data.audio_duration
+    
     message_obj = Message(**message_dict)
     
     await db.messages.insert_one(message_obj.dict())
