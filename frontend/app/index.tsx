@@ -12665,15 +12665,23 @@ Beispielinhalt:
                       style={[
                         dynamicStyles.modernIconOption,
                         { 
-                          backgroundColor: colors.background,
-                          borderColor: colors.border
+                          backgroundColor: selectedChannelIcon === emoji ? colors.primary + '20' : colors.background,
+                          borderColor: selectedChannelIcon === emoji ? colors.primary : colors.border,
+                          borderWidth: selectedChannelIcon === emoji ? 2 : 1
                         }
                       ]}
                       onPress={() => {
-                        // Icon selection logic could be added here
+                        setSelectedChannelIcon(emoji);
+                        console.log('✅ Icon ausgewählt:', emoji);
                       }}
+                      activeOpacity={0.7}
                     >
                       <Text style={dynamicStyles.modernIconEmoji}>{emoji}</Text>
+                      {selectedChannelIcon === emoji && (
+                        <View style={dynamicStyles.modernIconCheckmark}>
+                          <Ionicons name="checkmark" size={16} color={colors.primary} />
+                        </View>
+                      )}
                     </TouchableOpacity>
                   ))}
                 </View>
