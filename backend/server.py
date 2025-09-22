@@ -1321,14 +1321,25 @@ async def get_private_messages(unread_only: bool = False, current_user: User = D
 
 @api_router.post("/messages", response_model=Message)
 async def send_message(message_data: MessageCreate, current_user: User = Depends(get_current_user)):
-    message_dict = message_data.dict()
-    message_dict['sender_id'] = current_user.id
-    message_dict['sender_name'] = current_user.username  # Add sender name
-    message_dict['timestamp'] = datetime.utcnow()  # Add timestamp
-    message_dict['created_at'] = datetime.utcnow()  # Add created_at for compatibility
-    message_obj = Message(**message_dict)
+    # Check if user has access to channel
+    if hasattr(message_data, 'channel') and message_data.channel != 'general':
+        channel = await db.channels.find_one({"id": message_data.channel})
+        if channel and channel.get("visibility") == "private":
+            if current_user.id not in channel.get("allowed_users", []) and current_user.id != channel.get("creator_id"):
+                raise HTTPException(status_code=403, detail="Access denied to private channel")
     
-    await db.messages.insert_one(message_obj.dict())
+    message_obj = Message(
+        content=message_data.content,
+        sender_id=current_user.id,
+        sender_name=current_user.username,
+        timestamp=datetime.now(),
+        channel=getattr(message_data, 'channel', 'general'),
+        message_type=getattr(message_data, 'message_type', 'text'),
+        audio_data=getattr(message_data, 'audio_data', None),
+        duration=getattr(message_data, 'duration', None)
+    )
+    result = await db.messages.insert_one(message_obj.dict())
+    print(f"💬 Message sent to channel '{message_obj.channel}' by {current_user.username}")
     
     # Emit to socket room
     await sio.emit('new_message', message_obj.dict(), room=message_data.channel)
