@@ -1084,9 +1084,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const [isTyping, setIsTyping] = useState(false);
   const [chatUsers, setChatUsers] = useState({});
   const [chatInterval, setChatInterval] = useState(null);
-  const [newMessage, setNewMessage] = useState('');
-  const [sendingMessage, setSendingMessage] = useState(false);
-  const [selectedChannel, setSelectedChannel] = useState('general');
   
   // Database states
   const [persons, setPersons] = useState([]);  
