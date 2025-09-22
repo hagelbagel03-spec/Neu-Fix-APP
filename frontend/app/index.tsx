@@ -3273,6 +3273,91 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     }
   };
 
+  // Professional Chat System Functions
+  const loadChannelMessages = async (channel) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/messages?channel=${channel}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      
+      if (response.ok) {
+        const messages = await response.json();
+        // Sortiere Nachrichten nach Zeitstempel (älteste zuerst, neueste unten)
+        const sortedMessages = messages.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+        setCurrentChannelMessages(sortedMessages);
+        
+        // Auto-scroll zum Ende nach kurzer Verzögerung
+        setTimeout(() => {
+          if (chatScrollViewRef) {
+            chatScrollViewRef.scrollToEnd({ animated: true });
+          }
+        }, 100);
+      }
+    } catch (error) {
+      console.error('❌ Fehler beim Laden der Nachrichten:', error);
+    }
+  };
+
+  const sendChatMessage = async () => {
+    if (!newMessage.trim() || sendingMessage) return;
+    
+    setSendingMessage(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/messages`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          content: newMessage.trim(),
+          channel: selectedChannel,
+          sender_id: user.id,
+          sender_name: user.username,
+          timestamp: new Date().toISOString()
+        })
+      });
+
+      if (response.ok) {
+        setNewMessage('');
+        // Lade Nachrichten neu um die neue Nachricht zu zeigen
+        await loadChannelMessages(selectedChannel);
+      } else {
+        Alert.alert('❌ Fehler', 'Nachricht konnte nicht gesendet werden');
+      }
+    } catch (error) {
+      console.error('❌ Chat senden Fehler:', error);
+      Alert.alert('❌ Fehler', 'Nachricht konnte nicht gesendet werden');
+    } finally {
+      setSendingMessage(false);
+    }
+  };
+
+  const startChatRealtime = () => {
+    // Stoppe vorheriges Interval
+    if (chatInterval) {
+      clearInterval(chatInterval);
+    }
+    
+    // Starte Echtzeit-Updates alle 2 Sekunden
+    const interval = setInterval(() => {
+      if (showModernChatModal && selectedChannel) {
+        loadChannelMessages(selectedChannel);
+      }
+    }, 2000);
+    
+    setChatInterval(interval);
+  };
+
+  const stopChatRealtime = () => {
+    if (chatInterval) {
+      clearInterval(chatInterval);
+      setChatInterval(null);
+    }
+  };
+
+  // Load messages for a specific channel (for chat modal)
+  const loadMessages = async (channel) => {
   // Load messages for specific channel
   const loadChannelMessages = async (channelId) => {
     try {
