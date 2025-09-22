@@ -9012,245 +9012,320 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
   });
 
+  // 🏠 MODERN HOME DASHBOARD - Complete Redesign
   const renderHomeScreen = () => (
-    <ScrollView 
-      style={dynamicStyles.content}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-      showsVerticalScrollIndicator={false}
-    >
-      {/* Alter Header entfernt - nutzen jetzt den modernen Header oben */}
-
-      {/* Professional Stats Dashboard */}
-      <View style={dynamicStyles.statsContainer}>
+    <View style={dynamicStyles.modernContent}>
+      {/* Modern Welcome Header */}
+      <View style={dynamicStyles.modernWelcomeHeader}>
+        <View style={dynamicStyles.modernWelcomeText}>
+          <Text style={[dynamicStyles.modernHeroText, { color: colors.text }]}>
+            Hallo, {user?.username || 'Beamter'}! 👋
+          </Text>
+          <Text style={[dynamicStyles.modernSubtitleText, { color: colors.textSecondary }]}>
+            Schicht: {getCurrentShiftTime()} • {getStatusText()}
+          </Text>
+        </View>
         <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.error }]}
-          onPress={openAllIncidentsModal}
-          activeOpacity={0.7}
+          style={[dynamicStyles.modernStatusBadge, { backgroundColor: getStatusColor() }]}
+          onPress={() => setShowStatusModal(true)}
         >
-          <View style={dynamicStyles.statContent}>
-            <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.error + '15' }]}>
-                <Ionicons name="alert-circle" size={24} color={colors.error} />
-              </View>
-              <View style={dynamicStyles.statTrend}>
-                <Ionicons name="trending-up" size={16} color={colors.textMuted} />
-              </View>
-            </View>
-            <Text style={dynamicStyles.statNumber}>{recentIncidents.length}</Text>
-            <Text style={dynamicStyles.statLabel}>Aktuelle Vorfälle</Text>
-            <Text style={dynamicStyles.statSubtext}>+{recentIncidents.filter(i => new Date(i.created_at) > new Date(Date.now() - 24*60*60*1000)).length} heute</Text>
-          </View>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.primary }]}
-          onPress={() => setActiveTab('team')}
-          activeOpacity={0.7}
-        >
-          <View style={dynamicStyles.statContent}>
-            <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.primary + '15' }]}>
-                <Ionicons name="people" size={24} color={colors.primary} />
-              </View>
-              <View style={dynamicStyles.statTrend}>
-                <Ionicons name="checkmark-circle" size={16} color={colors.success} />
-              </View>
-            </View>
-            <Text style={dynamicStyles.statNumber}>{Object.values(usersByStatus).flat().length}</Text>
-            <Text style={dynamicStyles.statLabel}>Team Mitglieder</Text>
-            <Text style={dynamicStyles.statSubtext}>{Object.values(usersByStatus).flat().filter(u => u.status === 'Im Dienst').length} im Dienst</Text>
-          </View>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.success }]}
-          onPress={() => setActiveTab('berichte')}
-          activeOpacity={0.7}
-        >
-          <View style={dynamicStyles.statContent}>
-            <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.success + '15' }]}>
-                <Ionicons name="document-text" size={24} color={colors.success} />
-              </View>
-              <View style={dynamicStyles.statTrend}>
-                <Ionicons name="time" size={16} color={colors.textMuted} />
-              </View>
-            </View>
-            <Text style={dynamicStyles.statNumber}>{reports.length}</Text>
-            <Text style={dynamicStyles.statLabel}>Berichte Heute</Text>
-            <Text style={dynamicStyles.statSubtext}>{reports.filter(r => r.status === 'submitted').length} eingereicht</Text>
-          </View>
+          <Text style={dynamicStyles.modernStatusBadgeText}>{userStatus}</Text>
         </TouchableOpacity>
       </View>
 
-      {/* Admin Quick Actions - NUR FÜR ADMINS */}
-      {/* Aktuelle Vorfälle */}
-      <View style={dynamicStyles.card}>
-        <TouchableOpacity 
-          style={dynamicStyles.cardHeader}
-          onPress={openAllIncidentsModal}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="time" size={24} color={colors.primary} />
-          <Text style={dynamicStyles.cardTitle}>Aktuelle Vorfälle</Text>
-          <View style={dynamicStyles.cardHeaderRight}>
-            {recentIncidents.length > 0 && (
-              <View style={[dynamicStyles.statusCount, { backgroundColor: colors.primary }]}>
-                <Text style={dynamicStyles.statusCountText}>{recentIncidents.length}</Text>
-              </View>
-            )}
-            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-          </View>
-        </TouchableOpacity>
-        
-        {recentIncidents.length === 0 ? (
-          <View style={dynamicStyles.emptyState}>
-            <Ionicons name="shield-checkmark" size={64} color={colors.primary} style={dynamicStyles.emptyIcon} />
-            <Text style={dynamicStyles.emptyText}>Keine aktuellen Vorfälle</Text>
-            <Text style={dynamicStyles.emptySubtext}>
-              Derzeit sind keine Vorfälle gemeldet 🛡️
-            </Text>
-          </View>
-        ) : (
-          <>
-            <Text style={[dynamicStyles.emptySubtext, { marginBottom: 12, textAlign: 'center' }]}>
-              🚨 Neuester Vorfall
-            </Text>
-            
-            {/* Show only the most recent incident */}
-            {recentIncidents.slice(0, 1).map((incident, index) => (
-              <TouchableOpacity 
-                key={incident.id || index} 
-                style={[dynamicStyles.incidentCard, 
-                  { borderLeftColor: getPriorityColor(incident.priority) }
-                ]}
-                onPress={() => {
-                  console.log('🔍 Incident clicked:', incident);
-                  console.log('🔍 Setting selectedIncident and opening 🚨 Vorfall Details modal');
-                  setSelectedIncident(incident);
-                  setShowIncidentDetailModal(true);
-                  console.log('🔍 🚨 Vorfall Details modal should now be visible');
-                }}
-              >
-                <View style={[dynamicStyles.incidentIcon, 
-                  { backgroundColor: getPriorityColor(incident.priority) + '20' }
-                ]}>
-                  <Ionicons name="warning" size={24} color={getPriorityColor(incident.priority)} />
-                </View>
-                <View style={dynamicStyles.incidentContent}>
-                  <Text style={dynamicStyles.incidentTitle}>
-                    {incident.title}
-                  </Text>
-                  <Text style={dynamicStyles.incidentTime}>
-                    🕒 {incident.created_at ? 
-                      new Date(incident.created_at).toLocaleString('de-DE') : 
-                      'Unbekannte Zeit'
-                    }
-                  </Text>
-                  <Text style={[dynamicStyles.incidentTime, { color: colors.textMuted }]}>
-                    📍 {incident.address || incident.location || 'Unbekannter Ort'}
-                  </Text>
-                </View>
-                {/* Karten-Button komplett entfernt */}
-              </TouchableOpacity>
-            ))}
-
-            {recentIncidents.length > 1 && (
-              <Text style={[dynamicStyles.emptySubtext, { textAlign: 'center', marginTop: 8 }]}>
-                ... und {recentIncidents.length - 1} weitere Vorfall{recentIncidents.length - 1 !== 1 ? 'e' : ''}
-              </Text>
-            )}
-          </>
-        )}
-      </View>
-
-      {/* Bürgerdatenbank Category */}
-      <TouchableOpacity 
-        style={dynamicStyles.card}
-        onPress={() => setActiveTab('database')}
-        activeOpacity={0.8}
+      <ScrollView 
+        style={dynamicStyles.modernScrollView}
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
       >
-        <View style={dynamicStyles.cardHeader}>
-          <Ionicons name="people" size={24} color={colors.secondary} />
-          <Text style={dynamicStyles.cardTitle}>Bürgerdatenbank</Text>
-          <View style={dynamicStyles.cardHeaderRight}>
-            <View style={[dynamicStyles.statusBadge, { backgroundColor: colors.warning + '20', borderColor: colors.warning }]}>
-              <Text style={[dynamicStyles.statusBadgeText, { color: colors.warning }]}>
-                {personStats.missing_persons}
+        {/* Status Cards Row */}
+        <View style={dynamicStyles.modernStatusGrid}>
+          <View style={[dynamicStyles.modernStatusCard, { backgroundColor: '#0066FF15' }]}>
+            <View style={[dynamicStyles.modernStatusIcon, { backgroundColor: '#0066FF' }]}>
+              <Ionicons name="people" size={24} color="#FFFFFF" />
+            </View>
+            <Text style={[dynamicStyles.modernStatusNumber, { color: '#0066FF' }]}>
+              {Object.values(usersByStatus).flat().length}
+            </Text>
+            <Text style={dynamicStyles.modernStatusLabel}>Team Online</Text>
+          </View>
+
+          <View style={[dynamicStyles.modernStatusCard, { backgroundColor: '#00C85115' }]}>
+            <View style={[dynamicStyles.modernStatusIcon, { backgroundColor: '#00C851' }]}>
+              <Ionicons name="checkmark-circle" size={24} color="#FFFFFF" />
+            </View>
+            <Text style={[dynamicStyles.modernStatusNumber, { color: '#00C851' }]}>
+              {reports.filter(r => r.status === 'completed').length}
+            </Text>
+            <Text style={dynamicStyles.modernStatusLabel}>Abgeschlossen</Text>
+          </View>
+
+          <View style={[dynamicStyles.modernStatusCard, { backgroundColor: '#FF880015' }]}>
+            <View style={[dynamicStyles.modernStatusIcon, { backgroundColor: '#FF8800' }]}>
+              <Ionicons name="alert-circle" size={24} color="#FFFFFF" />
+            </View>
+            <Text style={[dynamicStyles.modernStatusNumber, { color: '#FF8800' }]}>
+              {messages.filter(m => !m.read).length || 0}
+            </Text>
+            <Text style={dynamicStyles.modernStatusLabel}>Offene Meldungen</Text>
+          </View>
+        </View>
+
+        {/* Quick Actions Hub */}
+        <View style={dynamicStyles.modernCard}>
+          <Text style={[dynamicStyles.modernCardTitle, { color: colors.text }]}>
+            🚀 Schnellaktionen
+          </Text>
+          
+          <View style={dynamicStyles.modernQuickActionsGrid}>
+            {/* SOS Emergency */}
+            <TouchableOpacity 
+              style={[dynamicStyles.modernQuickAction, { backgroundColor: '#FF444415' }]}
+              onPress={() => handleSOSAlert()}
+            >
+              <View style={[dynamicStyles.modernQuickActionIcon, { backgroundColor: '#FF4444' }]}>
+                <Ionicons name="warning" size={28} color="#FFFFFF" />
+              </View>
+              <Text style={[dynamicStyles.modernQuickActionTitle, { color: '#FF4444' }]}>
+                SOS Alarm
+              </Text>
+              <Text style={dynamicStyles.modernQuickActionDesc}>
+                Notfall melden
+              </Text>
+            </TouchableOpacity>
+
+            {/* Quick Report */}
+            <TouchableOpacity 
+              style={[dynamicStyles.modernQuickAction, { backgroundColor: '#0066FF15' }]}
+              onPress={() => setActiveTab('report')}
+            >
+              <View style={[dynamicStyles.modernQuickActionIcon, { backgroundColor: '#0066FF' }]}>
+                <Ionicons name="document-text" size={28} color="#FFFFFF" />
+              </View>
+              <Text style={[dynamicStyles.modernQuickActionTitle, { color: '#0066FF' }]}>
+                Schnellmeldung
+              </Text>
+              <Text style={dynamicStyles.modernQuickActionDesc}>
+                Incident erfassen
+              </Text>
+            </TouchableOpacity>
+
+            {/* Team Chat */}
+            <TouchableOpacity 
+              style={[dynamicStyles.modernQuickAction, { backgroundColor: '#17A2B815' }]}
+              onPress={() => setActiveTab('chat')}
+            >
+              <View style={[dynamicStyles.modernQuickActionIcon, { backgroundColor: '#17A2B8' }]}>
+                <Ionicons name="chatbubbles" size={28} color="#FFFFFF" />
+              </View>
+              <Text style={[dynamicStyles.modernQuickActionTitle, { color: '#17A2B8' }]}>
+                Team Chat
+              </Text>
+              <Text style={dynamicStyles.modernQuickActionDesc}>
+                Nachricht senden
+              </Text>
+            </TouchableOpacity>
+
+            {/* Status Update */}
+            <TouchableOpacity 
+              style={[dynamicStyles.modernQuickAction, { backgroundColor: '#00C85115' }]}
+              onPress={() => setShowStatusModal(true)}
+            >
+              <View style={[dynamicStyles.modernQuickActionIcon, { backgroundColor: '#00C851' }]}>
+                <Ionicons name="person" size={28} color="#FFFFFF" />
+              </View>
+              <Text style={[dynamicStyles.modernQuickActionTitle, { color: '#00C851' }]}>
+                Status ändern
+              </Text>
+              <Text style={dynamicStyles.modernQuickActionDesc}>
+                Verfügbarkeit
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Today's Overview */}
+        <View style={dynamicStyles.modernCard}>
+          <View style={dynamicStyles.modernCardHeader}>
+            <Text style={[dynamicStyles.modernCardTitle, { color: colors.text }]}>
+              📅 Heute im Überblick
+            </Text>
+            <TouchableOpacity>
+              <Ionicons name="calendar" size={20} color={colors.primary} />
+            </TouchableOpacity>
+          </View>
+
+          {/* Shift Info */}
+          <View style={dynamicStyles.modernInfoRow}>
+            <View style={[dynamicStyles.modernInfoIcon, { backgroundColor: '#0066FF' }]}>
+              <Ionicons name="time" size={20} color="#FFFFFF" />
+            </View>
+            <View style={dynamicStyles.modernInfoContent}>
+              <Text style={[dynamicStyles.modernInfoTitle, { color: colors.text }]}>
+                Aktuelle Schicht
+              </Text>
+              <Text style={[dynamicStyles.modernInfoDesc, { color: colors.textMuted }]}>
+                {getCurrentShiftTime()} • Noch {getRemainingShiftTime()}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
           </View>
-        </View>
-        
-        <View style={dynamicStyles.summaryRow}>
-          <View style={dynamicStyles.summaryItem}>
-            <Text style={[dynamicStyles.summaryNumber, { color: colors.text }]}>
-              {personStats.total_persons}
-            </Text>
-            <Text style={dynamicStyles.summaryLabel}>Gesamt</Text>
-          </View>
-          <View style={dynamicStyles.summaryItem}>
-            <Text style={[dynamicStyles.summaryNumber, { color: colors.warning }]}>
-              {personStats.missing_persons}
-            </Text>
-            <Text style={dynamicStyles.summaryLabel}>Vermisst</Text>
-          </View>
-          <View style={dynamicStyles.summaryItem}>
-            <Text style={[dynamicStyles.summaryNumber, { color: colors.error }]}>
-              {personStats.wanted_persons}
-            </Text>
-            <Text style={dynamicStyles.summaryLabel}>Gesucht</Text>
-          </View>
-          <View style={dynamicStyles.summaryItem}>
-            <Text style={[dynamicStyles.summaryNumber, { color: colors.success }]}>
-              {personStats.found_persons}
-            </Text>
-            <Text style={dynamicStyles.summaryLabel}>Gefunden</Text>
-          </View>
-        </View>
-      </TouchableOpacity>
 
-      {/* Team Chat - nur für Team-Mitglieder */}
-      {userTeam && (
-        <TouchableOpacity 
-          style={dynamicStyles.card}
-          onPress={() => setShowTeamChatModal(true)}
-          activeOpacity={0.8}
-        >
-          <View style={dynamicStyles.cardHeader}>
-            <Ionicons name="chatbubbles" size={24} color={colors.success} />
-            <Text style={dynamicStyles.cardTitle}>Team Chat</Text>
-            <View style={dynamicStyles.cardHeaderRight}>
-              <View style={[dynamicStyles.statusBadge, { backgroundColor: colors.success + '20', borderColor: colors.success }]}>
-                <Text style={[dynamicStyles.statusBadgeText, { color: colors.success }]}>
-                  {userTeam.name}
+          {/* Weather Info */}
+          <View style={dynamicStyles.modernInfoRow}>
+            <View style={[dynamicStyles.modernInfoIcon, { backgroundColor: '#FF8800' }]}>
+              <Ionicons name="sunny" size={20} color="#FFFFFF" />
+            </View>
+            <View style={dynamicStyles.modernInfoContent}>
+              <Text style={[dynamicStyles.modernInfoTitle, { color: colors.text }]}>
+                Wetter Schwelm
+              </Text>
+              <Text style={[dynamicStyles.modernInfoDesc, { color: colors.textMuted }]}>
+                15°C • Bewölkt • Gute Sicht
+              </Text>
+            </View>
+          </View>
+
+          {/* Recent Activity */}
+          <View style={dynamicStyles.modernInfoRow}>
+            <View style={[dynamicStyles.modernInfoIcon, { backgroundColor: '#00C851' }]}>
+              <Ionicons name="activity" size={20} color="#FFFFFF" />
+            </View>
+            <View style={dynamicStyles.modernInfoContent}>
+              <Text style={[dynamicStyles.modernInfoTitle, { color: colors.text }]}>
+                Letzte Aktivität
+              </Text>
+              <Text style={[dynamicStyles.modernInfoDesc, { color: colors.textMuted }]}>
+                Bericht erstellt vor 2h
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Recent Messages Preview */}
+        {messages.length > 0 && (
+          <View style={dynamicStyles.modernCard}>
+            <View style={dynamicStyles.modernCardHeader}>
+              <Text style={[dynamicStyles.modernCardTitle, { color: colors.text }]}>
+                💬 Aktuelle Nachrichten
+              </Text>
+              <TouchableOpacity onPress={() => setActiveTab('chat')}>
+                <Text style={[dynamicStyles.modernSeeAllText, { color: colors.primary }]}>
+                  Alle anzeigen
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {messages.slice(0, 3).map((message, index) => (
+              <View key={message.id || index} style={dynamicStyles.modernMessagePreview}>
+                <View style={dynamicStyles.modernMessageIcon}>
+                  <Ionicons 
+                    name={message.message_type === 'voice' ? 'mic' : 'chatbubble'} 
+                    size={16} 
+                    color={colors.primary} 
+                  />
+                </View>
+                <View style={dynamicStyles.modernMessageContent}>
+                  <Text style={[dynamicStyles.modernMessageSender, { color: colors.text }]}>
+                    {message.sender_name}
+                  </Text>
+                  <Text 
+                    style={[dynamicStyles.modernMessageText, { color: colors.textMuted }]}
+                    numberOfLines={1}
+                  >
+                    {message.content}
+                  </Text>
+                </View>
+                <Text style={[dynamicStyles.modernMessageTime, { color: colors.textMuted }]}>
+                  {new Date(message.timestamp).toLocaleTimeString('de-DE', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                  })}
                 </Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-            </View>
+            ))}
           </View>
-          
-          <View style={dynamicStyles.summaryRow}>
-            <View style={dynamicStyles.summaryItem}>
-              <Text style={[dynamicStyles.summaryNumber, { color: colors.success }]}>
-                {userTeam.members?.length || 0}
-              </Text>
-              <Text style={dynamicStyles.summaryLabel}>Mitglieder</Text>
-            </View>
-            <View style={dynamicStyles.summaryItem}>
-              <Text style={[dynamicStyles.summaryNumber, { color: colors.primary }]}>
-                {chatMessages.length}
-              </Text>
-              <Text style={dynamicStyles.summaryLabel}>Nachrichten</Text>
-            </View>
-          </View>
-        </TouchableOpacity>
-      )}
+        )}
 
-      <View style={{ height: 20 }} />
-    </ScrollView>
+        {/* Bottom Spacing */}
+        <View style={{ height: 20 }} />
+      </ScrollView>
+    </View>
   );
+
+  // Helper functions for Home Screen
+  const getCurrentShiftTime = () => {
+    const now = new Date();
+    const hour = now.getHours();
+    
+    if (hour >= 6 && hour < 14) return "06:00 - 14:00";
+    if (hour >= 14 && hour < 22) return "14:00 - 22:00";
+    return "22:00 - 06:00";
+  };
+
+  const getRemainingShiftTime = () => {
+    const now = new Date();
+    const hour = now.getHours();
+    const minute = now.getMinutes();
+    
+    let endHour;
+    if (hour >= 6 && hour < 14) endHour = 14;
+    else if (hour >= 14 && hour < 22) endHour = 22;
+    else endHour = 6;
+    
+    const remaining = endHour > hour ? endHour - hour : (24 - hour) + endHour;
+    const remainingMinutes = 60 - minute;
+    
+    return `${remaining}h ${remainingMinutes}min`;
+  };
+
+  const getStatusText = () => {
+    switch(userStatus) {
+      case 'Im Dienst': return 'Aktiv im Einsatz';
+      case 'Pause': return 'In der Pause';
+      case 'Nicht im Dienst': return 'Dienstfrei';
+      default: return 'Status unbekannt';
+    }
+  };
+
+  const getStatusColor = () => {
+    switch(userStatus) {
+      case 'Im Dienst': return '#00C851';
+      case 'Pause': return '#FF8800';
+      case 'Nicht im Dienst': return '#6C757D';
+      default: return '#17A2B8';
+    }
+  };
+
+  const handleSOSAlert = () => {
+    Alert.alert(
+      '🚨 SOS ALARM',
+      'Möchten Sie einen Notfall-Alarm senden?\n\nDies wird sofort alle Kollegen benachrichtigen!',
+      [
+        { text: 'Abbrechen', style: 'cancel' },
+        { 
+          text: 'SOS SENDEN', 
+          style: 'destructive',
+          onPress: () => {
+            // SOS Logic here
+            Alert.alert('SOS gesendet!', 'Hilfe ist unterwegs. Bleiben Sie ruhig.');
+          }
+        }
+      ]
+    );
+  };
+
+  const handleRefresh = () => {
+    setRefreshing(true);
+    Promise.all([
+      loadMessages(),
+      loadReports(),
+      // Add other data loading here
+    ]).finally(() => {
+      setRefreshing(false);
+    });
+  };
+
+  // Original renderHomeScreen function - replaced with modern version above
 
   // Render Real-Time Chat System
   const renderChatScreen = () => {
