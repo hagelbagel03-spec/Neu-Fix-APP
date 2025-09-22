@@ -16,7 +16,16 @@ let FileSystem: any;
 
 try {
   // Try new expo-audio first
-  Audio = require('expo-audio').Audio;
+  const { AudioRecorder, AudioPlayer } = require('expo-audio');
+  Audio = { 
+    Recording: AudioRecorder,
+    requestPermissionsAsync: AudioRecorder.requestPermissionsAsync,
+    setAudioModeAsync: AudioPlayer.setAudioModeAsync,
+    RECORDING_OPTION_ANDROID_OUTPUT_FORMAT_MPEG_4: 'mp4',
+    RECORDING_OPTION_ANDROID_AUDIO_ENCODER_AAC: 'aac',
+    RECORDING_OPTION_IOS_OUTPUT_FORMAT_MPEG4AAC: 'mp4a',
+    RECORDING_OPTION_IOS_AUDIO_QUALITY_MEDIUM: 'medium'
+  };
   console.log('✅ Using expo-audio');
 } catch (error) {
   try {
