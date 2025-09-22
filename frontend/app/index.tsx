@@ -12639,7 +12639,11 @@ Beispielinhalt:
                 <TouchableOpacity
                   onPress={() => {
                     setShowCreateChannelModal(false);
+                    // Reset alle Felder
                     setNewChannelName('');
+                    setNewChannelDescription('');
+                    setSelectedChannelIcon('💬');
+                    setChannelVisibility('public');
                   }}
                   style={dynamicStyles.modernCreateCloseButton}
                 >
