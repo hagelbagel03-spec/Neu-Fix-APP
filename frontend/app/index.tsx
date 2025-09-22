@@ -3383,6 +3383,37 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     }
   };
 
+  // Lade verfügbare Team-Mitglieder für private Channels
+  const loadAvailableMembers = async () => {
+    try {
+      const response = await fetch(`${API_URL}/api/users`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      
+      if (response.ok) {
+        const members = await response.json();
+        // Entferne den aktuellen Benutzer aus der Liste
+        const filteredMembers = members.filter(member => member.id !== user.id);
+        setAvailableMembers(filteredMembers);
+        console.log(`👥 ${filteredMembers.length} verfügbare Mitglieder geladen`);
+      }
+    } catch (error) {
+      console.error('❌ Fehler beim Laden der Mitglieder:', error);
+    }
+  };
+
+  // Toggle Mitglieder-Auswahl
+  const toggleMemberSelection = (member) => {
+    setSelectedMembers(prev => {
+      const isSelected = prev.find(m => m.id === member.id);
+      if (isSelected) {
+        return prev.filter(m => m.id !== member.id);
+      } else {
+        return [...prev, member];
+      }
+    });
+  };
+
   // Load messages for a specific channel (for chat modal)
   const loadMessages = async (channel) => {
     // This function is now handled by the new loadChannelMessages above
