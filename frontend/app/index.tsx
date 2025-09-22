@@ -9728,19 +9728,23 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
   const renderBerichteScreen = () => (
     <View style={dynamicStyles.content}>
-      <View style={dynamicStyles.screenHeader}>
-        <Text style={dynamicStyles.screenTitle}>📊 Berichte & Archiv</Text>
-        <View style={dynamicStyles.headerActions}>
-          <TouchableOpacity 
-            style={dynamicStyles.addButton}
-            onPress={createNewReport}
-          >
-            <Ionicons name="add" size={20} color="#FFFFFF" />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => loadReports()}>
-            <Ionicons name="refresh" size={24} color={colors.primary} />
-          </TouchableOpacity>
+      {/* Modern Header */}
+      <View style={dynamicStyles.modernScreenHeader}>
+        <View style={dynamicStyles.modernScreenHeaderIcon}>
+          <Ionicons name="analytics" size={32} color={colors.primary} />
         </View>
+        <View style={dynamicStyles.modernScreenHeaderText}>
+          <Text style={dynamicStyles.modernScreenTitle}>📊 Berichte Dashboard</Text>
+          <Text style={dynamicStyles.modernScreenSubtitle}>
+            Moderne Übersicht und Statistiken
+          </Text>
+        </View>
+        <TouchableOpacity 
+          style={[dynamicStyles.modernScreenAction, { backgroundColor: colors.primary }]}
+          onPress={createNewReport}
+        >
+          <Ionicons name="add" size={20} color="#FFFFFF" />
+        </TouchableOpacity>
       </View>
 
       <ScrollView 
@@ -9748,56 +9752,168 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => loadReports()} />}
         showsVerticalScrollIndicator={false}
       >
-        {/* Professional Quick Action Card */}
-        <View style={[dynamicStyles.card, dynamicStyles.professionalCard]}>
-          <View style={dynamicStyles.professionalHeader}>
-            <View style={dynamicStyles.professionalIconContainer}>
-              <Ionicons name="document" size={32} color={colors.primary} />
+        {/* Statistics Cards */}
+        <View style={dynamicStyles.modernStatsGrid}>
+          <View style={[dynamicStyles.modernStatCard, { backgroundColor: colors.primary + '15' }]}>
+            <View style={[dynamicStyles.modernStatIcon, { backgroundColor: colors.primary }]}>
+              <Ionicons name="document-text" size={24} color="#FFFFFF" />
             </View>
-            <View style={dynamicStyles.professionalTitleContainer}>
-              <Text style={dynamicStyles.professionalTitle}>📝 Neuen Bericht erstellen</Text>
-              <Text style={dynamicStyles.professionalSubtitle}>Tagesberichte und Schichtprotokoll</Text>
-            </View>
+            <Text style={[dynamicStyles.modernStatNumber, { color: colors.primary }]}>
+              {reports.length}
+            </Text>
+            <Text style={dynamicStyles.modernStatLabel}>Gesamt Berichte</Text>
           </View>
-          
-          <TouchableOpacity 
-            style={[dynamicStyles.professionalActionButton, { backgroundColor: colors.primary }]}
-            onPress={createNewReport}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="add-circle" size={24} color="#FFFFFF" />
-            <Text style={dynamicStyles.professionalActionText}>Bericht schreiben</Text>
-            <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
-          </TouchableOpacity>
+
+          <View style={[dynamicStyles.modernStatCard, { backgroundColor: '#10B981' + '15' }]}>
+            <View style={[dynamicStyles.modernStatIcon, { backgroundColor: '#10B981' }]}>
+              <Ionicons name="checkmark-circle" size={24} color="#FFFFFF" />
+            </View>
+            <Text style={[dynamicStyles.modernStatNumber, { color: '#10B981' }]}>
+              {reports.filter(r => r.status === 'completed').length}
+            </Text>
+            <Text style={dynamicStyles.modernStatLabel}>Abgeschlossen</Text>
+          </View>
+
+          <View style={[dynamicStyles.modernStatCard, { backgroundColor: '#F59E0B' + '15' }]}>
+            <View style={[dynamicStyles.modernStatIcon, { backgroundColor: '#F59E0B' }]}>
+              <Ionicons name="create" size={24} color="#FFFFFF" />
+            </View>
+            <Text style={[dynamicStyles.modernStatNumber, { color: '#F59E0B' }]}>
+              {reports.filter(r => r.status === 'draft').length}
+            </Text>
+            <Text style={dynamicStyles.modernStatLabel}>Entwürfe</Text>
+          </View>
+
+          <View style={[dynamicStyles.modernStatCard, { backgroundColor: '#EF4444' + '15' }]}>
+            <View style={[dynamicStyles.modernStatIcon, { backgroundColor: '#EF4444' }]}>
+              <Ionicons name="time" size={24} color="#FFFFFF" />
+            </View>
+            <Text style={[dynamicStyles.modernStatNumber, { color: '#EF4444' }]}>
+              {reports.filter(r => r.status === 'pending').length}
+            </Text>
+            <Text style={dynamicStyles.modernStatLabel}>Ausstehend</Text>
+          </View>
         </View>
 
-        {/* Berichte Statistiken */}
-        <View style={dynamicStyles.card}>
-          <View style={dynamicStyles.cardHeader}>
-            <Ionicons name="bar-chart" size={24} color={colors.primary} />
-            <Text style={dynamicStyles.cardTitle}>Übersicht</Text>
-          </View>
+        {/* Quick Actions */}
+        <View style={dynamicStyles.modernCard}>
+          <Text style={dynamicStyles.modernCardTitle}>🚀 Schnellaktionen</Text>
           
-          <View style={dynamicStyles.statsContainer}>
-            <View style={dynamicStyles.statCard}>
-              <View style={[dynamicStyles.statIcon, { backgroundColor: '#DBEAFE' }]}>
-                <Ionicons name="document-text" size={20} color="#2563EB" />
-              </View>
-              <Text style={dynamicStyles.statNumber}>{reports.length}</Text>
-              <Text style={dynamicStyles.statLabel}>Gesamt{'\n'}Berichte</Text>
-            </View>
-            
-            <View style={dynamicStyles.statCard}>
-              <View style={[dynamicStyles.statIcon, { backgroundColor: '#FEF3C7' }]}>
-                <Ionicons name="create" size={20} color="#D97706" />
-              </View>
-              <Text style={dynamicStyles.statNumber}>
-                {reports.filter(r => r.status === 'draft').length}
+          <View style={dynamicStyles.modernActionGrid}>
+            <TouchableOpacity 
+              style={[dynamicStyles.modernActionCard, { backgroundColor: colors.primary + '10' }]}
+              onPress={createNewReport}
+            >
+              <Ionicons name="document-text" size={28} color={colors.primary} />
+              <Text style={[dynamicStyles.modernActionTitle, { color: colors.primary }]}>
+                Neuer Bericht
               </Text>
-              <Text style={dynamicStyles.statLabel}>Entwürfe</Text>
+              <Text style={dynamicStyles.modernActionSubtitle}>
+                Schichtbericht erstellen
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={[dynamicStyles.modernActionCard, { backgroundColor: '#10B981' + '10' }]}
+              onPress={() => loadReports()}
+            >
+              <Ionicons name="refresh" size={28} color="#10B981" />
+              <Text style={[dynamicStyles.modernActionTitle, { color: '#10B981' }]}>
+                Aktualisieren
+              </Text>
+              <Text style={dynamicStyles.modernActionSubtitle}>
+                Berichte neu laden
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={[dynamicStyles.modernActionCard, { backgroundColor: '#8B5CF6' + '10' }]}
+              onPress={() => console.log('Archive')}
+            >
+              <Ionicons name="archive" size={28} color="#8B5CF6" />
+              <Text style={[dynamicStyles.modernActionTitle, { color: '#8B5CF6' }]}>
+                Archiv
+              </Text>
+              <Text style={dynamicStyles.modernActionSubtitle}>
+                Alte Berichte anzeigen
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={[dynamicStyles.modernActionCard, { backgroundColor: '#F59E0B' + '10' }]}
+              onPress={() => console.log('Export')}
+            >
+              <Ionicons name="download" size={28} color="#F59E0B" />
+              <Text style={[dynamicStyles.modernActionTitle, { color: '#F59E0B' }]}>
+                Export
+              </Text>
+              <Text style={dynamicStyles.modernActionSubtitle}>
+                PDF generieren
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Recent Reports */}
+        <View style={dynamicStyles.modernCard}>
+          <View style={dynamicStyles.modernCardHeader}>
+            <Text style={dynamicStyles.modernCardTitle}>📋 Aktuelle Berichte</Text>
+            <TouchableOpacity onPress={() => loadReports()}>
+              <Ionicons name="refresh" size={20} color={colors.primary} />
+            </TouchableOpacity>
+          </View>
+
+          {reports.length === 0 ? (
+            <View style={dynamicStyles.modernEmptyState}>
+              <Ionicons name="document-text-outline" size={64} color={colors.textMuted} />
+              <Text style={[dynamicStyles.modernEmptyTitle, { color: colors.text }]}>
+                Keine Berichte vorhanden
+              </Text>
+              <Text style={[dynamicStyles.modernEmptySubtitle, { color: colors.textMuted }]}>
+                Erstellen Sie Ihren ersten Bericht
+              </Text>
+              <TouchableOpacity 
+                style={[dynamicStyles.modernPrimaryButton, { backgroundColor: colors.primary }]}
+                onPress={createNewReport}
+              >
+                <Ionicons name="add" size={20} color="#FFFFFF" />
+                <Text style={dynamicStyles.modernPrimaryButtonText}>Bericht erstellen</Text>
+              </TouchableOpacity>
             </View>
-            
-            <View style={dynamicStyles.statCard}>
+          ) : (
+            reports.slice(0, 5).map((report, index) => (
+              <TouchableOpacity 
+                key={report.id || index}
+                style={dynamicStyles.modernListItem}
+                onPress={() => console.log('View report:', report.id)}
+              >
+                <View style={dynamicStyles.modernListItemIcon}>
+                  <Ionicons 
+                    name={report.status === 'completed' ? 'checkmark-circle' : 
+                          report.status === 'draft' ? 'create' : 'time'} 
+                    size={24} 
+                    color={report.status === 'completed' ? '#10B981' : 
+                           report.status === 'draft' ? '#F59E0B' : '#EF4444'} 
+                  />
+                </View>
+                <View style={dynamicStyles.modernListItemContent}>
+                  <Text style={[dynamicStyles.modernListItemTitle, { color: colors.text }]}>
+                    {report.title || `Bericht ${index + 1}`}
+                  </Text>
+                  <Text style={[dynamicStyles.modernListItemSubtitle, { color: colors.textMuted }]}>
+                    {report.date || new Date().toLocaleDateString('de-DE')} • {report.author || 'Unbekannt'}
+                  </Text>
+                </View>
+                <View style={dynamicStyles.modernListItemAction}>
+                  <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+                </View>
+              </TouchableOpacity>
+            ))
+          )}
+        </View>
+      </ScrollView>
+    </View>
+  );
               <View style={[dynamicStyles.statIcon, { backgroundColor: '#D1FAE5' }]}>
                 <Ionicons name="checkmark-done" size={20} color="#059669" />
               </View>
