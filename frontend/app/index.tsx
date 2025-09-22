@@ -12720,6 +12720,8 @@ Beispielinhalt:
                     style={[dynamicStyles.modernCreateInput, { color: colors.text }]}
                     placeholder="Kurze Beschreibung des Channels"
                     placeholderTextColor={colors.textMuted}
+                    value={newChannelDescription}
+                    onChangeText={setNewChannelDescription}
                     maxLength={100}
                   />
                 </View>
