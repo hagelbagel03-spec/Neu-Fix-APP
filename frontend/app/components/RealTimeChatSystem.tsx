@@ -810,16 +810,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
+  channelTabContainer: {
+    marginRight: 8,
+    position: 'relative',
+  },
   channelTab: {
     paddingHorizontal: 16,
     paddingVertical: 8,
-    marginRight: 8,
     borderRadius: 20,
     borderWidth: 1,
   },
   channelTabText: {
     fontSize: 14,
     fontWeight: '500',
+  },
+  channelManagement: {
+    position: 'absolute',
+    top: -6,
+    right: -6,
+    flexDirection: 'row',
+  },
+  channelActionButton: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 2,
   },
   messagesList: {
     flex: 1,
