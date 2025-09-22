@@ -11768,6 +11768,116 @@ Beispielinhalt:
         theme={{ colors, isDarkMode }}
       />
 
+      {/* Channel Chat Modal */}
+      <Modal
+        visible={showChannelChatModal}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setShowChannelChatModal(false)}
+      >
+        <SafeAreaView style={[dynamicStyles.modalContainer, { backgroundColor: colors.background }]}>
+          <View style={[dynamicStyles.modalHeader, { backgroundColor: colors.surface }]}>
+            <TouchableOpacity onPress={() => setShowChannelChatModal(false)}>
+              <Ionicons name="close" size={24} color={colors.text} />
+            </TouchableOpacity>
+            <Text style={[dynamicStyles.modalTitle, { color: colors.text }]}>💬 Team Channels</Text>
+            <TouchableOpacity onPress={() => setShowCreateChannelModal(true)}>
+              <Ionicons name="add" size={24} color={colors.primary} />
+            </TouchableOpacity>
+          </View>
+          
+          <ScrollView style={{ flex: 1, padding: 16 }}>
+            {availableChannels.map((channel) => (
+              <TouchableOpacity
+                key={channel.id}
+                style={[dynamicStyles.channelCard, { backgroundColor: colors.surface, borderLeftColor: channel.color }]}
+                onPress={() => {
+                  setSelectedChannel(channel.id);
+                  setShowChannelChatModal(false);
+                  setShowChatModal(true);
+                }}
+              >
+                <View style={[dynamicStyles.channelIcon, { backgroundColor: channel.color + '20' }]}>
+                  <Text style={{ fontSize: 20 }}>
+                    {channel.id === 'general' ? '💬' : 
+                     channel.id === 'emergency' ? '🚨' : 
+                     channel.id === 'service' ? '🔧' : '👑'}
+                  </Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[dynamicStyles.channelName, { color: colors.text }]}>{channel.name}</Text>
+                  <Text style={[dynamicStyles.channelDescription, { color: colors.textSecondary }]}>{channel.description}</Text>
+                </View>
+                <View style={[dynamicStyles.channelBadge, { backgroundColor: channel.color }]}>
+                  <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: 'bold' }}>
+                    {channelMessages[channel.id]?.length || 0}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </SafeAreaView>
+      </Modal>
+
+      {/* Create Channel Modal */}
+      <Modal
+        visible={showCreateChannelModal}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setShowCreateChannelModal(false)}
+      >
+        <View style={dynamicStyles.modalOverlay}>
+          <View style={[dynamicStyles.smallModalContainer, { backgroundColor: colors.surface }]}>
+            <Text style={[dynamicStyles.modalTitle, { color: colors.text, marginBottom: 20 }]}>
+              Neuen Channel erstellen
+            </Text>
+            
+            <TextInput
+              style={[dynamicStyles.input, { backgroundColor: colors.background, color: colors.text }]}
+              placeholder="Channel-Name eingeben"
+              placeholderTextColor={colors.textMuted}
+              value={newChannelName}
+              onChangeText={setNewChannelName}
+              autoFocus
+            />
+            
+            <View style={dynamicStyles.modalActions}>
+              <TouchableOpacity
+                style={[dynamicStyles.modalButton, { backgroundColor: colors.border }]}
+                onPress={() => {
+                  setShowCreateChannelModal(false);
+                  setNewChannelName('');
+                }}
+              >
+                <Text style={{ color: colors.text }}>Abbrechen</Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity
+                style={[dynamicStyles.modalButton, { backgroundColor: colors.primary }]}
+                onPress={() => {
+                  if (newChannelName.trim()) {
+                    const newChannel = {
+                      id: newChannelName.toLowerCase().replace(/\s+/g, '-'),
+                      name: newChannelName.trim(),
+                      description: 'Benutzerdefinierter Channel',
+                      color: '#6B7280'
+                    };
+                    setAvailableChannels(prev => [...prev, newChannel]);
+                    setChannelMessages(prev => ({ ...prev, [newChannel.id]: [] }));
+                    setNewChannelName('');
+                    setShowCreateChannelModal(false);
+                    Alert.alert('✅ Erfolg', `Channel "${newChannel.name}" wurde erstellt!`);
+                  }
+                }}
+                disabled={!newChannelName.trim()}
+              >
+                <Text style={{ color: '#FFFFFF', fontWeight: '600' }}>Erstellen</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
       {/* Admin Settings Modal */}
       <Modal
         visible={showAdminSettingsModal}
