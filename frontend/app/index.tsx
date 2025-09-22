@@ -9914,6 +9914,271 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       textAlign: 'center',
     },
     
+    // Modern Team Management Styles
+    modernTeamHeader: {
+      backgroundColor: colors.surface,
+      marginHorizontal: 16,
+      marginTop: 16,
+      marginBottom: 16,
+      borderRadius: 16,
+      padding: 16,
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.05,
+      shadowRadius: 8,
+    },
+    modernTeamHeaderContent: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 16,
+    },
+    modernTeamIcon: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 16,
+    },
+    modernTeamTitleContainer: {
+      flex: 1,
+    },
+    modernTeamTitle: {
+      fontSize: isVerySmallScreen ? 18 : isSmallScreen ? 20 : 24,
+      fontWeight: 'bold',
+      marginBottom: 4,
+    },
+    modernTeamSubtitle: {
+      fontSize: isVerySmallScreen ? 13 : isSmallScreen ? 14 : 16,
+    },
+    modernTeamActions: {
+      flexDirection: 'row',
+      gap: 8,
+    },
+    modernActionButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.1,
+      shadowRadius: 2,
+    },
+    
+    // Modern Section Styles
+    modernSectionContainer: {
+      borderRadius: 16,
+      padding: 16,
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.05,
+      shadowRadius: 8,
+    },
+    modernSectionBadge: {
+      paddingHorizontal: 8,
+      paddingVertical: 4,
+      borderRadius: 12,
+    },
+    modernSectionBadgeText: {
+      fontSize: 12,
+      fontWeight: 'bold',
+      color: '#FFFFFF',
+    },
+    
+    // Modern Teams Grid
+    modernTeamsGrid: {
+      gap: 12,
+    },
+    modernTeamCard: {
+      padding: 16,
+      borderRadius: 12,
+      elevation: 1,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.05,
+      shadowRadius: 4,
+    },
+    modernTeamCardHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 8,
+    },
+    modernTeamStatusIndicator: {
+      width: 12,
+      height: 12,
+      borderRadius: 6,
+      marginRight: 8,
+    },
+    modernTeamCardTitle: {
+      fontSize: 16,
+      fontWeight: 'bold',
+    },
+    modernTeamCardDistrict: {
+      fontSize: 14,
+      marginBottom: 12,
+    },
+    modernTeamCardStats: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+    modernTeamStat: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+    },
+    modernTeamStatText: {
+      fontSize: 12,
+      fontWeight: '500',
+    },
+    modernTeamStatusBadge: {
+      paddingHorizontal: 8,
+      paddingVertical: 4,
+      borderRadius: 12,
+    },
+    modernTeamStatusText: {
+      fontSize: 11,
+      fontWeight: '600',
+    },
+    
+    // Modern Status Groups
+    modernStatusGroup: {
+      borderRadius: 16,
+      padding: 16,
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.05,
+      shadowRadius: 8,
+    },
+    modernStatusHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginBottom: 16,
+    },
+    modernStatusTitleContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    modernStatusIndicator: {
+      width: 12,
+      height: 12,
+      borderRadius: 6,
+      marginRight: 12,
+    },
+    modernStatusTitle: {
+      fontSize: 18,
+      fontWeight: 'bold',
+    },
+    modernStatusBadge: {
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: 16,
+    },
+    modernStatusBadgeText: {
+      fontSize: 12,
+      fontWeight: 'bold',
+      color: '#FFFFFF',
+    },
+    
+    // Modern Users Grid
+    modernUsersGrid: {
+      gap: 12,
+    },
+    modernUserCard: {
+      padding: 16,
+      borderRadius: 12,
+      elevation: 1,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.05,
+      shadowRadius: 4,
+      position: 'relative',
+    },
+    modernUserCardHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modernUserAvatar: {
+      position: 'relative',
+      marginRight: 12,
+    },
+    modernUserAvatarImage: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+    },
+    modernUserAvatarPlaceholder: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    modernUserAvatarText: {
+      fontSize: 18,
+      fontWeight: 'bold',
+    },
+    modernUserStatusDot: {
+      position: 'absolute',
+      bottom: 2,
+      right: 2,
+      width: 12,
+      height: 12,
+      borderRadius: 6,
+      borderWidth: 2,
+      borderColor: '#FFFFFF',
+    },
+    modernUserInfo: {
+      flex: 1,
+    },
+    modernUserName: {
+      fontSize: 16,
+      fontWeight: 'bold',
+      marginBottom: 2,
+    },
+    modernUserRole: {
+      fontSize: 14,
+    },
+    modernUserDetails: {
+      gap: 6,
+    },
+    modernUserDetailRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    modernUserDetailText: {
+      fontSize: 13,
+      fontWeight: '500',
+    },
+    modernUserActions: {
+      position: 'absolute',
+      top: 12,
+      right: 12,
+      flexDirection: 'row',
+      gap: 8,
+    },
+    modernActionBtn: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.15,
+      shadowRadius: 2,
+    },
+    
     // Voice Message Styles
     voiceButton: {
       width: 40,
