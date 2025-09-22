@@ -449,7 +449,7 @@ async def join_private_room(sid, data):
     print(f"💬 Socket {sid} joined private room: {room_name}")
 
 @sio.event
-async def send_message(sid, data):
+async def send_message_socket(sid, data):
     """Handle real-time message sending"""
     try:
         channel = data.get('channel')
