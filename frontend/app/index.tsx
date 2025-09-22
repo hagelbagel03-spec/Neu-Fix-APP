@@ -12908,6 +12908,111 @@ Beispielinhalt:
                 </TouchableOpacity>
               </View>
               
+              {/* Mitglieder-Auswahl für private Channels */}
+              {channelVisibility === 'private' && (
+                <View style={dynamicStyles.modernCreateSection}>
+                  <Text style={[dynamicStyles.modernCreateSectionTitle, { color: colors.text }]}>
+                    Mitglieder auswählen ({selectedMembers.length})
+                  </Text>
+                  
+                  <ScrollView 
+                    style={dynamicStyles.membersScrollView}
+                    showsVerticalScrollIndicator={false}
+                  >
+                    {availableMembers.map((member) => {
+                      const isSelected = selectedMembers.find(m => m.id === member.id);
+                      return (
+                        <TouchableOpacity
+                          key={member.id}
+                          style={[
+                            dynamicStyles.memberSelectionItem,
+                            {
+                              backgroundColor: isSelected ? colors.primary + '10' : colors.background,
+                              borderColor: isSelected ? colors.primary : colors.border,
+                              borderWidth: isSelected ? 2 : 1
+                            }
+                          ]}
+                          onPress={() => toggleMemberSelection(member)}
+                          activeOpacity={0.7}
+                        >
+                          {/* Member Avatar */}
+                          <View style={[
+                            dynamicStyles.memberAvatar,
+                            { backgroundColor: isSelected ? colors.primary : colors.textMuted }
+                          ]}>
+                            <Text style={[
+                              dynamicStyles.memberAvatarText,
+                              { color: '#FFFFFF' }
+                            ]}>
+                              {(member.username || member.name || 'U')[0].toUpperCase()}
+                            </Text>
+                          </View>
+                          
+                          {/* Member Info */}
+                          <View style={dynamicStyles.memberInfo}>
+                            <Text style={[
+                              dynamicStyles.memberName,
+                              { color: colors.text }
+                            ]}>
+                              {member.username || member.name || 'Benutzer'}
+                            </Text>
+                            <Text style={[
+                              dynamicStyles.memberRole,
+                              { color: colors.textSecondary }
+                            ]}>
+                              {member.role === 'admin' ? '👑 Administrator' : 
+                               member.role === 'officer' ? '👮 Beamter' : 
+                               '👤 Mitglied'} • {member.status || 'Verfügbar'}
+                            </Text>
+                          </View>
+                          
+                          {/* Selection Indicator */}
+                          <View style={[
+                            dynamicStyles.memberSelectionIndicator,
+                            { backgroundColor: isSelected ? colors.primary : 'transparent' }
+                          ]}>
+                            {isSelected && (
+                              <Ionicons name="checkmark" size={16} color="#FFFFFF" />
+                            )}
+                          </View>
+                        </TouchableOpacity>
+                      );
+                    })}
+                    
+                    {/* Empty State für Mitglieder */}
+                    {availableMembers.length === 0 && (
+                      <View style={dynamicStyles.membersEmptyState}>
+                        <Ionicons name="people-outline" size={48} color={colors.textMuted} />
+                        <Text style={[dynamicStyles.membersEmptyText, { color: colors.textMuted }]}>
+                          Keine weiteren Mitglieder verfügbar
+                        </Text>
+                        <TouchableOpacity
+                          style={[dynamicStyles.refreshMembersButton, { backgroundColor: colors.primary + '20' }]}
+                          onPress={loadAvailableMembers}
+                        >
+                          <Ionicons name="refresh" size={16} color={colors.primary} />
+                          <Text style={[dynamicStyles.refreshMembersText, { color: colors.primary }]}>
+                            Aktualisieren
+                          </Text>
+                        </TouchableOpacity>
+                      </View>
+                    )}
+                  </ScrollView>
+                  
+                  {/* Ausgewählte Mitglieder Zusammenfassung */}
+                  {selectedMembers.length > 0 && (
+                    <View style={[dynamicStyles.selectedMembersSummary, { backgroundColor: colors.surface }]}>
+                      <Text style={[dynamicStyles.selectedMembersTitle, { color: colors.text }]}>
+                        ✅ {selectedMembers.length} Mitglieder ausgewählt:
+                      </Text>
+                      <Text style={[dynamicStyles.selectedMembersList, { color: colors.textSecondary }]}>
+                        {selectedMembers.map(m => m.username || m.name).join(', ')}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              )}
+              
               {/* Action Buttons */}
               <View style={dynamicStyles.modernCreateActions}>
                 <TouchableOpacity
