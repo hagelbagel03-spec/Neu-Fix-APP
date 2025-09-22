@@ -12043,6 +12043,83 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         </SafeAreaView>
       </Modal>
 
+      {/* Status Modal */}
+      <Modal
+        visible={showStatusModal}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={() => setShowStatusModal(false)}
+      >
+        <SafeAreaView style={dynamicStyles.container}>
+          <View style={dynamicStyles.profileModalHeader}>
+            <TouchableOpacity 
+              style={dynamicStyles.profileCloseButton}
+              onPress={() => setShowStatusModal(false)}
+            >
+              <Ionicons name="close" size={24} color={colors.textMuted} />
+            </TouchableOpacity>
+            
+            <View style={dynamicStyles.profileHeaderContent}>
+              <View style={dynamicStyles.profileIconContainer}>
+                <Ionicons name="person" size={48} color={colors.primary} />
+              </View>
+              <View style={dynamicStyles.profileTitleContainer}>
+                <Text style={dynamicStyles.profileModalTitle}>Status ändern</Text>
+                <Text style={dynamicStyles.profileModalSubtitle}>Aktueller Status: {userStatus}</Text>
+              </View>
+            </View>
+            
+            <TouchableOpacity 
+              style={dynamicStyles.profileSaveButton}
+              onPress={() => {
+                saveProfile();
+                setShowStatusModal(false);
+              }}
+            >
+              <Ionicons name="checkmark" size={20} color="#FFFFFF" />
+              <Text style={dynamicStyles.profileSaveButtonText}>Speichern</Text>
+            </TouchableOpacity>
+          </View>
+
+          <ScrollView style={dynamicStyles.modalContent} showsVerticalScrollIndicator={false}>
+            <View style={dynamicStyles.formGroup}>
+              <Text style={dynamicStyles.formLabel}>👮‍♂️ Dienststatus</Text>
+              <View style={dynamicStyles.statusOptions}>
+                {['Im Dienst', 'Pause', 'Nicht im Dienst'].map(status => (
+                  <TouchableOpacity
+                    key={status}
+                    style={[
+                      dynamicStyles.statusOption,
+                      userStatus === status && dynamicStyles.statusOptionActive,
+                      { backgroundColor: userStatus === status ? getStatusColor() + '20' : colors.surface }
+                    ]}
+                    onPress={() => setUserStatus(status)}
+                  >
+                    <View style={[
+                      dynamicStyles.statusDot,
+                      { backgroundColor: getStatusColor() }
+                    ]} />
+                    <Text style={[
+                      dynamicStyles.statusOptionText,
+                      userStatus === status && { color: getStatusColor() }
+                    ]}>
+                      {status}
+                    </Text>
+                    <Text style={dynamicStyles.statusOptionDesc}>
+                      {status === 'Im Dienst' ? 'Aktiv im Einsatz' :
+                       status === 'Pause' ? 'Kurze Unterbrechung' :
+                       'Dienstfrei'}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+
+            <View style={{ height: 40 }} />
+          </ScrollView>
+        </SafeAreaView>
+      </Modal>
+
       {/* Incident Details Modal mit Karte */}
       <Modal
         visible={showIncidentModal}
