@@ -9759,6 +9759,95 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       lineHeight: 20,
     },
     
+    // Modern Home Screen Styles
+    modernScreen: {
+      flex: 1,
+    },
+    modernWelcomeSection: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      margin: 16,
+      padding: 20,
+      borderRadius: 16,
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 8,
+    },
+    modernWelcomeContent: {
+      flex: 1,
+    },
+    modernWelcomeTitle: {
+      fontSize: isVerySmallScreen ? 18 : isSmallScreen ? 20 : 24,
+      fontWeight: 'bold',
+      color: '#FFFFFF',
+      marginBottom: 4,
+    },
+    modernWelcomeSubtitle: {
+      fontSize: isVerySmallScreen ? 13 : isSmallScreen ? 14 : 16,
+      color: 'rgba(255,255,255,0.8)',
+    },
+    modernWelcomeIcon: {
+      width: 56,
+      height: 56,
+      borderRadius: 28,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    modernStatsGrid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      paddingHorizontal: 16,
+      marginBottom: 16,
+      gap: 12,
+    },
+    modernStatCard: {
+      width: isVerySmallScreen ? '100%' : isSmallScreen ? '47%' : '48%',
+      padding: 16,
+      borderRadius: 16,
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.05,
+      shadowRadius: 8,
+      position: 'relative',
+    },
+    modernStatIcon: {
+      width: 56,
+      height: 56,
+      borderRadius: 28,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modernStatContent: {
+      marginBottom: 8,
+    },
+    modernStatNumber: {
+      fontSize: isVerySmallScreen ? 24 : isSmallScreen ? 28 : 32,
+      fontWeight: 'bold',
+      marginBottom: 4,
+    },
+    modernStatLabel: {
+      fontSize: isVerySmallScreen ? 13 : isSmallScreen ? 14 : 16,
+      fontWeight: '500',
+    },
+    modernStatBadge: {
+      position: 'absolute',
+      top: 12,
+      right: 12,
+      paddingHorizontal: 8,
+      paddingVertical: 4,
+      borderRadius: 12,
+    },
+    modernStatBadgeText: {
+      fontSize: 10,
+      fontWeight: '600',
+      color: '#FFFFFF',
+    },
+    
     // Voice Message Styles
     voiceButton: {
       width: 40,
