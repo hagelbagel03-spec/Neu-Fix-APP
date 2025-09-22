@@ -10596,9 +10596,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             </View>
             <View style={dynamicStyles.modernScreenHeaderText}>
               <Text style={dynamicStyles.modernScreenTitle}>Vorfall Melden</Text>
-              <Text style={dynamicStyles.modernScreenSubtitle}>
-                Neuen Sicherheitsvorfall schnell erfassen
-              </Text>
             </View>
             <TouchableOpacity 
               style={[dynamicStyles.modernScreenAction, { backgroundColor: colors.primary }]}
