@@ -4161,7 +4161,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flex: 1,
     },
     shiftModernModalTitle: {
-      fontSize: 20,
+      fontSize: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
       fontWeight: '700',
       color: colors.text,
       marginBottom: 2,
