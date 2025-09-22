@@ -349,7 +349,7 @@ const LoginScreen = ({ appConfig }) => {
     },
     content: {
       flex: 1,
-      padding: 32,
+      padding: isVerySmallScreen ? 16 : isSmallScreen ? 20 : 32,
       justifyContent: 'center',
     },
     header: {
