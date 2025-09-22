@@ -9456,6 +9456,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       <View style={dynamicStyles.screenHeader}>
         <Text style={dynamicStyles.screenTitle}>👥 Team Übersicht</Text>
         <View style={dynamicStyles.headerActions}>
+          {/* Chat-Symbol */}
+          <TouchableOpacity 
+            style={[dynamicStyles.addButton, { backgroundColor: colors.secondary, marginRight: 8 }]}
+            onPress={() => setShowChannelChatModal(true)}
+          >
+            <Ionicons name="chatbubbles" size={20} color="#FFFFFF" />
+          </TouchableOpacity>
+          
           {user?.role === 'admin' && (
             <TouchableOpacity 
               style={dynamicStyles.addButton}
