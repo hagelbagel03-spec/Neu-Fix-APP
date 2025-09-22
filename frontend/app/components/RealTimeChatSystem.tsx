@@ -442,7 +442,7 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
             styles.voiceMessageBubble,
             isOwnMessage ? styles.ownVoiceBubble : styles.otherVoiceBubble
           ]}>
-            <AudioPlayerFixed
+            <AudioPlayerSimple
               audioBase64={item.audio_data}
               duration={item.audio_duration}
               colors={colors}
