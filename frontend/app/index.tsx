@@ -11859,7 +11859,9 @@ Beispielinhalt:
                 onPress={() => {
                   setSelectedChannel(channel.id);
                   setShowChannelChatModal(false);
-                  setShowChatModal(true);
+                  setShowModernChatModal(true);
+                  // Lade Nachrichten für diesen Channel
+                  loadChannelMessages(channel.id);
                 }}
               >
                 <View style={[dynamicStyles.channelIcon, { backgroundColor: channel.color + '20' }]}>
