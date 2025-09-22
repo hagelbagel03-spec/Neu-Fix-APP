@@ -9509,7 +9509,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     }
   };
 
-  const getStatusColor = () => {
+  const getUserStatusColor = () => {
     switch(userStatus) {
       case 'Im Dienst': return '#00C851';
       case 'Pause': return '#FF8800';
