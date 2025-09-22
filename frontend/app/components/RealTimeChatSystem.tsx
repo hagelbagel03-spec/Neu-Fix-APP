@@ -99,7 +99,7 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
       // Für jetzt simulieren wir Real-time mit Polling
       const interval = setInterval(() => {
         if (activeChannel) {
-          loadMessages(activeChannel, true); // Silent reload
+          loadMessages(activeChannel, true); // Silent reload für aktuellen Channel
         }
       }, 2000);
 
