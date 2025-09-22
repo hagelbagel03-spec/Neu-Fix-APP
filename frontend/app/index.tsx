@@ -9753,6 +9753,93 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       lineHeight: 20,
     },
     
+    // Voice Message Styles
+    voiceButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginLeft: 8,
+    },
+    voiceRecordingIndicator: {
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      marginBottom: 8,
+      borderRadius: 12,
+      marginHorizontal: 12,
+    },
+    voiceRecordingContent: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+    },
+    recordingPulse: {
+      width: 12,
+      height: 12,
+      borderRadius: 6,
+      opacity: 0.8,
+    },
+    recordingText: {
+      flex: 1,
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    voiceCompleteButton: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    voiceCancelButton: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    voiceMessageContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      borderRadius: 12,
+      marginVertical: 4,
+      gap: 12,
+    },
+    voicePlayButton: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    voiceMessageInfo: {
+      flex: 1,
+    },
+    voiceMessageText: {
+      fontSize: 14,
+      fontWeight: '600',
+      marginBottom: 2,
+    },
+    voiceMessageDuration: {
+      fontSize: 12,
+    },
+    voiceWaveform: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      height: 24,
+      paddingHorizontal: 8,
+      borderRadius: 12,
+      gap: 2,
+    },
+    voiceWaveBar: {
+      width: 2,
+      borderRadius: 1,
+      minHeight: 4,
+    },
+    
     // Team Übersicht Styles
     sectionTitle: {
       fontSize: isSmallScreen ? 16 : 18,
