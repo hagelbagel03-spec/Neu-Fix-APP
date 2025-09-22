@@ -9060,6 +9060,81 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
     },
     
+    // Modern Chat Header Styles
+    modernChatHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      elevation: 4,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.15,
+      shadowRadius: 8,
+    },
+    modernChatBackButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    modernChatHeaderContent: {
+      flex: 1,
+    },
+    modernChatChannelInfo: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    modernChatChannelIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    modernChatChannelEmoji: {
+      fontSize: 20,
+    },
+    modernChatTitleContainer: {
+      flex: 1,
+    },
+    modernChatHeaderTitle: {
+      fontSize: 18,
+      fontWeight: 'bold',
+      color: '#FFFFFF',
+      marginBottom: 2,
+    },
+    modernChatStatusContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    modernOnlineIndicator: {
+      width: 8,
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: '#10B981',
+      marginRight: 6,
+    },
+    modernChatHeaderSubtitle: {
+      fontSize: 13,
+      color: 'rgba(255,255,255,0.8)',
+    },
+    modernChatHeaderActions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    modernChatActionButton: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginLeft: 8,
+    },
+    
     // Modern Channels Modal Styles
     modernChannelsContainer: {
       flex: 1,
