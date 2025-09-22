@@ -5412,6 +5412,147 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       opacity: 0.8,
     },
 
+    // Modern Berichte Dashboard Styles
+    modernStatsGrid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+      marginBottom: 20,
+      paddingHorizontal: 16,
+    },
+    modernStatCard: {
+      width: '48%',
+      padding: 16,
+      borderRadius: 16,
+      marginBottom: 12,
+      alignItems: 'center',
+    },
+    modernStatIcon: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modernStatNumber: {
+      fontSize: 24,
+      fontWeight: '700',
+      marginBottom: 4,
+    },
+    modernStatLabel: {
+      fontSize: 12,
+      fontWeight: '500',
+      textAlign: 'center',
+      color: colors.textMuted,
+    },
+    modernCard: {
+      backgroundColor: colors.card,
+      borderRadius: 16,
+      padding: 20,
+      marginHorizontal: 16,
+      marginBottom: 16,
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 4,
+    },
+    modernCardTitle: {
+      fontSize: 18,
+      fontWeight: '700',
+      color: colors.text,
+      marginBottom: 16,
+    },
+    modernCardHeader: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 16,
+    },
+    modernActionGrid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+    },
+    modernActionCard: {
+      width: '48%',
+      padding: 16,
+      borderRadius: 12,
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modernActionTitle: {
+      fontSize: 14,
+      fontWeight: '600',
+      marginTop: 8,
+      marginBottom: 4,
+      textAlign: 'center',
+    },
+    modernActionSubtitle: {
+      fontSize: 11,
+      color: colors.textMuted,
+      textAlign: 'center',
+    },
+    modernEmptyState: {
+      alignItems: 'center',
+      paddingVertical: 32,
+    },
+    modernEmptyTitle: {
+      fontSize: 18,
+      fontWeight: '600',
+      marginTop: 16,
+      marginBottom: 8,
+    },
+    modernEmptySubtitle: {
+      fontSize: 14,
+      textAlign: 'center',
+      marginBottom: 24,
+    },
+    modernPrimaryButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingVertical: 12,
+      paddingHorizontal: 24,
+      borderRadius: 12,
+    },
+    modernPrimaryButtonText: {
+      color: '#FFFFFF',
+      fontSize: 16,
+      fontWeight: '600',
+      marginLeft: 8,
+    },
+    modernListItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingVertical: 12,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
+    },
+    modernListItemIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    modernListItemContent: {
+      flex: 1,
+    },
+    modernListItemTitle: {
+      fontSize: 16,
+      fontWeight: '600',
+      marginBottom: 4,
+    },
+    modernListItemSubtitle: {
+      fontSize: 12,
+    },
+    modernListItemAction: {
+      padding: 8,
+    },
+
+    // Tab Bar container - smaller for mobile
     // Modern Professional Tab Bar
     tabBar: {
       flexDirection: 'row',
