@@ -5414,10 +5414,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     tabItem: {
       flex: 1,
       alignItems: 'center',
-      paddingVertical: 18,
-      paddingHorizontal: 12,
-      borderRadius: 28,
-      marginHorizontal: 2,
+      paddingVertical: isVerySmallScreen ? 10 : isSmallScreen ? 14 : 18,
+      paddingHorizontal: isVerySmallScreen ? 4 : isSmallScreen ? 6 : 8,
+      borderRadius: isVerySmallScreen ? 20 : isSmallScreen ? 24 : 28,
+      marginHorizontal: isVerySmallScreen ? 1 : 2,
     },
     tabItemActive: {
       backgroundColor: colors.primary,
