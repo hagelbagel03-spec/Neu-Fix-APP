@@ -5418,6 +5418,172 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       opacity: 0.8,
     },
 
+    // 🎨 MODERN HOME DASHBOARD STYLES
+    modernContent: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    modernScrollView: {
+      flex: 1,
+      paddingHorizontal: 16,
+    },
+    modernWelcomeHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: 16,
+      paddingVertical: 20,
+      backgroundColor: colors.surface,
+      marginBottom: 16,
+      borderRadius: 16,
+      marginHorizontal: 16,
+      marginTop: 16,
+      ...modernDesign?.shadows?.md || {},
+    },
+    modernWelcomeText: {
+      flex: 1,
+    },
+    modernHeroText: {
+      fontSize: 24,
+      fontWeight: '700',
+      marginBottom: 4,
+    },
+    modernSubtitleText: {
+      fontSize: 16,
+      fontWeight: '500',
+    },
+    modernStatusBadge: {
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: 20,
+    },
+    modernStatusBadgeText: {
+      color: '#FFFFFF',
+      fontSize: 12,
+      fontWeight: '600',
+    },
+    modernStatusGrid: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginBottom: 20,
+    },
+    modernStatusCard: {
+      flex: 1,
+      padding: 16,
+      borderRadius: 16,
+      alignItems: 'center',
+      marginHorizontal: 4,
+    },
+    modernStatusIcon: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modernStatusNumber: {
+      fontSize: 24,
+      fontWeight: '700',
+      marginBottom: 4,
+    },
+    modernStatusLabel: {
+      fontSize: 12,
+      fontWeight: '500',
+      textAlign: 'center',
+      color: colors.textMuted,
+    },
+    modernQuickActionsGrid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+    },
+    modernQuickAction: {
+      width: '48%',
+      padding: 16,
+      borderRadius: 16,
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modernQuickActionIcon: {
+      width: 56,
+      height: 56,
+      borderRadius: 28,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modernQuickActionTitle: {
+      fontSize: 14,
+      fontWeight: '600',
+      marginBottom: 4,
+      textAlign: 'center',
+    },
+    modernQuickActionDesc: {
+      fontSize: 11,
+      color: colors.textMuted,
+      textAlign: 'center',
+    },
+    modernInfoRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 16,
+    },
+    modernInfoIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    modernInfoContent: {
+      flex: 1,
+    },
+    modernInfoTitle: {
+      fontSize: 16,
+      fontWeight: '600',
+      marginBottom: 2,
+    },
+    modernInfoDesc: {
+      fontSize: 14,
+    },
+    modernSeeAllText: {
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    modernMessagePreview: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingVertical: 12,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
+    },
+    modernMessageIcon: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: colors.primary + '15',
+      marginRight: 12,
+    },
+    modernMessageContent: {
+      flex: 1,
+    },
+    modernMessageSender: {
+      fontSize: 14,
+      fontWeight: '600',
+      marginBottom: 2,
+    },
+    modernMessageText: {
+      fontSize: 13,
+    },
+    modernMessageTime: {
+      fontSize: 11,
+      marginLeft: 8,
+    },
+
     // Modern Berichte Dashboard Styles
     modernStatsGrid: {
       flexDirection: 'row',
