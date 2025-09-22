@@ -13535,11 +13535,38 @@ Beispielinhalt:
             )}
           </ScrollView>
 
-          {/* Chat Input */}
+          {/* Modern Chat Input with Voice Messages */}
           <KeyboardAvoidingView 
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             style={[dynamicStyles.chatInputContainer, { backgroundColor: colors.surface }]}
           >
+            {/* Voice Recording Indicator */}
+            {isRecording && (
+              <View style={[dynamicStyles.voiceRecordingIndicator, { backgroundColor: colors.primary + '20' }]}>
+                <View style={dynamicStyles.voiceRecordingContent}>
+                  <View style={[dynamicStyles.recordingPulse, { backgroundColor: '#EF4444' }]} />
+                  <Text style={[dynamicStyles.recordingText, { color: colors.text }]}>
+                    🎙️ Aufnahme läuft... {Math.floor(recordingDuration / 60)}:{(recordingDuration % 60).toString().padStart(2, '0')}
+                  </Text>
+                  <TouchableOpacity
+                    onPress={sendVoiceMessage}
+                    style={[dynamicStyles.voiceCompleteButton, { backgroundColor: colors.primary }]}
+                  >
+                    <Ionicons name="checkmark" size={20} color="#FFFFFF" />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={async () => {
+                      await stopRecording();
+                      setRecordingDuration(0);
+                    }}
+                    style={[dynamicStyles.voiceCancelButton, { backgroundColor: '#EF4444' }]}
+                  >
+                    <Ionicons name="close" size={20} color="#FFFFFF" />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            )}
+            
             <View style={dynamicStyles.chatInputRow}>
               <View style={[dynamicStyles.chatInputWrapper, { backgroundColor: colors.background }]}>
                 <TextInput
@@ -13550,6 +13577,7 @@ Beispielinhalt:
                   placeholderTextColor={colors.textMuted}
                   multiline
                   maxLength={500}
+                  editable={!isRecording}
                   onFocus={() => {
                     // Auto-scroll when input is focused
                     setTimeout(() => {
@@ -13561,23 +13589,47 @@ Beispielinhalt:
                 />
               </View>
               
-              <TouchableOpacity
-                style={[
-                  dynamicStyles.chatSendButton,
-                  { 
-                    backgroundColor: newMessage.trim() ? colors.primary : colors.border,
-                    opacity: sendingMessage ? 0.6 : 1
-                  }
-                ]}
-                onPress={sendChatMessage}
-                disabled={!newMessage.trim() || sendingMessage}
-              >
-                {sendingMessage ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
-                ) : (
-                  <Ionicons name="send" size={20} color="#FFFFFF" />
-                )}
-              </TouchableOpacity>
+              {/* Voice Message Button */}
+              {!newMessage.trim() && !sendingMessage && (
+                <TouchableOpacity
+                  style={[
+                    dynamicStyles.voiceButton,
+                    { 
+                      backgroundColor: isRecording ? '#EF4444' : colors.secondary,
+                      opacity: isRecording ? 0.8 : 1
+                    }
+                  ]}
+                  onPress={isRecording ? sendVoiceMessage : startRecording}
+                  activeOpacity={0.7}
+                >
+                  <Ionicons 
+                    name={isRecording ? "stop" : "mic"} 
+                    size={20} 
+                    color="#FFFFFF" 
+                  />
+                </TouchableOpacity>
+              )}
+              
+              {/* Send Text Message Button */}
+              {newMessage.trim() && (
+                <TouchableOpacity
+                  style={[
+                    dynamicStyles.chatSendButton,
+                    { 
+                      backgroundColor: colors.primary,
+                      opacity: sendingMessage ? 0.6 : 1
+                    }
+                  ]}
+                  onPress={sendChatMessage}
+                  disabled={sendingMessage || isRecording}
+                >
+                  {sendingMessage ? (
+                    <ActivityIndicator size="small" color="#FFFFFF" />
+                  ) : (
+                    <Ionicons name="send" size={20} color="#FFFFFF" />
+                  )}
+                </TouchableOpacity>
+              )}
             </View>
           </KeyboardAvoidingView>
         </SafeAreaView>
