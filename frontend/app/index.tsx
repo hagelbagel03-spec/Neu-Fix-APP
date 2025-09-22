@@ -12845,18 +12845,28 @@ Beispielinhalt:
                       const newChannel = {
                         id: newChannelName.toLowerCase().replace(/\s+/g, '-'),
                         name: newChannelName.trim(),
-                        description: 'Benutzerdefinierter Channel',
-                        color: '#6B7280'
+                        description: newChannelDescription.trim() || 'Benutzerdefinierter Channel',
+                        color: '#6B7280',
+                        emoji: selectedChannelIcon,
+                        visibility: channelVisibility
                       };
+                      
+                      console.log('📦 Neuer Channel erstellt:', newChannel);
+                      
                       setAvailableChannels(prev => [...prev, newChannel]);
                       setChannelMessages(prev => ({ ...prev, [newChannel.id]: [] }));
+                      
+                      // Reset Form
                       setNewChannelName('');
+                      setNewChannelDescription('');
+                      setSelectedChannelIcon('💬');
+                      setChannelVisibility('public');
                       setShowCreateChannelModal(false);
                       
                       // Modern Success Alert
                       Alert.alert(
-                        '🎉 Channel erstellt!',
-                        `Der Channel "${newChannel.name}" wurde erfolgreich erstellt und ist jetzt verfügbar.`,
+                        `${selectedChannelIcon} Channel erstellt!`,
+                        `Der ${channelVisibility === 'private' ? 'private' : 'öffentliche'} Channel "${newChannel.name}" wurde erfolgreich erstellt und ist jetzt verfügbar.`,
                         [{ text: 'Perfekt!', style: 'default' }]
                       );
                     }
