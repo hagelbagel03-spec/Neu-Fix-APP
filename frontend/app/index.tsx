@@ -9374,7 +9374,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
       padding: 0,
-      maxHeight: '85%',
+      maxHeight: '90%',
     },
     modernCreateHeader: {
       flexDirection: 'row',
