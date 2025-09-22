@@ -9525,17 +9525,17 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         ) : null}
         
         {/* Bestehende Status-Gruppierung */}
-        {Object.entries(usersByStatus).map(([status, users]) => (
+        {Object.entries(usersByStatus || {}).map(([status, users]) => (
           <View key={status} style={dynamicStyles.statusGroup}>
             <View style={dynamicStyles.statusHeader}>
               <View style={[dynamicStyles.statusDot, { backgroundColor: getStatusColor(status) }]} />
               <Text style={dynamicStyles.statusTitle}>{status}</Text>
               <View style={dynamicStyles.statusCount}>
-                <Text style={dynamicStyles.statusCountText}>{users.length}</Text>
+                <Text style={dynamicStyles.statusCountText}>{(users || []).length}</Text>
               </View>
             </View>
             
-            {users.map((officer) => (
+            {(users || []).map((officer) => (
               <TouchableOpacity 
                 key={officer.id} 
                 style={dynamicStyles.officerCard}
