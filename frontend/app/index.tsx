@@ -9848,6 +9848,72 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       color: '#FFFFFF',
     },
     
+    // Modern Activity Section Styles
+    modernActivitySection: {
+      borderRadius: 16,
+      padding: 16,
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.05,
+      shadowRadius: 8,
+    },
+    modernSectionHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginBottom: 16,
+    },
+    modernSectionTitleContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    modernSectionIcon: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    modernSectionTitle: {
+      fontSize: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
+      fontWeight: 'bold',
+    },
+    modernSectionAction: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: 20,
+      gap: 4,
+    },
+    modernSectionActionText: {
+      fontSize: 12,
+      fontWeight: '600',
+    },
+    modernEmptyState: {
+      alignItems: 'center',
+      paddingVertical: 32,
+    },
+    modernEmptyIcon: {
+      width: 64,
+      height: 64,
+      borderRadius: 32,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 16,
+    },
+    modernEmptyTitle: {
+      fontSize: 18,
+      fontWeight: 'bold',
+      marginBottom: 8,
+    },
+    modernEmptySubtext: {
+      fontSize: 14,
+      textAlign: 'center',
+    },
+    
     // Voice Message Styles
     voiceButton: {
       width: 40,
