@@ -11437,6 +11437,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         )}
 
         <View style={{ height: 20 }} />
+      </ScrollView>
     </ScrollView>
   );
 
