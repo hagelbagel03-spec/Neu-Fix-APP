@@ -9958,71 +9958,124 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
   const renderHomeScreen = () => (
     <ScrollView 
-      style={dynamicStyles.content}
+      style={[dynamicStyles.modernScreen, { backgroundColor: colors.background }]}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: 20 }}
     >
-      {/* Alter Header entfernt - nutzen jetzt den modernen Header oben */}
+      {/* Modern Welcome Section */}
+      <View style={[dynamicStyles.modernWelcomeSection, { backgroundColor: colors.primary }]}>
+        <View style={dynamicStyles.modernWelcomeContent}>
+          <Text style={dynamicStyles.modernWelcomeTitle}>
+            Willkommen zurück, {user?.username || 'Admin'}
+          </Text>
+          <Text style={dynamicStyles.modernWelcomeSubtitle}>
+            {new Date().toLocaleDateString('de-DE', { 
+              weekday: 'long', 
+              year: 'numeric', 
+              month: 'long', 
+              day: 'numeric' 
+            })}
+          </Text>
+        </View>
+        <View style={[dynamicStyles.modernWelcomeIcon, { backgroundColor: 'rgba(255,255,255,0.2)' }]}>
+          <Ionicons name="shield-checkmark" size={32} color="#FFFFFF" />
+        </View>
+      </View>
 
-      {/* Professional Stats Dashboard */}
-      <View style={dynamicStyles.statsContainer}>
+      {/* Modern Stats Grid */}
+      <View style={dynamicStyles.modernStatsGrid}>
+        {/* Vorfälle Card */}
         <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.error }]}
+          style={[dynamicStyles.modernStatCard, { backgroundColor: colors.surface }]}
           onPress={openAllIncidentsModal}
-          activeOpacity={0.7}
+          activeOpacity={0.8}
         >
-          <View style={dynamicStyles.statContent}>
-            <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.error + '15' }]}>
-                <Ionicons name="alert-circle" size={24} color={colors.error} />
-              </View>
-              <View style={dynamicStyles.statTrend}>
-                <Ionicons name="trending-up" size={16} color={colors.textMuted} />
-              </View>
-            </View>
-            <Text style={dynamicStyles.statNumber}>{recentIncidents.length}</Text>
-            <Text style={dynamicStyles.statLabel}>Aktuelle Vorfälle</Text>
-            <Text style={dynamicStyles.statSubtext}>+{recentIncidents.filter(i => new Date(i.created_at) > new Date(Date.now() - 24*60*60*1000)).length} heute</Text>
+          <View style={[dynamicStyles.modernStatIcon, { backgroundColor: colors.error + '15' }]}>
+            <Ionicons name="alert-circle" size={28} color={colors.error} />
+          </View>
+          <View style={dynamicStyles.modernStatContent}>
+            <Text style={[dynamicStyles.modernStatNumber, { color: colors.text }]}>
+              {recentIncidents.length}
+            </Text>
+            <Text style={[dynamicStyles.modernStatLabel, { color: colors.textSecondary }]}>
+              Aktuelle Vorfälle
+            </Text>
+          </View>
+          <View style={[dynamicStyles.modernStatBadge, { backgroundColor: colors.error }]}>
+            <Text style={dynamicStyles.modernStatBadgeText}>
+              +{recentIncidents.filter(i => new Date(i.created_at) > new Date(Date.now() - 24*60*60*1000)).length}
+            </Text>
           </View>
         </TouchableOpacity>
-        
+
+        {/* Team Card */}
         <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.primary }]}
+          style={[dynamicStyles.modernStatCard, { backgroundColor: colors.surface }]}
           onPress={() => setActiveTab('team')}
-          activeOpacity={0.7}
+          activeOpacity={0.8}
         >
-          <View style={dynamicStyles.statContent}>
-            <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.primary + '15' }]}>
-                <Ionicons name="people" size={24} color={colors.primary} />
-              </View>
-              <View style={dynamicStyles.statTrend}>
-                <Ionicons name="checkmark-circle" size={16} color={colors.success} />
-              </View>
-            </View>
-            <Text style={dynamicStyles.statNumber}>{Object.values(usersByStatus).flat().length}</Text>
-            <Text style={dynamicStyles.statLabel}>Team Mitglieder</Text>
-            <Text style={dynamicStyles.statSubtext}>{Object.values(usersByStatus).flat().filter(u => u.status === 'Im Dienst').length} im Dienst</Text>
+          <View style={[dynamicStyles.modernStatIcon, { backgroundColor: colors.primary + '15' }]}>
+            <Ionicons name="people" size={28} color={colors.primary} />
+          </View>
+          <View style={dynamicStyles.modernStatContent}>
+            <Text style={[dynamicStyles.modernStatNumber, { color: colors.text }]}>
+              {Object.values(usersByStatus).flat().length}
+            </Text>
+            <Text style={[dynamicStyles.modernStatLabel, { color: colors.textSecondary }]}>
+              Team Mitglieder
+            </Text>
+          </View>
+          <View style={[dynamicStyles.modernStatBadge, { backgroundColor: colors.success }]}>
+            <Text style={dynamicStyles.modernStatBadgeText}>
+              {Object.values(usersByStatus).flat().filter(u => u.status === 'Im Dienst').length} aktiv
+            </Text>
           </View>
         </TouchableOpacity>
-        
+
+        {/* Berichte Card */}
         <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.success }]}
+          style={[dynamicStyles.modernStatCard, { backgroundColor: colors.surface }]}
           onPress={() => setActiveTab('berichte')}
-          activeOpacity={0.7}
+          activeOpacity={0.8}
         >
-          <View style={dynamicStyles.statContent}>
-            <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.success + '15' }]}>
-                <Ionicons name="document-text" size={24} color={colors.success} />
-              </View>
-              <View style={dynamicStyles.statTrend}>
-                <Ionicons name="time" size={16} color={colors.textMuted} />
-              </View>
-            </View>
-            <Text style={dynamicStyles.statNumber}>{reports.length}</Text>
-            <Text style={dynamicStyles.statLabel}>Berichte Heute</Text>
-            <Text style={dynamicStyles.statSubtext}>{reports.filter(r => r.status === 'submitted').length} eingereicht</Text>
+          <View style={[dynamicStyles.modernStatIcon, { backgroundColor: colors.success + '15' }]}>
+            <Ionicons name="document-text" size={28} color={colors.success} />
+          </View>
+          <View style={dynamicStyles.modernStatContent}>
+            <Text style={[dynamicStyles.modernStatNumber, { color: colors.text }]}>
+              {reports.length}
+            </Text>
+            <Text style={[dynamicStyles.modernStatLabel, { color: colors.textSecondary }]}>
+              Berichte Heute
+            </Text>
+          </View>
+          <View style={[dynamicStyles.modernStatBadge, { backgroundColor: colors.warning }]}>
+            <Text style={dynamicStyles.modernStatBadgeText}>
+              {reports.filter(r => r.status === 'submitted').length} neu
+            </Text>
+          </View>
+        </TouchableOpacity>
+
+        {/* Nachrichten Card */}
+        <TouchableOpacity 
+          style={[dynamicStyles.modernStatCard, { backgroundColor: colors.surface }]}
+          onPress={() => setActiveTab('chat')}
+          activeOpacity={0.8}
+        >
+          <View style={[dynamicStyles.modernStatIcon, { backgroundColor: colors.secondary + '15' }]}>
+            <Ionicons name="chatbubbles" size={28} color={colors.secondary} />
+          </View>
+          <View style={dynamicStyles.modernStatContent}>
+            <Text style={[dynamicStyles.modernStatNumber, { color: colors.text }]}>
+              {Object.values(channelMessages).flat().length}
+            </Text>
+            <Text style={[dynamicStyles.modernStatLabel, { color: colors.textSecondary }]}>
+              Nachrichten
+            </Text>
+          </View>
+          <View style={[dynamicStyles.modernStatBadge, { backgroundColor: colors.secondary }]}>
+            <Text style={dynamicStyles.modernStatBadgeText}>Neu</Text>
           </View>
         </TouchableOpacity>
       </View>
