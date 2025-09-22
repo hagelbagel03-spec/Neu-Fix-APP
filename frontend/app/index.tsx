@@ -9248,7 +9248,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           </Text>
         </View>
         <TouchableOpacity 
-          style={[dynamicStyles.modernStatusBadge, { backgroundColor: getStatusColor() }]}
+          style={[dynamicStyles.modernStatusBadge, { backgroundColor: getUserStatusColor() }]}
           onPress={() => setShowStatusModal(true)}
         >
           <Text style={dynamicStyles.modernStatusBadgeText}>{userStatus}</Text>
