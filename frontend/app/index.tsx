@@ -13053,7 +13053,9 @@ Beispielinhalt:
                         description: newChannelDescription.trim() || 'Benutzerdefinierter Channel',
                         color: '#6B7280',
                         emoji: selectedChannelIcon,
-                        visibility: channelVisibility
+                        visibility: channelVisibility,
+                        members: channelVisibility === 'private' ? selectedMembers : [],
+                        allowedUsers: channelVisibility === 'private' ? selectedMembers.map(m => m.id) : []
                       };
                       
                       console.log('📦 Neuer Channel erstellt:', newChannel);
