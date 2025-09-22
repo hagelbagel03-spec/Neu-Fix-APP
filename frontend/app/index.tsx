@@ -9047,6 +9047,272 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
     },
     
+    // Modern Channels Modal Styles
+    modernChannelsContainer: {
+      flex: 1,
+    },
+    modernChannelsHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 20,
+      paddingVertical: 16,
+      elevation: 4,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.15,
+      shadowRadius: 8,
+    },
+    modernChannelsBackButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 16,
+    },
+    modernChannelsHeaderContent: {
+      flex: 1,
+    },
+    modernChannelsTitle: {
+      fontSize: 20,
+      fontWeight: 'bold',
+      color: '#FFFFFF',
+    },
+    modernChannelsSubtitle: {
+      fontSize: 14,
+      color: 'rgba(255,255,255,0.8)',
+      marginTop: 2,
+    },
+    modernChannelsAddButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    modernChannelsList: {
+      flex: 1,
+      backgroundColor: '#F8F9FA',
+    },
+    modernChannelsSection: {
+      marginTop: 24,
+      paddingHorizontal: 20,
+    },
+    modernSectionTitle: {
+      fontSize: 16,
+      fontWeight: '700',
+      marginBottom: 16,
+      color: '#374151',
+    },
+    modernChannelCard: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      padding: 16,
+      borderRadius: 16,
+      marginBottom: 12,
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.1,
+      shadowRadius: 4,
+    },
+    modernChannelIconContainer: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 16,
+    },
+    modernChannelEmoji: {
+      fontSize: 24,
+    },
+    modernChannelInfo: {
+      flex: 1,
+    },
+    modernChannelName: {
+      fontSize: 18,
+      fontWeight: '600',
+      marginBottom: 4,
+    },
+    modernChannelDesc: {
+      fontSize: 14,
+      marginBottom: 8,
+    },
+    modernChannelMeta: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    modernChannelStatus: {
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+      borderRadius: 12,
+      marginRight: 8,
+    },
+    modernChannelStatusText: {
+      color: '#FFFFFF',
+      fontSize: 10,
+      fontWeight: '600',
+    },
+    modernChannelMembers: {
+      fontSize: 12,
+    },
+    modernChannelRight: {
+      alignItems: 'center',
+    },
+    modernMessageBadge: {
+      minWidth: 24,
+      height: 24,
+      borderRadius: 12,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 8,
+    },
+    modernMessageCount: {
+      color: '#FFFFFF',
+      fontSize: 12,
+      fontWeight: 'bold',
+    },
+    
+    // Modern Create Channel Modal Styles
+    modernCreateModalOverlay: {
+      flex: 1,
+      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+      justifyContent: 'flex-end',
+    },
+    modernCreateModalContent: {
+      flex: 1,
+      justifyContent: 'flex-end',
+    },
+    modernCreateModal: {
+      borderTopLeftRadius: 24,
+      borderTopRightRadius: 24,
+      padding: 0,
+      maxHeight: '85%',
+    },
+    modernCreateHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: 24,
+      paddingVertical: 20,
+      borderBottomWidth: 1,
+      borderBottomColor: 'rgba(0,0,0,0.1)',
+    },
+    modernCreateCloseButton: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    modernCreateTitle: {
+      fontSize: 20,
+      fontWeight: 'bold',
+    },
+    modernCreateSection: {
+      paddingHorizontal: 24,
+      paddingVertical: 16,
+    },
+    modernCreateSectionTitle: {
+      fontSize: 16,
+      fontWeight: '600',
+      marginBottom: 12,
+    },
+    modernIconGrid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 12,
+    },
+    modernIconOption: {
+      width: 56,
+      height: 56,
+      borderRadius: 28,
+      justifyContent: 'center',
+      alignItems: 'center',
+      borderWidth: 2,
+    },
+    modernIconEmoji: {
+      fontSize: 24,
+    },
+    modernCreateInputContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderRadius: 12,
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      borderWidth: 1,
+      borderColor: 'rgba(0,0,0,0.1)',
+    },
+    modernCreateInput: {
+      flex: 1,
+      fontSize: 16,
+      marginLeft: 12,
+    },
+    modernCreateHint: {
+      fontSize: 12,
+      marginTop: 8,
+      textAlign: 'right',
+    },
+    modernPrivacyOption: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      padding: 16,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: 'rgba(0,0,0,0.1)',
+    },
+    modernPrivacyLeft: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flex: 1,
+    },
+    modernPrivacyIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    modernPrivacyTitle: {
+      fontSize: 16,
+      fontWeight: '600',
+      marginBottom: 2,
+    },
+    modernPrivacyDesc: {
+      fontSize: 14,
+    },
+    modernCreateActions: {
+      flexDirection: 'row',
+      paddingHorizontal: 24,
+      paddingVertical: 24,
+      gap: 12,
+    },
+    modernCreateButton: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 16,
+      borderRadius: 12,
+    },
+    modernCreateCancelButton: {
+      borderWidth: 1,
+    },
+    modernCreatePrimaryButton: {
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 4,
+    },
+    modernCreateButtonText: {
+      fontSize: 16,
+      fontWeight: '600',
+    },
+    
     // Team Übersicht Styles
     sectionTitle: {
       fontSize: isSmallScreen ? 16 : 18,
