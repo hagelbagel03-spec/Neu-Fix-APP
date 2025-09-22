@@ -1611,6 +1611,57 @@ async def reset_database():
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Reset failed: {str(e)}")
 
+async def create_default_channels():
+    """Create default channels if they don't exist"""
+    try:
+        # Check if channels already exist
+        existing_channels = await db.channels.count_documents({})
+        if existing_channels > 0:
+            return
+        
+        default_channels = [
+            {
+                "id": "allgemein",
+                "name": "Allgemein",
+                "description": "Allgemeine Diskussionen und Ankündigungen",
+                "created_by": "system",
+                "created_at": datetime.utcnow(),
+                "members": [],
+                "type": "public"
+            },
+            {
+                "id": "einsatz",
+                "name": "Einsatz",
+                "description": "Einsatz-Koordination und operative Kommunikation",
+                "created_by": "system", 
+                "created_at": datetime.utcnow(),
+                "members": [],
+                "type": "public"
+            },
+            {
+                "id": "notfall",
+                "name": "Notfall",
+                "description": "Notfall-Kommunikation - nur für Notfälle!",
+                "created_by": "system",
+                "created_at": datetime.utcnow(),
+                "members": [],
+                "type": "public"
+            }
+        ]
+        
+        await db.channels.insert_many(default_channels)
+        print("✅ Standard-Channels erstellt")
+        
+    except Exception as e:
+        print(f"❌ Fehler beim Erstellen der Standard-Channels: {e}")
+
+@app.on_event("startup")
+async def startup_event():
+    print("🚀 Stadtwache API gestartet")
+    print("🔗 Verbinde mit MongoDB...")
+    await create_default_channels()
+    print("✅ Startup abgeschlossen")
+
 # App Configuration Endpoints
 @api_router.get("/app/config", response_model=AppConfiguration)
 async def get_app_configuration():
