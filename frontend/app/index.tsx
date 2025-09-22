@@ -384,10 +384,10 @@ const LoginScreen = ({ appConfig }) => {
       fontWeight: '500',
     },
     form: {
-      marginBottom: 48,
+      marginBottom: isVerySmallScreen ? 24 : isSmallScreen ? 36 : 48,
     },
     inputGroup: {
-      marginBottom: 28,
+      marginBottom: isVerySmallScreen ? 16 : isSmallScreen ? 20 : 28,
     },
     inputLabel: {
       fontSize: 16,
