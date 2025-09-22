@@ -13111,7 +13111,12 @@ Beispielinhalt:
                   ]}
                   onPress={() => {
                     setShowCreateChannelModal(false);
+                    // Reset alle Felder
                     setNewChannelName('');
+                    setNewChannelDescription('');
+                    setSelectedChannelIcon('💬');
+                    setChannelVisibility('public');
+                    setSelectedMembers([]);
                   }}
                 >
                   <Text style={[dynamicStyles.modernCreateButtonText, { color: colors.text }]}>
