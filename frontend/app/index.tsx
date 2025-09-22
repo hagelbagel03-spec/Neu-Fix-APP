@@ -3358,6 +3358,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
   // Load messages for a specific channel (for chat modal)
   const loadMessages = async (channel) => {
+    // This function is now handled by the new loadChannelMessages above
+    return loadChannelMessages(channel);
+  };
+
   // Load messages for specific channel (original function)
   const loadChannelMessagesOriginal = async (channelId) => {
     try {
