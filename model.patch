@@ -1,54 +1,97 @@
 diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
-index 247096c..ad48c45 100644
+index 169820b..8862ae0 100644
 --- a/frontend/app/index.tsx
 +++ b/frontend/app/index.tsx
-@@ -5414,10 +5414,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-     tabItem: {
-       flex: 1,
-       alignItems: 'center',
--      paddingVertical: 18,
--      paddingHorizontal: 12,
--      borderRadius: 28,
--      marginHorizontal: 2,
-+      paddingVertical: isVerySmallScreen ? 10 : isSmallScreen ? 14 : 18,
-+      paddingHorizontal: isVerySmallScreen ? 4 : isSmallScreen ? 6 : 8,
-+      borderRadius: isVerySmallScreen ? 20 : isSmallScreen ? 24 : 28,
-+      marginHorizontal: isVerySmallScreen ? 1 : 2,
-     },
-     tabItemActive: {
+@@ -3811,11 +3811,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+     // Modern Top Header Styles
+     modernTopHeader: {
        backgroundColor: colors.primary,
+-      paddingHorizontal: 20,
+-      paddingTop: 12,
+-      paddingBottom: 16,
+-      borderBottomLeftRadius: 20,
+-      borderBottomRightRadius: 20,
++      paddingHorizontal: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
++      paddingTop: isVerySmallScreen ? 8 : isSmallScreen ? 10 : 12,
++      paddingBottom: isVerySmallScreen ? 10 : isSmallScreen ? 13 : 16,
++      borderBottomLeftRadius: isVerySmallScreen ? 16 : 20,
++      borderBottomRightRadius: isVerySmallScreen ? 16 : 20,
+       elevation: 8,
+       shadowColor: '#000000',
+       shadowOffset: { width: 0, height: 4 },
+@@ -3931,11 +3931,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+     // Modern Top Header Styles
+     modernTopHeader: {
+       backgroundColor: colors.primary,
+-      paddingHorizontal: 20,
+-      paddingTop: 12,
+-      paddingBottom: 16,
+-      borderBottomLeftRadius: 20,
+-      borderBottomRightRadius: 20,
++      paddingHorizontal: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
++      paddingTop: isVerySmallScreen ? 8 : isSmallScreen ? 10 : 12,
++      paddingBottom: isVerySmallScreen ? 10 : isSmallScreen ? 13 : 16,
++      borderBottomLeftRadius: isVerySmallScreen ? 16 : 20,
++      borderBottomRightRadius: isVerySmallScreen ? 16 : 20,
+       elevation: 8,
+       shadowColor: '#000000',
+       shadowOffset: { width: 0, height: 4 },
 diff --git a/model.patch b/model.patch
-index 874e202..e69de29 100644
+index 62073c4..e69de29 100644
 --- a/model.patch
 +++ b/model.patch
-@@ -1,30 +0,0 @@
+@@ -1,54 +0,0 @@
 -diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
--index 551dc35..65918e4 100644
+-index 247096c..ad48c45 100644
 ---- a/frontend/app/index.tsx
 -+++ b/frontend/app/index.tsx
--@@ -3863,9 +3863,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
--       gap: 8,
--     },
--     modernHeaderButton: {
---      width: isSmallScreen ? 36 : 40,
---      height: isSmallScreen ? 36 : 40,
---      borderRadius: isSmallScreen ? 18 : 20,
--+      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
--+      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
--+      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
--       justifyContent: 'center',
+-@@ -5414,10 +5414,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-     tabItem: {
+-       flex: 1,
 -       alignItems: 'center',
--       elevation: 4,
--@@ -3983,9 +3983,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
--       gap: 8,
+--      paddingVertical: 18,
+--      paddingHorizontal: 12,
+--      borderRadius: 28,
+--      marginHorizontal: 2,
+-+      paddingVertical: isVerySmallScreen ? 10 : isSmallScreen ? 14 : 18,
+-+      paddingHorizontal: isVerySmallScreen ? 4 : isSmallScreen ? 6 : 8,
+-+      borderRadius: isVerySmallScreen ? 20 : isSmallScreen ? 24 : 28,
+-+      marginHorizontal: isVerySmallScreen ? 1 : 2,
 -     },
--     modernHeaderButton: {
---      width: isSmallScreen ? 36 : 40,
---      height: isSmallScreen ? 36 : 40,
---      borderRadius: isSmallScreen ? 18 : 20,
--+      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
--+      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
--+      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
--       justifyContent: 'center',
--       alignItems: 'center',
--       elevation: 4,
+-     tabItemActive: {
+-       backgroundColor: colors.primary,
+-diff --git a/model.patch b/model.patch
+-index 874e202..e69de29 100644
+---- a/model.patch
+-+++ b/model.patch
+-@@ -1,30 +0,0 @@
+--diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+--index 551dc35..65918e4 100644
+----- a/frontend/app/index.tsx
+--+++ b/frontend/app/index.tsx
+--@@ -3863,9 +3863,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+--       gap: 8,
+--     },
+--     modernHeaderButton: {
+---      width: isSmallScreen ? 36 : 40,
+---      height: isSmallScreen ? 36 : 40,
+---      borderRadius: isSmallScreen ? 18 : 20,
+--+      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
+--+      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
+--+      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
+--       justifyContent: 'center',
+--       alignItems: 'center',
+--       elevation: 4,
+--@@ -3983,9 +3983,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+--       gap: 8,
+--     },
+--     modernHeaderButton: {
+---      width: isSmallScreen ? 36 : 40,
+---      height: isSmallScreen ? 36 : 40,
+---      borderRadius: isSmallScreen ? 18 : 20,
+--+      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
+--+      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
+--+      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
+--       justifyContent: 'center',
+--       alignItems: 'center',
+--       elevation: 4,
