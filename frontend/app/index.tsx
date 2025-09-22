@@ -10586,7 +10586,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     switch (activeTab) {
       case 'home': return renderHomeScreen();
-      case 'messages': return renderChatScreen();
+      case 'chat': return renderChatScreen();
       case 'report': return (
         <View style={dynamicStyles.modernScreen}>
           {/* MODERNER SCREEN HEADER */}
