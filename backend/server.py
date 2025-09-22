@@ -1285,6 +1285,53 @@ async def join_channel(channel_id: str, current_user: User = Depends(get_current
     )
     return {"message": "Successfully joined channel"}
 
+@api_router.put("/channels/{channel_id}", response_model=Channel)
+async def update_channel(channel_id: str, channel_updates: ChannelCreate, current_user: User = Depends(get_current_user)):
+    # Check if channel exists
+    existing_channel = await db.channels.find_one({"id": channel_id})
+    if not existing_channel:
+        raise HTTPException(status_code=404, detail="Channel not found")
+    
+    # Check if user is the creator
+    if existing_channel.get("created_by") != current_user.id:
+        raise HTTPException(status_code=403, detail="Only channel creator can edit this channel")
+    
+    # Update channel
+    update_data = channel_updates.dict(exclude_unset=True)
+    await db.channels.update_one(
+        {"id": channel_id},
+        {"$set": update_data}
+    )
+    
+    # Return updated channel
+    updated_channel = await db.channels.find_one({"id": channel_id})
+    return Channel(**updated_channel)
+
+@api_router.delete("/channels/{channel_id}")
+async def delete_channel(channel_id: str, current_user: User = Depends(get_current_user)):
+    # Check if channel exists
+    existing_channel = await db.channels.find_one({"id": channel_id})
+    if not existing_channel:
+        raise HTTPException(status_code=404, detail="Channel not found")
+    
+    # Check if user is the creator
+    if existing_channel.get("created_by") != current_user.id:
+        raise HTTPException(status_code=403, detail="Only channel creator can delete this channel")
+    
+    # Prevent deletion of system channels
+    if existing_channel.get("created_by") == "system":
+        raise HTTPException(status_code=403, detail="System channels cannot be deleted")
+    
+    # Delete all messages in the channel first
+    await db.messages.delete_many({"channel": channel_id})
+    print(f"🗑️ Deleted messages for channel: {channel_id}")
+    
+    # Delete the channel
+    await db.channels.delete_one({"id": channel_id})
+    print(f"🗑️ Deleted channel: {channel_id}")
+    
+    return {"message": f"Channel '{existing_channel.get('name')}' successfully deleted"}
+
 @api_router.post("/channels/{channel_id}/leave")
 async def leave_channel(channel_id: str, current_user: User = Depends(get_current_user)):
     # Remove user from channel members
