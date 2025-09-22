@@ -12122,6 +12122,8 @@ Beispielinhalt:
                   setShowModernChatModal(true);
                   // Lade Nachrichten für diesen Channel
                   loadChannelMessages(channel.id);
+                  // Starte Echtzeit-Updates
+                  startChatRealtime();
                 }}
               >
                 <View style={[dynamicStyles.channelIcon, { backgroundColor: channel.color + '20' }]}>
