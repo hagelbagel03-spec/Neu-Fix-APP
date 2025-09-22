@@ -3782,7 +3782,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginBottom: 4,
     },
     userName: {
-      fontSize: 28,
+      fontSize: isVerySmallScreen ? 20 : isSmallScreen ? 24 : 28,
       fontWeight: 'bold',
       color: '#FFFFFF',
       marginBottom: 8,
