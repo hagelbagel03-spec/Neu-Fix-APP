@@ -384,27 +384,41 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
     }
 
     try {
-      const newChannel: Channel = {
-        id: newChannelName.toLowerCase().replace(/\s+/g, '-'),
+      const config = token ? {
+        headers: { Authorization: `Bearer ${token}` }
+      } : {};
+
+      const channelData = {
         name: newChannelName.trim(),
         description: newChannelDescription.trim() || 'Benutzerdefinierter Channel',
-        created_by: user?.id || 'unknown',
-        created_at: new Date().toISOString(),
-        members: [user?.id || 'unknown'],
         type: 'public'
       };
 
-      setChannels(prev => [...prev, newChannel]);
-      setActiveChannel(newChannel.id);
-      setShowChannelModal(false);
-      setNewChannelName('');
-      setNewChannelDescription('');
+      console.log('📤 Erstelle neuen Channel:', channelData.name);
+
+      // Channel über API erstellen
+      const response = await axios.post(`${apiUrl}/api/channels`, channelData, config);
       
-      Alert.alert('✅ Erfolg', `Channel "${newChannel.name}" wurde erstellt!`);
-      
-    } catch (error) {
+      if (response.data) {
+        console.log('✅ Channel erfolgreich erstellt:', response.data.name);
+        
+        // Channel zur lokalen Liste hinzufügen
+        setChannels(prev => [...prev, response.data]);
+        
+        // Zum neuen Channel wechseln
+        setActiveChannel(response.data.id);
+        
+        // Modal schließen und Felder zurücksetzen
+        setShowChannelModal(false);
+        setNewChannelName('');
+        setNewChannelDescription('');
+        
+        Alert.alert('✅ Erfolg', `Channel "${response.data.name}" wurde erstellt!`);
+      }
+    } catch (error: any) {
       console.error('❌ Fehler beim Erstellen des Channels:', error);
-      Alert.alert('Fehler', 'Channel konnte nicht erstellt werden.');
+      const errorMsg = error.response?.data?.detail || 'Channel konnte nicht erstellt werden.';
+      Alert.alert('Fehler', errorMsg);
     }
   };
 
