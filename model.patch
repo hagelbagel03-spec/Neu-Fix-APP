@@ -1,317 +1,497 @@
+diff --git a/backend/server.py b/backend/server.py
+index af1d21e..87e89ae 100644
+--- a/backend/server.py
++++ b/backend/server.py
+@@ -16,8 +16,6 @@ import uuid
+ from datetime import datetime, timedelta
+ from jose import JWTError, jwt
+ from passlib.context import CryptContext
+-import hashlib
+-import secrets
+ 
+ ROOT_DIR = Path(__file__).parent
+ load_dotenv(ROOT_DIR / '.env')
+@@ -190,13 +188,17 @@ class Message(BaseModel):
+     recipient_id: Optional[str] = None  # None for group messages
+     channel: str = "general"  # general, emergency, incidents
+     timestamp: datetime = Field(default_factory=datetime.utcnow)
+-    message_type: str = "text"  # text, location, image
++    message_type: str = "text"  # text, location, image, audio
++    audio_data: Optional[str] = None  # base64 encoded audio data
++    duration: Optional[float] = None  # audio duration in seconds
+ 
+ class MessageCreate(BaseModel):
+     content: str
+     recipient_id: Optional[str] = None
+     channel: str = "general"
+     message_type: str = "text"
++    audio_data: Optional[str] = None  # base64 encoded audio data
++    duration: Optional[float] = None  # audio duration in seconds
+ 
+ class LocationUpdate(BaseModel):
+     user_id: str
+@@ -379,7 +381,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
+         
+         if user_identifier is None:
+             raise credentials_exception
+-    except JWTError as e:
++    except JWTError:
+         raise credentials_exception
+     
+     # Try to find user by different methods
+@@ -445,7 +447,7 @@ async def join_private_room(sid, data):
+     print(f"💬 Socket {sid} joined private room: {room_name}")
+ 
+ @sio.event
+-async def send_message(sid, data):
++async def send_message_socket(sid, data):
+     """Handle real-time message sending"""
+     try:
+         channel = data.get('channel')
+@@ -1124,7 +1126,7 @@ async def broadcast_emergency_alert(
+                 if lat is not None and lng is not None and isinstance(lat, (int, float)) and isinstance(lng, (int, float)):
+                     location_info = f" at GPS: {float(lat):.6f}, {float(lng):.6f} (±{float(accuracy):.0f}m)"
+                 else:
+-                    location_info = f" - GPS: Invalid coordinates provided"
++                    location_info = " - GPS: Invalid coordinates provided"
+             except (ValueError, TypeError) as e:
+                 location_info = f" - GPS: Error formatting coordinates ({str(e)})"
+         else:
+@@ -1239,6 +1241,57 @@ async def update_incident(incident_id: str, updates: Dict[str, Any], current_use
+     
+     return incident_obj
+ 
++# Channel Management
++@api_router.post("/channels")
++async def create_channel(
++    channel_data: dict, 
++    current_user: User = Depends(get_current_user)
++):
++    """Create a new channel with member permissions"""
++    try:
++        channel = {
++            "id": channel_data.get("id"),
++            "name": channel_data.get("name"),
++            "description": channel_data.get("description", ""),
++            "emoji": channel_data.get("emoji", "💬"),
++            "color": channel_data.get("color", "#6B7280"),
++            "visibility": channel_data.get("visibility", "public"),
++            "creator_id": current_user.id,
++            "creator_name": current_user.username,
++            "members": channel_data.get("members", []),
++            "allowed_users": channel_data.get("allowedUsers", []),
++            "created_at": datetime.now()
++        }
++        
++        result = await db.channels.insert_one(channel)
++        print(f"✅ Channel '{channel['name']}' created with {len(channel['members'])} members")
++        return {"message": "Channel created successfully", "id": str(result.inserted_id)}
++    except Exception as e:
++        print(f"❌ Channel creation error: {e}")
++        raise HTTPException(status_code=500, detail="Channel creation failed")
++
++@api_router.get("/channels")
++async def get_user_channels(current_user: User = Depends(get_current_user)):
++    """Get channels accessible to current user"""
++    try:
++        # Get public channels + private channels where user is member
++        query = {
++            "$or": [
++                {"visibility": "public"},
++                {"allowed_users": current_user.id},
++                {"creator_id": current_user.id}
++            ]
++        }
++        
++        channels = await db.channels.find(query).to_list(None)
++        for channel in channels:
++            channel['_id'] = str(channel['_id'])
++            
++        print(f"📋 Found {len(channels)} channels for user {current_user.username}")
++        return channels
++    except Exception as e:
++        print(f"❌ Channel fetch error: {e}")
++        return []
+ @api_router.get("/messages")
+ async def get_messages(channel: str = "general", current_user: User = Depends(get_current_user)):
+     """Get messages from specified channel"""
+@@ -1266,14 +1319,25 @@ async def get_private_messages(unread_only: bool = False, current_user: User = D
+ 
+ @api_router.post("/messages", response_model=Message)
+ async def send_message(message_data: MessageCreate, current_user: User = Depends(get_current_user)):
+-    message_dict = message_data.dict()
+-    message_dict['sender_id'] = current_user.id
+-    message_dict['sender_name'] = current_user.username  # Add sender name
+-    message_dict['timestamp'] = datetime.utcnow()  # Add timestamp
+-    message_dict['created_at'] = datetime.utcnow()  # Add created_at for compatibility
+-    message_obj = Message(**message_dict)
+-    
+-    await db.messages.insert_one(message_obj.dict())
++    # Check if user has access to channel
++    if hasattr(message_data, 'channel') and message_data.channel != 'general':
++        channel = await db.channels.find_one({"id": message_data.channel})
++        if channel and channel.get("visibility") == "private":
++            if current_user.id not in channel.get("allowed_users", []) and current_user.id != channel.get("creator_id"):
++                raise HTTPException(status_code=403, detail="Access denied to private channel")
++    
++    message_obj = Message(
++        content=message_data.content,
++        sender_id=current_user.id,
++        sender_name=current_user.username,
++        timestamp=datetime.now(),
++        channel=getattr(message_data, 'channel', 'general'),
++        message_type=getattr(message_data, 'message_type', 'text'),
++        audio_data=getattr(message_data, 'audio_data', None),
++        duration=getattr(message_data, 'duration', None)
++    )
++    result = await db.messages.insert_one(message_obj.dict())
++    print(f"💬 Message sent to channel '{message_obj.channel}' by {current_user.username}")
+     
+     # Emit to socket room
+     await sio.emit('new_message', message_obj.dict(), room=message_data.channel)
+@@ -1761,12 +1825,12 @@ async def request_vacation(vacation_data: VacationCreate, current_user: User = D
+         # Log vacation request
+         print(f"📅 URLAUBSANTRAG: {current_user.username} ({current_user.id}) beantragt Urlaub vom {vacation_data.start_date} bis {vacation_data.end_date}")
+         print(f"   Grund: {vacation_data.reason}")
+-        print(f"   Status: pending")
++        print("   Status: pending")
+         print(f"   ID: {vacation_dict['id']}")
+         
+         await db.vacations.insert_one(vacation_dict)
+         
+-        print(f"✅ Urlaubsantrag erfolgreich in Datenbank gespeichert")
++        print("✅ Urlaubsantrag erfolgreich in Datenbank gespeichert")
+         
+         return serialize_mongo_data(vacation_dict)
+     except Exception as e:
+@@ -1854,7 +1918,7 @@ async def approve_vacation(vacation_id: str, approval_data: VacationApproval, cu
+         )
+         
+         if result.matched_count > 0:
+-            print(f"✅ Urlaubsentscheidung erfolgreich in Datenbank gespeichert")
++            print("✅ Urlaubsentscheidung erfolgreich in Datenbank gespeichert")
+         else:
+             print(f"❌ Fehler: Urlaubsantrag {vacation_id} nicht gefunden")
+         
 diff --git a/model.patch b/model.patch
-index 188defd..e69de29 100644
+index a883bda..0605148 100644
 --- a/model.patch
 +++ b/model.patch
-@@ -1,312 +0,0 @@
--diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
--index 5276b65..909561e 100644
----- a/frontend/app/index.tsx
--+++ b/frontend/app/index.tsx
--@@ -19,6 +19,8 @@ import {
--   Image,
-- } from 'react-native';
-- import { Ionicons } from '@expo/vector-icons';
--+import { Audio } from 'expo-av';
--+import * as FileSystem from 'expo-file-system';
-- import AsyncStorage from '@react-native-async-storage/async-storage';
-- import axios from 'axios';
-- import * as Location from 'expo-location';
+@@ -1,317 +0,0 @@
 -diff --git a/model.patch b/model.patch
--index df94f90..e69de29 100644
+-index 188defd..e69de29 100644
 ---- a/model.patch
 -+++ b/model.patch
--@@ -1,294 +0,0 @@
+-@@ -1,312 +0,0 @@
+--diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+--index 5276b65..909561e 100644
+----- a/frontend/app/index.tsx
+--+++ b/frontend/app/index.tsx
+--@@ -19,6 +19,8 @@ import {
+--   Image,
+-- } from 'react-native';
+-- import { Ionicons } from '@expo/vector-icons';
+--+import { Audio } from 'expo-av';
+--+import * as FileSystem from 'expo-file-system';
+-- import AsyncStorage from '@react-native-async-storage/async-storage';
+-- import axios from 'axios';
+-- import * as Location from 'expo-location';
 --diff --git a/model.patch b/model.patch
---index c959507..e69de29 100644
+--index df94f90..e69de29 100644
 ----- a/model.patch
 --+++ b/model.patch
---@@ -1,289 +0,0 @@
----diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
----index 04d077a..310c0db 100644
------- a/frontend/app/index.tsx
----+++ b/frontend/app/index.tsx
----@@ -13068,6 +13068,7 @@ Beispielinhalt:
----                       setNewChannelDescription('');
----                       setSelectedChannelIcon('💬');
----                       setChannelVisibility('public');
----+                      setSelectedMembers([]);
----                       setShowCreateChannelModal(false);
----                       
----                       // Modern Success Alert
+--@@ -1,294 +0,0 @@
 ---diff --git a/model.patch b/model.patch
----index 1f8258d..e69de29 100644
+---index c959507..e69de29 100644
 ------ a/model.patch
 ---+++ b/model.patch
----@@ -1,272 +0,0 @@
+---@@ -1,289 +0,0 @@
 ----diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
-----index 9ea97df..3d9c794 100644
+----index 04d077a..310c0db 100644
 ------- a/frontend/app/index.tsx
 ----+++ b/frontend/app/index.tsx
-----@@ -12639,7 +12639,11 @@ Beispielinhalt:
-----                 <TouchableOpacity
-----                   onPress={() => {
-----                     setShowCreateChannelModal(false);
-----+                    // Reset alle Felder
-----                     setNewChannelName('');
-----+                    setNewChannelDescription('');
-----+                    setSelectedChannelIcon('💬');
-----+                    setChannelVisibility('public');
-----                   }}
-----                   style={dynamicStyles.modernCreateCloseButton}
-----                 >
+----@@ -13068,6 +13068,7 @@ Beispielinhalt:
+----                       setNewChannelDescription('');
+----                       setSelectedChannelIcon('💬');
+----                       setChannelVisibility('public');
+----+                      setSelectedMembers([]);
+----                       setShowCreateChannelModal(false);
+----                       
+----                       // Modern Success Alert
 ----diff --git a/model.patch b/model.patch
-----index 691104e..e69de29 100644
+----index 1f8258d..e69de29 100644
 ------- a/model.patch
 ----+++ b/model.patch
-----@@ -1,251 +0,0 @@
+----@@ -1,272 +0,0 @@
+-----diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+-----index 9ea97df..3d9c794 100644
+-------- a/frontend/app/index.tsx
+-----+++ b/frontend/app/index.tsx
+-----@@ -12639,7 +12639,11 @@ Beispielinhalt:
+-----                 <TouchableOpacity
+-----                   onPress={() => {
+-----                     setShowCreateChannelModal(false);
+-----+                    // Reset alle Felder
+-----                     setNewChannelName('');
+-----+                    setNewChannelDescription('');
+-----+                    setSelectedChannelIcon('💬');
+-----+                    setChannelVisibility('public');
+-----                   }}
+-----                   style={dynamicStyles.modernCreateCloseButton}
+-----                 >
 -----diff --git a/model.patch b/model.patch
------index 9ba5f6b..e69de29 100644
+-----index 691104e..e69de29 100644
 -------- a/model.patch
 -----+++ b/model.patch
------@@ -1,246 +0,0 @@
-------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
-------index 2b8faa4..148d819 100644
---------- a/frontend/app/index.tsx
-------+++ b/frontend/app/index.tsx
-------@@ -1080,9 +1080,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-------   // Modern Professional Chat System States
-------   const [showModernChatModal, setShowModernChatModal] = useState(false);
-------   const [currentChannelMessages, setCurrentChannelMessages] = useState([]);
--------  const [newMessage, setNewMessage] = useState('');
--------  const [sendingMessage, setSendingMessage] = useState(false);
--------  const [selectedChannel, setSelectedChannel] = useState('general');
-------   const [chatScrollViewRef, setChatScrollViewRef] = useState(null);
-------   const [isTyping, setIsTyping] = useState(false);
-------   const [chatUsers, setChatUsers] = useState({});
-------@@ -2945,7 +2942,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-------       console.error('❌ Error loading messages:', error);
-------       // Fallback: load all messages if unread_only fails
-------       try {
--------        const fallbackResponse = await axios.get(`${API_URL}/api/messages/private`, config);
-------+        const fallbackConfig = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-------+        const fallbackResponse = await axios.get(`${API_URL}/api/messages/private`, fallbackConfig);
-------         // Filter for recent messages (last 24 hours)
-------         const recent = fallbackResponse.data.filter(msg => {
-------           const msgDate = new Date(msg.created_at);
-------@@ -3273,8 +3271,97 @@ const MainApp = ({ appConfig, setAppConfig }) => {
-------     }
-------   };
------- 
--------  // Load messages for specific channel
--------  const loadChannelMessages = async (channelId) => {
-------+  // Professional Chat System Functions
-------+  const loadChannelMessages = async (channel) => {
-------+    try {
-------+      const response = await fetch(`${API_URL}/api/messages?channel=${channel}`, {
-------+        headers: { 'Authorization': `Bearer ${token}` }
-------+      });
-------+      
-------+      if (response.ok) {
-------+        const messages = await response.json();
-------+        // Sortiere Nachrichten nach Zeitstempel (älteste zuerst, neueste unten)
-------+        const sortedMessages = messages.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
-------+        setCurrentChannelMessages(sortedMessages);
-------+        
-------+        // Auto-scroll zum Ende nach kurzer Verzögerung
-------+        setTimeout(() => {
-------+          if (chatScrollViewRef) {
-------+            chatScrollViewRef.scrollToEnd({ animated: true });
-------+          }
-------+        }, 100);
-------+      }
-------+    } catch (error) {
-------+      console.error('❌ Fehler beim Laden der Nachrichten:', error);
-------+    }
-------+  };
-------+
-------+  const sendModernChatMessage = async () => {
-------+    if (!newMessage.trim() || sendingMessage) return;
-------+    
-------+    setSendingMessage(true);
-------+    try {
-------+      const response = await fetch(`${API_URL}/api/messages`, {
-------+        method: 'POST',
-------+        headers: {
-------+          'Content-Type': 'application/json',
-------+          'Authorization': `Bearer ${token}`
-------+        },
-------+        body: JSON.stringify({
-------+          content: newMessage.trim(),
-------+          channel: selectedChannel,
-------+          sender_id: user.id,
-------+          sender_name: user.username,
-------+          timestamp: new Date().toISOString()
-------+        })
-------+      });
-------+
-------+      if (response.ok) {
-------+        setNewMessage('');
-------+        // Lade Nachrichten neu um die neue Nachricht zu zeigen
-------+        await loadChannelMessages(selectedChannel);
-------+      } else {
-------+        Alert.alert('❌ Fehler', 'Nachricht konnte nicht gesendet werden');
-------+      }
-------+    } catch (error) {
-------+      console.error('❌ Chat senden Fehler:', error);
-------+      Alert.alert('❌ Fehler', 'Nachricht konnte nicht gesendet werden');
-------+    } finally {
-------+      setSendingMessage(false);
-------+    }
-------+  };
-------+
-------+  const startChatRealtime = () => {
-------+    // Stoppe vorheriges Interval
-------+    if (chatInterval) {
-------+      clearInterval(chatInterval);
-------+    }
-------+    
-------+    // Starte Echtzeit-Updates alle 2 Sekunden
-------+    const interval = setInterval(() => {
-------+      if (showModernChatModal && selectedChannel) {
-------+        loadChannelMessages(selectedChannel);
-------+      }
-------+    }, 2000);
-------+    
-------+    setChatInterval(interval);
-------+  };
-------+
-------+  const stopChatRealtime = () => {
-------+    if (chatInterval) {
-------+      clearInterval(chatInterval);
-------+      setChatInterval(null);
-------+    }
-------+  };
-------+
-------+  // Load messages for a specific channel (for chat modal)
-------+  const loadMessages = async (channel) => {
-------+    // This function is now handled by the new loadChannelMessages above
-------+    return loadChannelMessages(channel);
-------+  };
-------+
-------+  // Load messages for specific channel (original function)
-------+  const loadChannelMessagesOriginal = async (channelId) => {
-------     try {
-------       const config = token ? {
-------         headers: { Authorization: `Bearer ${token}` }
-------@@ -12137,7 +12224,7 @@ Beispielinhalt:
-------                     style={[dynamicStyles.colorApplyButton, { backgroundColor: appConfig.primary_color || colors.primary }]}
-------                     onPress={async () => {
-------                       try {
--------                        const response = await fetch(`${API_BASE_URL}/admin/config`, {
-------+                        const response = await fetch(`${API_URL}/admin/config`, {
-------                           method: 'PUT',
-------                           headers: {
-------                             'Content-Type': 'application/json',
-------@@ -12151,8 +12238,8 @@ Beispielinhalt:
-------                             '✅ Erfolg',
-------                             'Farben wurden erfolgreich gespeichert und übernommen!',
-------                             [{ text: 'OK', onPress: () => {
--------                              // Reload colors in app
--------                              loadAppConfig();
-------+                              // Colors will be reloaded on next app restart
-------+                              console.log('✅ Colors saved successfully');
-------                             }}]
-------                           );
-------                         } else {
+-----@@ -1,251 +0,0 @@
 ------diff --git a/model.patch b/model.patch
-------index 12c33ef..a82c702 100644
+------index 9ba5f6b..e69de29 100644
 --------- a/model.patch
 ------+++ b/model.patch
-------@@ -1,97 +0,0 @@
+------@@ -1,246 +0,0 @@
 -------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
--------index 169820b..8862ae0 100644
+-------index 2b8faa4..148d819 100644
 ---------- a/frontend/app/index.tsx
 -------+++ b/frontend/app/index.tsx
--------@@ -3811,11 +3811,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
--------     // Modern Top Header Styles
--------     modernTopHeader: {
--------       backgroundColor: colors.primary,
---------      paddingHorizontal: 20,
---------      paddingTop: 12,
---------      paddingBottom: 16,
---------      borderBottomLeftRadius: 20,
---------      borderBottomRightRadius: 20,
--------+      paddingHorizontal: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
--------+      paddingTop: isVerySmallScreen ? 8 : isSmallScreen ? 10 : 12,
--------+      paddingBottom: isVerySmallScreen ? 10 : isSmallScreen ? 13 : 16,
--------+      borderBottomLeftRadius: isVerySmallScreen ? 16 : 20,
--------+      borderBottomRightRadius: isVerySmallScreen ? 16 : 20,
--------       elevation: 8,
--------       shadowColor: '#000000',
--------       shadowOffset: { width: 0, height: 4 },
--------@@ -3931,11 +3931,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
--------     // Modern Top Header Styles
--------     modernTopHeader: {
--------       backgroundColor: colors.primary,
---------      paddingHorizontal: 20,
---------      paddingTop: 12,
---------      paddingBottom: 16,
---------      borderBottomLeftRadius: 20,
---------      borderBottomRightRadius: 20,
--------+      paddingHorizontal: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
--------+      paddingTop: isVerySmallScreen ? 8 : isSmallScreen ? 10 : 12,
--------+      paddingBottom: isVerySmallScreen ? 10 : isSmallScreen ? 13 : 16,
--------+      borderBottomLeftRadius: isVerySmallScreen ? 16 : 20,
--------+      borderBottomRightRadius: isVerySmallScreen ? 16 : 20,
--------       elevation: 8,
--------       shadowColor: '#000000',
--------       shadowOffset: { width: 0, height: 4 },
+-------@@ -1080,9 +1080,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-------   // Modern Professional Chat System States
+-------   const [showModernChatModal, setShowModernChatModal] = useState(false);
+-------   const [currentChannelMessages, setCurrentChannelMessages] = useState([]);
+--------  const [newMessage, setNewMessage] = useState('');
+--------  const [sendingMessage, setSendingMessage] = useState(false);
+--------  const [selectedChannel, setSelectedChannel] = useState('general');
+-------   const [chatScrollViewRef, setChatScrollViewRef] = useState(null);
+-------   const [isTyping, setIsTyping] = useState(false);
+-------   const [chatUsers, setChatUsers] = useState({});
+-------@@ -2945,7 +2942,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-------       console.error('❌ Error loading messages:', error);
+-------       // Fallback: load all messages if unread_only fails
+-------       try {
+--------        const fallbackResponse = await axios.get(`${API_URL}/api/messages/private`, config);
+-------+        const fallbackConfig = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+-------+        const fallbackResponse = await axios.get(`${API_URL}/api/messages/private`, fallbackConfig);
+-------         // Filter for recent messages (last 24 hours)
+-------         const recent = fallbackResponse.data.filter(msg => {
+-------           const msgDate = new Date(msg.created_at);
+-------@@ -3273,8 +3271,97 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+-------     }
+-------   };
+------- 
+--------  // Load messages for specific channel
+--------  const loadChannelMessages = async (channelId) => {
+-------+  // Professional Chat System Functions
+-------+  const loadChannelMessages = async (channel) => {
+-------+    try {
+-------+      const response = await fetch(`${API_URL}/api/messages?channel=${channel}`, {
+-------+        headers: { 'Authorization': `Bearer ${token}` }
+-------+      });
+-------+      
+-------+      if (response.ok) {
+-------+        const messages = await response.json();
+-------+        // Sortiere Nachrichten nach Zeitstempel (älteste zuerst, neueste unten)
+-------+        const sortedMessages = messages.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+-------+        setCurrentChannelMessages(sortedMessages);
+-------+        
+-------+        // Auto-scroll zum Ende nach kurzer Verzögerung
+-------+        setTimeout(() => {
+-------+          if (chatScrollViewRef) {
+-------+            chatScrollViewRef.scrollToEnd({ animated: true });
+-------+          }
+-------+        }, 100);
+-------+      }
+-------+    } catch (error) {
+-------+      console.error('❌ Fehler beim Laden der Nachrichten:', error);
+-------+    }
+-------+  };
+-------+
+-------+  const sendModernChatMessage = async () => {
+-------+    if (!newMessage.trim() || sendingMessage) return;
+-------+    
+-------+    setSendingMessage(true);
+-------+    try {
+-------+      const response = await fetch(`${API_URL}/api/messages`, {
+-------+        method: 'POST',
+-------+        headers: {
+-------+          'Content-Type': 'application/json',
+-------+          'Authorization': `Bearer ${token}`
+-------+        },
+-------+        body: JSON.stringify({
+-------+          content: newMessage.trim(),
+-------+          channel: selectedChannel,
+-------+          sender_id: user.id,
+-------+          sender_name: user.username,
+-------+          timestamp: new Date().toISOString()
+-------+        })
+-------+      });
+-------+
+-------+      if (response.ok) {
+-------+        setNewMessage('');
+-------+        // Lade Nachrichten neu um die neue Nachricht zu zeigen
+-------+        await loadChannelMessages(selectedChannel);
+-------+      } else {
+-------+        Alert.alert('❌ Fehler', 'Nachricht konnte nicht gesendet werden');
+-------+      }
+-------+    } catch (error) {
+-------+      console.error('❌ Chat senden Fehler:', error);
+-------+      Alert.alert('❌ Fehler', 'Nachricht konnte nicht gesendet werden');
+-------+    } finally {
+-------+      setSendingMessage(false);
+-------+    }
+-------+  };
+-------+
+-------+  const startChatRealtime = () => {
+-------+    // Stoppe vorheriges Interval
+-------+    if (chatInterval) {
+-------+      clearInterval(chatInterval);
+-------+    }
+-------+    
+-------+    // Starte Echtzeit-Updates alle 2 Sekunden
+-------+    const interval = setInterval(() => {
+-------+      if (showModernChatModal && selectedChannel) {
+-------+        loadChannelMessages(selectedChannel);
+-------+      }
+-------+    }, 2000);
+-------+    
+-------+    setChatInterval(interval);
+-------+  };
+-------+
+-------+  const stopChatRealtime = () => {
+-------+    if (chatInterval) {
+-------+      clearInterval(chatInterval);
+-------+      setChatInterval(null);
+-------+    }
+-------+  };
+-------+
+-------+  // Load messages for a specific channel (for chat modal)
+-------+  const loadMessages = async (channel) => {
+-------+    // This function is now handled by the new loadChannelMessages above
+-------+    return loadChannelMessages(channel);
+-------+  };
+-------+
+-------+  // Load messages for specific channel (original function)
+-------+  const loadChannelMessagesOriginal = async (channelId) => {
+-------     try {
+-------       const config = token ? {
+-------         headers: { Authorization: `Bearer ${token}` }
+-------@@ -12137,7 +12224,7 @@ Beispielinhalt:
+-------                     style={[dynamicStyles.colorApplyButton, { backgroundColor: appConfig.primary_color || colors.primary }]}
+-------                     onPress={async () => {
+-------                       try {
+--------                        const response = await fetch(`${API_BASE_URL}/admin/config`, {
+-------+                        const response = await fetch(`${API_URL}/admin/config`, {
+-------                           method: 'PUT',
+-------                           headers: {
+-------                             'Content-Type': 'application/json',
+-------@@ -12151,8 +12238,8 @@ Beispielinhalt:
+-------                             '✅ Erfolg',
+-------                             'Farben wurden erfolgreich gespeichert und übernommen!',
+-------                             [{ text: 'OK', onPress: () => {
+--------                              // Reload colors in app
+--------                              loadAppConfig();
+-------+                              // Colors will be reloaded on next app restart
+-------+                              console.log('✅ Colors saved successfully');
+-------                             }}]
+-------                           );
+-------                         } else {
 -------diff --git a/model.patch b/model.patch
--------index 62073c4..e69de29 100644
+-------index 12c33ef..a82c702 100644
 ---------- a/model.patch
 -------+++ b/model.patch
--------@@ -1,54 +0,0 @@
+-------@@ -1,97 +0,0 @@
 --------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
---------index 247096c..ad48c45 100644
+--------index 169820b..8862ae0 100644
 ----------- a/frontend/app/index.tsx
 --------+++ b/frontend/app/index.tsx
---------@@ -5414,10 +5414,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
---------     tabItem: {
---------       flex: 1,
---------       alignItems: 'center',
----------      paddingVertical: 18,
----------      paddingHorizontal: 12,
----------      borderRadius: 28,
----------      marginHorizontal: 2,
---------+      paddingVertical: isVerySmallScreen ? 10 : isSmallScreen ? 14 : 18,
---------+      paddingHorizontal: isVerySmallScreen ? 4 : isSmallScreen ? 6 : 8,
---------+      borderRadius: isVerySmallScreen ? 20 : isSmallScreen ? 24 : 28,
---------+      marginHorizontal: isVerySmallScreen ? 1 : 2,
---------     },
---------     tabItemActive: {
+--------@@ -3811,11 +3811,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+--------     // Modern Top Header Styles
+--------     modernTopHeader: {
 --------       backgroundColor: colors.primary,
+---------      paddingHorizontal: 20,
+---------      paddingTop: 12,
+---------      paddingBottom: 16,
+---------      borderBottomLeftRadius: 20,
+---------      borderBottomRightRadius: 20,
+--------+      paddingHorizontal: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
+--------+      paddingTop: isVerySmallScreen ? 8 : isSmallScreen ? 10 : 12,
+--------+      paddingBottom: isVerySmallScreen ? 10 : isSmallScreen ? 13 : 16,
+--------+      borderBottomLeftRadius: isVerySmallScreen ? 16 : 20,
+--------+      borderBottomRightRadius: isVerySmallScreen ? 16 : 20,
+--------       elevation: 8,
+--------       shadowColor: '#000000',
+--------       shadowOffset: { width: 0, height: 4 },
+--------@@ -3931,11 +3931,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+--------     // Modern Top Header Styles
+--------     modernTopHeader: {
+--------       backgroundColor: colors.primary,
+---------      paddingHorizontal: 20,
+---------      paddingTop: 12,
+---------      paddingBottom: 16,
+---------      borderBottomLeftRadius: 20,
+---------      borderBottomRightRadius: 20,
+--------+      paddingHorizontal: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
+--------+      paddingTop: isVerySmallScreen ? 8 : isSmallScreen ? 10 : 12,
+--------+      paddingBottom: isVerySmallScreen ? 10 : isSmallScreen ? 13 : 16,
+--------+      borderBottomLeftRadius: isVerySmallScreen ? 16 : 20,
+--------+      borderBottomRightRadius: isVerySmallScreen ? 16 : 20,
+--------       elevation: 8,
+--------       shadowColor: '#000000',
+--------       shadowOffset: { width: 0, height: 4 },
 --------diff --git a/model.patch b/model.patch
---------index 874e202..e69de29 100644
+--------index 62073c4..e69de29 100644
 ----------- a/model.patch
 --------+++ b/model.patch
---------@@ -1,30 +0,0 @@
+--------@@ -1,54 +0,0 @@
 ---------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
----------index 551dc35..65918e4 100644
+---------index 247096c..ad48c45 100644
 ------------ a/frontend/app/index.tsx
 ---------+++ b/frontend/app/index.tsx
----------@@ -3863,9 +3863,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
----------       gap: 8,
----------     },
----------     modernHeaderButton: {
-----------      width: isSmallScreen ? 36 : 40,
-----------      height: isSmallScreen ? 36 : 40,
-----------      borderRadius: isSmallScreen ? 18 : 20,
----------+      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
----------+      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
----------+      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
----------       justifyContent: 'center',
+---------@@ -5414,10 +5414,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+---------     tabItem: {
+---------       flex: 1,
 ---------       alignItems: 'center',
----------       elevation: 4,
----------@@ -3983,9 +3983,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
----------       gap: 8,
+----------      paddingVertical: 18,
+----------      paddingHorizontal: 12,
+----------      borderRadius: 28,
+----------      marginHorizontal: 2,
+---------+      paddingVertical: isVerySmallScreen ? 10 : isSmallScreen ? 14 : 18,
+---------+      paddingHorizontal: isVerySmallScreen ? 4 : isSmallScreen ? 6 : 8,
+---------+      borderRadius: isVerySmallScreen ? 20 : isSmallScreen ? 24 : 28,
+---------+      marginHorizontal: isVerySmallScreen ? 1 : 2,
 ---------     },
----------     modernHeaderButton: {
-----------      width: isSmallScreen ? 36 : 40,
-----------      height: isSmallScreen ? 36 : 40,
-----------      borderRadius: isSmallScreen ? 18 : 20,
----------+      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
----------+      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
----------+      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
----------       justifyContent: 'center',
----------       alignItems: 'center',
----------       elevation: 4,
+---------     tabItemActive: {
+---------       backgroundColor: colors.primary,
+---------diff --git a/model.patch b/model.patch
+---------index 874e202..e69de29 100644
+------------ a/model.patch
+---------+++ b/model.patch
+---------@@ -1,30 +0,0 @@
+----------diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+----------index 551dc35..65918e4 100644
+------------- a/frontend/app/index.tsx
+----------+++ b/frontend/app/index.tsx
+----------@@ -3863,9 +3863,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+----------       gap: 8,
+----------     },
+----------     modernHeaderButton: {
+-----------      width: isSmallScreen ? 36 : 40,
+-----------      height: isSmallScreen ? 36 : 40,
+-----------      borderRadius: isSmallScreen ? 18 : 20,
+----------+      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
+----------+      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
+----------+      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
+----------       justifyContent: 'center',
+----------       alignItems: 'center',
+----------       elevation: 4,
+----------@@ -3983,9 +3983,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
+----------       gap: 8,
+----------     },
+----------     modernHeaderButton: {
+-----------      width: isSmallScreen ? 36 : 40,
+-----------      height: isSmallScreen ? 36 : 40,
+-----------      borderRadius: isSmallScreen ? 18 : 20,
+----------+      width: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
+----------+      height: isVerySmallScreen ? 32 : isSmallScreen ? 36 : 40,
+----------+      borderRadius: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
+----------       justifyContent: 'center',
+----------       alignItems: 'center',
+----------       elevation: 4,
