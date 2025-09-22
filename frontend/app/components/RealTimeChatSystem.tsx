@@ -506,24 +506,43 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
         showsHorizontalScrollIndicator={false}
       >
         {channels.map((channel) => (
-          <TouchableOpacity
-            key={channel.id}
-            style={[
-              styles.channelTab,
-              {
-                backgroundColor: activeChannel === channel.id ? colors.primary : colors.card,
-                borderColor: colors.border
-              }
-            ]}
-            onPress={() => setActiveChannel(channel.id)}
-          >
-            <Text style={[
-              styles.channelTabText,
-              { color: activeChannel === channel.id ? '#FFFFFF' : colors.text }
-            ]}>
-              #{channel.name}
-            </Text>
-          </TouchableOpacity>
+          <View key={channel.id} style={styles.channelTabContainer}>
+            <TouchableOpacity
+              style={[
+                styles.channelTab,
+                {
+                  backgroundColor: activeChannel === channel.id ? colors.primary : colors.card,
+                  borderColor: colors.border
+                }
+              ]}
+              onPress={() => setActiveChannel(channel.id)}
+            >
+              <Text style={[
+                styles.channelTabText,
+                { color: activeChannel === channel.id ? '#FFFFFF' : colors.text }
+              ]}>
+                #{channel.name}
+              </Text>
+            </TouchableOpacity>
+            
+            {/* Channel Management Buttons - only for creators */}
+            {canManageChannel(channel) && (
+              <View style={styles.channelManagement}>
+                <TouchableOpacity
+                  style={[styles.channelActionButton, { backgroundColor: colors.primary }]}
+                  onPress={() => openEditChannel(channel)}
+                >
+                  <Ionicons name="pencil" size={12} color="#FFFFFF" />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.channelActionButton, { backgroundColor: colors.error }]}
+                  onPress={() => deleteChannel(channel)}
+                >
+                  <Ionicons name="trash" size={12} color="#FFFFFF" />
+                </TouchableOpacity>
+              </View>
+            )}
+          </View>
         ))}
       </ScrollView>
 
