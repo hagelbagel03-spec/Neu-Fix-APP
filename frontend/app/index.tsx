@@ -9346,6 +9346,22 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernIconEmoji: {
       fontSize: 24,
     },
+    modernIconCheckmark: {
+      position: 'absolute',
+      top: -2,
+      right: -2,
+      width: 20,
+      height: 20,
+      borderRadius: 10,
+      backgroundColor: '#FFFFFF',
+      justifyContent: 'center',
+      alignItems: 'center',
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.2,
+      shadowRadius: 2,
+    },
     modernCreateInputContainer: {
       flexDirection: 'row',
       alignItems: 'center',
