@@ -1079,6 +1079,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const [selectedChannelIcon, setSelectedChannelIcon] = useState('💬');
   const [newChannelDescription, setNewChannelDescription] = useState('');
   const [channelVisibility, setChannelVisibility] = useState('public');
+  const [selectedMembers, setSelectedMembers] = useState([]);
+  const [availableMembers, setAvailableMembers] = useState([]);
   
   // Modern Professional Chat System States
   const [showModernChatModal, setShowModernChatModal] = useState(false);
