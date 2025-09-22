@@ -34,9 +34,10 @@ const { width, height } = Dimensions.get('window');
 // API Configuration - Use environment variable
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || "http://212.227.57.238:8001";
 
-// MOBILE RESPONSIVE - NUR DIE WICHTIGSTEN FIXES
+// MOBILE RESPONSIVE - OPTIMIERT FÜR KLEINERE ANDROID GERÄTE
 const isSmallScreen = width < 400;
 const isMediumScreen = width >= 400 && width < 600;
+const isVerySmallScreen = width < 360; // Für Redmi A5 und ähnlich kleine Geräte
 
 // Theme Context für Dark/Light Mode
 const ThemeContext = createContext();
