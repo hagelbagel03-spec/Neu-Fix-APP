@@ -26,7 +26,7 @@ import * as ImagePicker from 'expo-image-picker';
 // Map functionality disabled for web compatibility
 import AddUserModal from './components/AddUserModal';
 import DiscordMessages from './components/DiscordMessages';
-import EnhancedChat from './components/EnhancedChat';
+import RealTimeChatSystem from './components/RealTimeChatSystem';
 import GoogleMapsView from './components/GoogleMapsView';
 import ShiftManagementComponent from './components/ShiftManagementComponent';
 
