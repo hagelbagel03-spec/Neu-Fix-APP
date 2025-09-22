@@ -12126,7 +12126,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     style={[
                       dynamicStyles.statusOption,
                       userStatus === status && dynamicStyles.statusOptionActive,
-                      { backgroundColor: userStatus === status ? getStatusColor() + '20' : colors.surface }
+                      { backgroundColor: userStatus === status ? getUserStatusColor() + '20' : colors.surface }
                     ]}
                     onPress={() => setUserStatus(status)}
                   >
