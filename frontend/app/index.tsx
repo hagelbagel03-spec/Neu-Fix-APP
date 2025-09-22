@@ -3295,7 +3295,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     }
   };
 
-  const sendChatMessage = async () => {
+  const sendChannelMessage = async () => {
     if (!newMessage.trim() || sendingMessage) return;
     
     setSendingMessage(true);
