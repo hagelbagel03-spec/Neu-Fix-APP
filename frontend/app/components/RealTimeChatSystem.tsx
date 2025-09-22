@@ -126,7 +126,21 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
         headers: { Authorization: `Bearer ${token}` }
       } : {};
 
-      // Erstelle Standard-Channels falls sie nicht existieren
+      console.log('📥 Lade Channels vom Server...');
+      
+      // Lade Channels vom Server
+      try {
+        const response = await axios.get(`${apiUrl}/api/channels`, config);
+        if (response.data && response.data.length > 0) {
+          console.log(`✅ ${response.data.length} Channels vom Server geladen`);
+          setChannels(response.data);
+          return;
+        }
+      } catch (serverError) {
+        console.warn('⚠️ Channels vom Server laden fehlgeschlagen, verwende Standard-Channels:', serverError);
+      }
+
+      // Fallback: Erstelle Standard-Channels falls Server-Request fehlschlägt
       const defaultChannels: Channel[] = [
         {
           id: 'allgemein',
@@ -158,7 +172,7 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
       ];
 
       setChannels(defaultChannels);
-      console.log('✅ Channels geladen:', defaultChannels.length);
+      console.log('✅ Standard-Channels geladen');
       
     } catch (error) {
       console.error('❌ Fehler beim Laden der Channels:', error);
