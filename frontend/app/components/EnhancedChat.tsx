@@ -13,8 +13,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import axios from 'axios';
-import VoiceRecorder from './VoiceRecorder';
-import AudioPlayer from './AudioPlayer';
+import VoiceRecorderFixed from './VoiceRecorderFixed';
+import AudioPlayerFixed from './AudioPlayerFixed';
 
 interface Message {
   id: string;
