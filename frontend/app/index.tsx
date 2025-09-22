@@ -1082,6 +1082,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const [selectedMembers, setSelectedMembers] = useState([]);
   const [availableMembers, setAvailableMembers] = useState([]);
   
+  // Voice Message States
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingDuration, setRecordingDuration] = useState(0);
+  const [audioRecording, setAudioRecording] = useState(null);
+  const [playingAudioId, setPlayingAudioId] = useState(null);
+  const [audioPermission, setAudioPermission] = useState(false);
+  
   // Modern Professional Chat System States
   const [showModernChatModal, setShowModernChatModal] = useState(false);
   const [currentChannelMessages, setCurrentChannelMessages] = useState([]);
