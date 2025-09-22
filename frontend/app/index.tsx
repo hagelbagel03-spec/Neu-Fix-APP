@@ -19,8 +19,6 @@ import {
   Image,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Audio } from 'expo-av';
-import * as FileSystem from 'expo-file-system';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import * as Location from 'expo-location';
@@ -277,17 +275,11 @@ const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    try {
-      console.log('🚪 Logout gestartet...');
-      setUser(null);
-      setToken(null);
-      await AsyncStorage.removeItem('stadtwache_token');
-      await AsyncStorage.removeItem('stadtwache_user');
-      delete axios.defaults.headers.common['Authorization'];
-      console.log('✅ Logout erfolgreich');
-    } catch (error) {
-      console.error('❌ Logout Fehler:', error);
-    }
+    setUser(null);
+    setToken(null);
+    await AsyncStorage.removeItem('stadtwache_token');
+    await AsyncStorage.removeItem('stadtwache_user');
+    delete axios.defaults.headers.common['Authorization'];
   };
 
   return (
@@ -1087,15 +1079,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const [selectedChannelIcon, setSelectedChannelIcon] = useState('💬');
   const [newChannelDescription, setNewChannelDescription] = useState('');
   const [channelVisibility, setChannelVisibility] = useState('public');
-  const [selectedMembers, setSelectedMembers] = useState([]);
-  const [availableMembers, setAvailableMembers] = useState([]);
-  
-  // Voice Message States
-  const [isRecording, setIsRecording] = useState(false);
-  const [recordingDuration, setRecordingDuration] = useState(0);
-  const [audioRecording, setAudioRecording] = useState(null);
-  const [playingAudioId, setPlayingAudioId] = useState(null);
-  const [audioPermission, setAudioPermission] = useState(false);
   
   // Modern Professional Chat System States
   const [showModernChatModal, setShowModernChatModal] = useState(false);
@@ -3395,183 +3378,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     if (chatInterval) {
       clearInterval(chatInterval);
       setChatInterval(null);
-    }
-  };
-
-  // Lade verfügbare Team-Mitglieder für private Channels
-  const loadAvailableMembers = async () => {
-    try {
-      const response = await fetch(`${API_URL}/api/users`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      
-      if (response.ok) {
-        const members = await response.json();
-        // Entferne den aktuellen Benutzer aus der Liste
-        const filteredMembers = members.filter(member => member.id !== user.id);
-        setAvailableMembers(filteredMembers);
-        console.log(`👥 ${filteredMembers.length} verfügbare Mitglieder geladen`);
-      }
-    } catch (error) {
-      console.error('❌ Fehler beim Laden der Mitglieder:', error);
-    }
-  };
-
-  // Toggle Mitglieder-Auswahl
-  const toggleMemberSelection = (member) => {
-    setSelectedMembers(prev => {
-      const isSelected = prev.find(m => m.id === member.id);
-      if (isSelected) {
-        return prev.filter(m => m.id !== member.id);
-      } else {
-        return [...prev, member];
-      }
-    });
-  };
-
-  // Voice Message Functions
-  const requestAudioPermission = async () => {
-    try {
-      const permission = await Audio.requestPermissionsAsync();
-      setAudioPermission(permission.status === 'granted');
-      return permission.status === 'granted';
-    } catch (error) {
-      console.error('❌ Audio permission error:', error);
-      return false;
-    }
-  };
-
-  const startRecording = async () => {
-    try {
-      const hasPermission = await requestAudioPermission();
-      if (!hasPermission) {
-        Alert.alert('❌ Berechtigung erforderlich', 'Mikrofon-Berechtigung ist erforderlich für Sprachnachrichten');
-        return;
-      }
-
-      await Audio.setAudioModeAsync({
-        allowsRecordingIOS: true,
-        playsInSilentModeIOS: true,
-      });
-
-      const recording = new Audio.Recording();
-      await recording.prepareToRecordAsync(Audio.RECORDING_OPTIONS_PRESET_HIGH_QUALITY);
-      await recording.startAsync();
-
-      setAudioRecording(recording);
-      setIsRecording(true);
-      setRecordingDuration(0);
-      
-      // Timer für Aufnahmedauer
-      const timer = setInterval(() => {
-        setRecordingDuration(prev => prev + 1);
-      }, 1000);
-
-      console.log('🎙️ Audio-Aufnahme gestartet');
-      
-      // Timer nach 60 Sekunden stoppen
-      setTimeout(() => {
-        if (isRecording) {
-          stopRecording();
-        }
-        clearInterval(timer);
-      }, 60000);
-
-    } catch (error) {
-      console.error('❌ Recording start error:', error);
-      Alert.alert('❌ Fehler', 'Aufnahme konnte nicht gestartet werden');
-    }
-  };
-
-  const stopRecording = async () => {
-    try {
-      if (!audioRecording) return;
-
-      setIsRecording(false);
-      await audioRecording.stopAndUnloadAsync();
-      
-      const uri = audioRecording.getURI();
-      setAudioRecording(null);
-
-      console.log('🎙️ Aufnahme gestoppt:', uri);
-      return uri;
-    } catch (error) {
-      console.error('❌ Recording stop error:', error);
-      return null;
-    }
-  };
-
-  const sendVoiceMessage = async () => {
-    try {
-      const audioUri = await stopRecording();
-      if (!audioUri) return;
-
-      // Audio-Datei zu base64 konvertieren
-      const audioBase64 = await FileSystem.readAsStringAsync(audioUri, {
-        encoding: FileSystem.EncodingType.Base64,
-      });
-
-      const response = await fetch(`${API_URL}/api/messages`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          content: `🎙️ Sprachnachricht (${recordingDuration}s)`,
-          channel: selectedChannel,
-          sender_id: user.id,
-          sender_name: user.username,
-          timestamp: new Date().toISOString(),
-          message_type: 'voice',
-          audio_data: audioBase64,
-          duration: recordingDuration
-        })
-      });
-
-      if (response.ok) {
-        console.log('✅ Sprachnachricht gesendet');
-        await loadChannelMessages(selectedChannel);
-        setRecordingDuration(0);
-      } else {
-        Alert.alert('❌ Fehler', 'Sprachnachricht konnte nicht gesendet werden');
-      }
-    } catch (error) {
-      console.error('❌ Voice message send error:', error);
-      Alert.alert('❌ Fehler', 'Sprachnachricht konnte nicht gesendet werden');
-    }
-  };
-
-  const playVoiceMessage = async (audioData, messageId) => {
-    try {
-      if (playingAudioId === messageId) {
-        // Stop current playback
-        setPlayingAudioId(null);
-        return;
-      }
-
-      setPlayingAudioId(messageId);
-
-      // Erstelle temporäre Datei
-      const audioUri = FileSystem.documentDirectory + `temp_audio_${messageId}.mp3`;
-      await FileSystem.writeAsStringAsync(audioUri, audioData, {
-        encoding: FileSystem.EncodingType.Base64,
-      });
-
-      const { sound } = await Audio.Sound.createAsync({ uri: audioUri });
-      
-      sound.setOnPlaybackStatusUpdate((status) => {
-        if (status.didJustFinish) {
-          setPlayingAudioId(null);
-          sound.unloadAsync();
-        }
-      });
-
-      await sound.playAsync();
-      
-    } catch (error) {
-      console.error('❌ Voice playback error:', error);
-      setPlayingAudioId(null);
     }
   };
 
@@ -9535,7 +9341,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
       padding: 0,
-      maxHeight: '90%',
+      maxHeight: '85%',
     },
     modernCreateHeader: {
       flexDirection: 'row',
@@ -9676,699 +9482,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontWeight: '600',
     },
     
-    // Member Selection Styles
-    membersScrollView: {
-      maxHeight: 150,
-      marginBottom: 12,
-    },
-    memberSelectionItem: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      padding: 12,
-      borderRadius: 12,
-      marginBottom: 8,
-    },
-    memberAvatar: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginRight: 12,
-    },
-    memberAvatarText: {
-      fontSize: 16,
-      fontWeight: 'bold',
-    },
-    memberInfo: {
-      flex: 1,
-    },
-    memberName: {
-      fontSize: 16,
-      fontWeight: '600',
-      marginBottom: 2,
-    },
-    memberRole: {
-      fontSize: 14,
-    },
-    memberSelectionIndicator: {
-      width: 24,
-      height: 24,
-      borderRadius: 12,
-      borderWidth: 2,
-      borderColor: 'rgba(0,0,0,0.2)',
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    membersEmptyState: {
-      alignItems: 'center',
-      paddingVertical: 32,
-    },
-    membersEmptyText: {
-      fontSize: 16,
-      textAlign: 'center',
-      marginTop: 12,
-      marginBottom: 16,
-    },
-    refreshMembersButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      paddingHorizontal: 16,
-      paddingVertical: 8,
-      borderRadius: 20,
-      gap: 8,
-    },
-    refreshMembersText: {
-      fontSize: 14,
-      fontWeight: '600',
-    },
-    selectedMembersSummary: {
-      padding: 16,
-      borderRadius: 12,
-      marginTop: 16,
-      borderWidth: 1,
-      borderColor: 'rgba(0,0,0,0.1)',
-    },
-    selectedMembersTitle: {
-      fontSize: 14,
-      fontWeight: '600',
-      marginBottom: 8,
-    },
-    selectedMembersList: {
-      fontSize: 14,
-      lineHeight: 20,
-    },
-    
-    // Modern Home Screen Styles
-    modernScreen: {
-      flex: 1,
-    },
-    modernWelcomeSection: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      margin: 16,
-      padding: 20,
-      borderRadius: 16,
-      elevation: 2,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
-    },
-    modernWelcomeContent: {
-      flex: 1,
-    },
-    modernWelcomeTitle: {
-      fontSize: isVerySmallScreen ? 18 : isSmallScreen ? 20 : 24,
-      fontWeight: 'bold',
-      color: '#FFFFFF',
-      marginBottom: 4,
-    },
-    modernWelcomeSubtitle: {
-      fontSize: isVerySmallScreen ? 13 : isSmallScreen ? 14 : 16,
-      color: 'rgba(255,255,255,0.8)',
-    },
-    modernWelcomeIcon: {
-      width: 56,
-      height: 56,
-      borderRadius: 28,
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    modernStatsGrid: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      paddingHorizontal: 16,
-      marginBottom: 16,
-      gap: 12,
-    },
-    modernStatCard: {
-      width: isVerySmallScreen ? '100%' : isSmallScreen ? '47%' : '48%',
-      padding: 16,
-      borderRadius: 16,
-      elevation: 2,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.05,
-      shadowRadius: 8,
-      position: 'relative',
-    },
-    modernStatIcon: {
-      width: 56,
-      height: 56,
-      borderRadius: 28,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginBottom: 12,
-    },
-    modernStatContent: {
-      marginBottom: 8,
-    },
-    modernStatNumber: {
-      fontSize: isVerySmallScreen ? 24 : isSmallScreen ? 28 : 32,
-      fontWeight: 'bold',
-      marginBottom: 4,
-    },
-    modernStatLabel: {
-      fontSize: isVerySmallScreen ? 13 : isSmallScreen ? 14 : 16,
-      fontWeight: '500',
-    },
-    modernStatBadge: {
-      position: 'absolute',
-      top: 12,
-      right: 12,
-      paddingHorizontal: 8,
-      paddingVertical: 4,
-      borderRadius: 12,
-    },
-    modernStatBadgeText: {
-      fontSize: 10,
-      fontWeight: '600',
-      color: '#FFFFFF',
-    },
-    
-    // Modern Activity Section Styles
-    modernActivitySection: {
-      borderRadius: 16,
-      padding: 16,
-      elevation: 2,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.05,
-      shadowRadius: 8,
-    },
-    modernSectionHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      marginBottom: 16,
-    },
-    modernSectionTitleContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    modernSectionIcon: {
-      width: 32,
-      height: 32,
-      borderRadius: 16,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginRight: 12,
-    },
-    modernSectionTitle: {
-      fontSize: isVerySmallScreen ? 16 : isSmallScreen ? 18 : 20,
-      fontWeight: 'bold',
-    },
-    modernSectionAction: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      paddingHorizontal: 12,
-      paddingVertical: 6,
-      borderRadius: 20,
-      gap: 4,
-    },
-    modernSectionActionText: {
-      fontSize: 12,
-      fontWeight: '600',
-    },
-    modernEmptyState: {
-      alignItems: 'center',
-      paddingVertical: 32,
-    },
-    modernEmptyIcon: {
-      width: 64,
-      height: 64,
-      borderRadius: 32,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginBottom: 16,
-    },
-    modernEmptyTitle: {
-      fontSize: 18,
-      fontWeight: 'bold',
-      marginBottom: 8,
-    },
-    modernEmptySubtext: {
-      fontSize: 14,
-      textAlign: 'center',
-    },
-    
-    // Modern Team Management Styles
-    modernTeamHeader: {
-      backgroundColor: colors.surface,
-      marginHorizontal: 16,
-      marginTop: 16,
-      marginBottom: 16,
-      borderRadius: 16,
-      padding: 16,
-      elevation: 2,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.05,
-      shadowRadius: 8,
-    },
-    modernTeamHeaderContent: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      marginBottom: 16,
-    },
-    modernTeamIcon: {
-      width: 48,
-      height: 48,
-      borderRadius: 24,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginRight: 16,
-    },
-    modernTeamTitleContainer: {
-      flex: 1,
-    },
-    modernTeamTitle: {
-      fontSize: isVerySmallScreen ? 18 : isSmallScreen ? 20 : 24,
-      fontWeight: 'bold',
-      marginBottom: 4,
-    },
-    modernTeamSubtitle: {
-      fontSize: isVerySmallScreen ? 13 : isSmallScreen ? 14 : 16,
-    },
-    modernTeamActions: {
-      flexDirection: 'row',
-      gap: 8,
-    },
-    modernActionButton: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
-      justifyContent: 'center',
-      alignItems: 'center',
-      elevation: 2,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.1,
-      shadowRadius: 2,
-    },
-    
-    // Modern Section Styles
-    modernSectionContainer: {
-      borderRadius: 16,
-      padding: 16,
-      elevation: 2,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.05,
-      shadowRadius: 8,
-    },
-    modernSectionBadge: {
-      paddingHorizontal: 8,
-      paddingVertical: 4,
-      borderRadius: 12,
-    },
-    modernSectionBadgeText: {
-      fontSize: 12,
-      fontWeight: 'bold',
-      color: '#FFFFFF',
-    },
-    
-    // Modern Teams Grid
-    modernTeamsGrid: {
-      gap: 12,
-    },
-    modernTeamCard: {
-      padding: 16,
-      borderRadius: 12,
-      elevation: 1,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
-      shadowRadius: 4,
-    },
-    modernTeamCardHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      marginBottom: 8,
-    },
-    modernTeamStatusIndicator: {
-      width: 12,
-      height: 12,
-      borderRadius: 6,
-      marginRight: 8,
-    },
-    modernTeamCardTitle: {
-      fontSize: 16,
-      fontWeight: 'bold',
-    },
-    modernTeamCardDistrict: {
-      fontSize: 14,
-      marginBottom: 12,
-    },
-    modernTeamCardStats: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-    },
-    modernTeamStat: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 4,
-    },
-    modernTeamStatText: {
-      fontSize: 12,
-      fontWeight: '500',
-    },
-    modernTeamStatusBadge: {
-      paddingHorizontal: 8,
-      paddingVertical: 4,
-      borderRadius: 12,
-    },
-    modernTeamStatusText: {
-      fontSize: 11,
-      fontWeight: '600',
-    },
-    
-    // Modern Status Groups
-    modernStatusGroup: {
-      borderRadius: 16,
-      padding: 16,
-      elevation: 2,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.05,
-      shadowRadius: 8,
-    },
-    modernStatusHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      marginBottom: 16,
-    },
-    modernStatusTitleContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    modernStatusIndicator: {
-      width: 12,
-      height: 12,
-      borderRadius: 6,
-      marginRight: 12,
-    },
-    modernStatusTitle: {
-      fontSize: 18,
-      fontWeight: 'bold',
-    },
-    modernStatusBadge: {
-      paddingHorizontal: 12,
-      paddingVertical: 6,
-      borderRadius: 16,
-    },
-    modernStatusBadgeText: {
-      fontSize: 12,
-      fontWeight: 'bold',
-      color: '#FFFFFF',
-    },
-    
-    // Modern Users Grid
-    modernUsersGrid: {
-      gap: 12,
-    },
-    modernUserCard: {
-      padding: 16,
-      borderRadius: 12,
-      elevation: 1,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
-      shadowRadius: 4,
-      position: 'relative',
-    },
-    modernUserCardHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      marginBottom: 12,
-    },
-    modernUserAvatar: {
-      position: 'relative',
-      marginRight: 12,
-    },
-    modernUserAvatarImage: {
-      width: 48,
-      height: 48,
-      borderRadius: 24,
-    },
-    modernUserAvatarPlaceholder: {
-      width: 48,
-      height: 48,
-      borderRadius: 24,
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    modernUserAvatarText: {
-      fontSize: 18,
-      fontWeight: 'bold',
-    },
-    modernUserStatusDot: {
-      position: 'absolute',
-      bottom: 2,
-      right: 2,
-      width: 12,
-      height: 12,
-      borderRadius: 6,
-      borderWidth: 2,
-      borderColor: '#FFFFFF',
-    },
-    modernUserInfo: {
-      flex: 1,
-    },
-    modernUserName: {
-      fontSize: 16,
-      fontWeight: 'bold',
-      marginBottom: 2,
-    },
-    modernUserRole: {
-      fontSize: 14,
-    },
-    modernUserDetails: {
-      gap: 6,
-    },
-    modernUserDetailRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-    },
-    modernUserDetailText: {
-      fontSize: 13,
-      fontWeight: '500',
-    },
-    modernUserActions: {
-      position: 'absolute',
-      top: 12,
-      right: 12,
-      flexDirection: 'row',
-      gap: 8,
-    },
-    modernActionBtn: {
-      width: 32,
-      height: 32,
-      borderRadius: 16,
-      justifyContent: 'center',
-      alignItems: 'center',
-      elevation: 2,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.15,
-      shadowRadius: 2,
-    },
-    
-    // Voice Message Styles
-    voiceButton: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginLeft: 8,
-    },
-    voiceRecordingIndicator: {
-      paddingHorizontal: 16,
-      paddingVertical: 12,
-      marginBottom: 8,
-      borderRadius: 12,
-      marginHorizontal: 12,
-    },
-    voiceRecordingContent: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 12,
-    },
-    recordingPulse: {
-      width: 12,
-      height: 12,
-      borderRadius: 6,
-      opacity: 0.8,
-    },
-    recordingText: {
-      flex: 1,
-      fontSize: 14,
-      fontWeight: '600',
-    },
-    voiceCompleteButton: {
-      width: 32,
-      height: 32,
-      borderRadius: 16,
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    voiceCancelButton: {
-      width: 32,
-      height: 32,
-      borderRadius: 16,
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    voiceMessageContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      paddingHorizontal: 12,
-      paddingVertical: 8,
-      borderRadius: 12,
-      marginVertical: 4,
-      gap: 12,
-    },
-    voicePlayButton: {
-      width: 32,
-      height: 32,
-      borderRadius: 16,
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    voiceMessageInfo: {
-      flex: 1,
-    },
-    voiceMessageText: {
-      fontSize: 14,
-      fontWeight: '600',
-      marginBottom: 2,
-    },
-    voiceMessageDuration: {
-      fontSize: 12,
-    },
-    voiceWaveform: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      height: 24,
-      paddingHorizontal: 8,
-      borderRadius: 12,
-      gap: 2,
-    },
-    voiceWaveBar: {
-      width: 2,
-      borderRadius: 1,
-      minHeight: 4,
-    },
-    
-    // Modern Chat Message Styles
-    modernMessageRow: {
-      marginBottom: 6,
-      flexDirection: 'row',
-      paddingHorizontal: 4,
-    },
-    modernMyMessageRow: {
-      justifyContent: 'flex-end',
-    },
-    modernOtherMessageRow: {
-      justifyContent: 'flex-start',
-    },
-    modernMessageAvatarContainer: {
-      width: 36,
-      marginRight: 8,
-      alignItems: 'center',
-    },
-    modernMessageAvatar: {
-      width: 32,
-      height: 32,
-      borderRadius: 16,
-      justifyContent: 'center',
-      alignItems: 'center',
-      elevation: 1,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.1,
-      shadowRadius: 2,
-    },
-    modernMessageAvatarText: {
-      fontSize: 14,
-      fontWeight: 'bold',
-    },
-    modernMessageAvatarSpacer: {
-      width: 32,
-      height: 32,
-    },
-    modernMessageBubble: {
-      maxWidth: '78%',
-      paddingHorizontal: 16,
-      paddingVertical: 12,
-      marginHorizontal: 4,
-    },
-    modernMyMessageBubble: {
-      marginLeft: 'auto',
-    },
-    modernOtherMessageBubble: {
-      marginRight: 'auto',
-    },
-    
-    // Modern Voice Message Styles
-    modernVoiceMessageContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      paddingHorizontal: 12,
-      paddingVertical: 10,
-      borderRadius: 12,
-      marginVertical: 2,
-    },
-    modernVoicePlayButton: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginRight: 12,
-      elevation: 2,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.15,
-      shadowRadius: 2,
-    },
-    modernVoiceContent: {
-      flex: 1,
-    },
-    modernVoiceWaveform: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      height: 32,
-      paddingHorizontal: 12,
-      borderRadius: 16,
-      marginBottom: 8,
-      gap: 2,
-    },
-    modernVoiceWaveBar: {
-      width: 3,
-      borderRadius: 1.5,
-      minHeight: 4,
-    },
-    modernVoiceInfo: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-    },
-    modernVoiceLabel: {
-      fontSize: 13,
-      fontWeight: '600',
-    },
-    modernVoiceDuration: {
-      fontSize: 12,
-      fontWeight: '500',
-    },
-    
     // Team Übersicht Styles
     sectionTitle: {
       fontSize: isSmallScreen ? 16 : 18,
@@ -10481,160 +9594,101 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
   const renderHomeScreen = () => (
     <ScrollView 
-      style={[dynamicStyles.modernScreen, { backgroundColor: colors.background }]}
+      style={dynamicStyles.content}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ paddingBottom: 20 }}
     >
-      {/* Modern Welcome Section */}
-      <View style={[dynamicStyles.modernWelcomeSection, { backgroundColor: colors.primary }]}>
-        <View style={dynamicStyles.modernWelcomeContent}>
-          <Text style={dynamicStyles.modernWelcomeTitle}>
-            Willkommen zurück, {user?.username || 'Admin'}
-          </Text>
-          <Text style={dynamicStyles.modernWelcomeSubtitle}>
-            {new Date().toLocaleDateString('de-DE', { 
-              weekday: 'long', 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric' 
-            })}
-          </Text>
-        </View>
-        <View style={[dynamicStyles.modernWelcomeIcon, { backgroundColor: 'rgba(255,255,255,0.2)' }]}>
-          <Ionicons name="shield-checkmark" size={32} color="#FFFFFF" />
-        </View>
-      </View>
+      {/* Alter Header entfernt - nutzen jetzt den modernen Header oben */}
 
-      {/* Modern Stats Grid */}
-      <View style={dynamicStyles.modernStatsGrid}>
-        {/* Vorfälle Card */}
+      {/* Professional Stats Dashboard */}
+      <View style={dynamicStyles.statsContainer}>
         <TouchableOpacity 
-          style={[dynamicStyles.modernStatCard, { backgroundColor: colors.surface }]}
+          style={[dynamicStyles.statCard, { borderLeftColor: colors.error }]}
           onPress={openAllIncidentsModal}
-          activeOpacity={0.8}
+          activeOpacity={0.7}
         >
-          <View style={[dynamicStyles.modernStatIcon, { backgroundColor: colors.error + '15' }]}>
-            <Ionicons name="alert-circle" size={28} color={colors.error} />
-          </View>
-          <View style={dynamicStyles.modernStatContent}>
-            <Text style={[dynamicStyles.modernStatNumber, { color: colors.text }]}>
-              {recentIncidents.length}
-            </Text>
-            <Text style={[dynamicStyles.modernStatLabel, { color: colors.textSecondary }]}>
-              Aktuelle Vorfälle
-            </Text>
-          </View>
-          <View style={[dynamicStyles.modernStatBadge, { backgroundColor: colors.error }]}>
-            <Text style={dynamicStyles.modernStatBadgeText}>
-              +{recentIncidents.filter(i => new Date(i.created_at) > new Date(Date.now() - 24*60*60*1000)).length}
-            </Text>
+          <View style={dynamicStyles.statContent}>
+            <View style={dynamicStyles.statHeader}>
+              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.error + '15' }]}>
+                <Ionicons name="alert-circle" size={24} color={colors.error} />
+              </View>
+              <View style={dynamicStyles.statTrend}>
+                <Ionicons name="trending-up" size={16} color={colors.textMuted} />
+              </View>
+            </View>
+            <Text style={dynamicStyles.statNumber}>{recentIncidents.length}</Text>
+            <Text style={dynamicStyles.statLabel}>Aktuelle Vorfälle</Text>
+            <Text style={dynamicStyles.statSubtext}>+{recentIncidents.filter(i => new Date(i.created_at) > new Date(Date.now() - 24*60*60*1000)).length} heute</Text>
           </View>
         </TouchableOpacity>
-
-        {/* Team Card */}
+        
         <TouchableOpacity 
-          style={[dynamicStyles.modernStatCard, { backgroundColor: colors.surface }]}
+          style={[dynamicStyles.statCard, { borderLeftColor: colors.primary }]}
           onPress={() => setActiveTab('team')}
-          activeOpacity={0.8}
+          activeOpacity={0.7}
         >
-          <View style={[dynamicStyles.modernStatIcon, { backgroundColor: colors.primary + '15' }]}>
-            <Ionicons name="people" size={28} color={colors.primary} />
-          </View>
-          <View style={dynamicStyles.modernStatContent}>
-            <Text style={[dynamicStyles.modernStatNumber, { color: colors.text }]}>
-              {Object.values(usersByStatus).flat().length}
-            </Text>
-            <Text style={[dynamicStyles.modernStatLabel, { color: colors.textSecondary }]}>
-              Team Mitglieder
-            </Text>
-          </View>
-          <View style={[dynamicStyles.modernStatBadge, { backgroundColor: colors.success }]}>
-            <Text style={dynamicStyles.modernStatBadgeText}>
-              {Object.values(usersByStatus).flat().filter(u => u.status === 'Im Dienst').length} aktiv
-            </Text>
+          <View style={dynamicStyles.statContent}>
+            <View style={dynamicStyles.statHeader}>
+              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.primary + '15' }]}>
+                <Ionicons name="people" size={24} color={colors.primary} />
+              </View>
+              <View style={dynamicStyles.statTrend}>
+                <Ionicons name="checkmark-circle" size={16} color={colors.success} />
+              </View>
+            </View>
+            <Text style={dynamicStyles.statNumber}>{Object.values(usersByStatus).flat().length}</Text>
+            <Text style={dynamicStyles.statLabel}>Team Mitglieder</Text>
+            <Text style={dynamicStyles.statSubtext}>{Object.values(usersByStatus).flat().filter(u => u.status === 'Im Dienst').length} im Dienst</Text>
           </View>
         </TouchableOpacity>
-
-        {/* Berichte Card */}
+        
         <TouchableOpacity 
-          style={[dynamicStyles.modernStatCard, { backgroundColor: colors.surface }]}
+          style={[dynamicStyles.statCard, { borderLeftColor: colors.success }]}
           onPress={() => setActiveTab('berichte')}
-          activeOpacity={0.8}
+          activeOpacity={0.7}
         >
-          <View style={[dynamicStyles.modernStatIcon, { backgroundColor: colors.success + '15' }]}>
-            <Ionicons name="document-text" size={28} color={colors.success} />
-          </View>
-          <View style={dynamicStyles.modernStatContent}>
-            <Text style={[dynamicStyles.modernStatNumber, { color: colors.text }]}>
-              {reports.length}
-            </Text>
-            <Text style={[dynamicStyles.modernStatLabel, { color: colors.textSecondary }]}>
-              Berichte Heute
-            </Text>
-          </View>
-          <View style={[dynamicStyles.modernStatBadge, { backgroundColor: colors.warning }]}>
-            <Text style={dynamicStyles.modernStatBadgeText}>
-              {reports.filter(r => r.status === 'submitted').length} neu
-            </Text>
-          </View>
-        </TouchableOpacity>
-
-        {/* Nachrichten Card */}
-        <TouchableOpacity 
-          style={[dynamicStyles.modernStatCard, { backgroundColor: colors.surface }]}
-          onPress={() => setActiveTab('chat')}
-          activeOpacity={0.8}
-        >
-          <View style={[dynamicStyles.modernStatIcon, { backgroundColor: colors.secondary + '15' }]}>
-            <Ionicons name="chatbubbles" size={28} color={colors.secondary} />
-          </View>
-          <View style={dynamicStyles.modernStatContent}>
-            <Text style={[dynamicStyles.modernStatNumber, { color: colors.text }]}>
-              {Object.values(channelMessages).flat().length}
-            </Text>
-            <Text style={[dynamicStyles.modernStatLabel, { color: colors.textSecondary }]}>
-              Nachrichten
-            </Text>
-          </View>
-          <View style={[dynamicStyles.modernStatBadge, { backgroundColor: colors.secondary }]}>
-            <Text style={dynamicStyles.modernStatBadgeText}>Neu</Text>
+          <View style={dynamicStyles.statContent}>
+            <View style={dynamicStyles.statHeader}>
+              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.success + '15' }]}>
+                <Ionicons name="document-text" size={24} color={colors.success} />
+              </View>
+              <View style={dynamicStyles.statTrend}>
+                <Ionicons name="time" size={16} color={colors.textMuted} />
+              </View>
+            </View>
+            <Text style={dynamicStyles.statNumber}>{reports.length}</Text>
+            <Text style={dynamicStyles.statLabel}>Berichte Heute</Text>
+            <Text style={dynamicStyles.statSubtext}>{reports.filter(r => r.status === 'submitted').length} eingereicht</Text>
           </View>
         </TouchableOpacity>
       </View>
 
-      {/* Modern Recent Activity Section */}
-      <View style={[dynamicStyles.modernActivitySection, { backgroundColor: colors.surface, marginHorizontal: 16, marginBottom: 16 }]}>
-        <View style={dynamicStyles.modernSectionHeader}>
-          <View style={dynamicStyles.modernSectionTitleContainer}>
-            <View style={[dynamicStyles.modernSectionIcon, { backgroundColor: colors.primary + '15' }]}>
-              <Ionicons name="time" size={20} color={colors.primary} />
-            </View>
-            <Text style={[dynamicStyles.modernSectionTitle, { color: colors.text }]}>
-              Aktuelle Vorfälle
-            </Text>
+      {/* Admin Quick Actions - NUR FÜR ADMINS */}
+      {/* Aktuelle Vorfälle */}
+      <View style={dynamicStyles.card}>
+        <TouchableOpacity 
+          style={dynamicStyles.cardHeader}
+          onPress={openAllIncidentsModal}
+          activeOpacity={0.7}
+        >
+          <Ionicons name="time" size={24} color={colors.primary} />
+          <Text style={dynamicStyles.cardTitle}>Aktuelle Vorfälle</Text>
+          <View style={dynamicStyles.cardHeaderRight}>
+            {recentIncidents.length > 0 && (
+              <View style={[dynamicStyles.statusCount, { backgroundColor: colors.primary }]}>
+                <Text style={dynamicStyles.statusCountText}>{recentIncidents.length}</Text>
+              </View>
+            )}
+            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
           </View>
-          <TouchableOpacity 
-            onPress={openAllIncidentsModal}
-            style={[dynamicStyles.modernSectionAction, { backgroundColor: colors.primary + '10' }]}
-          >
-            <Text style={[dynamicStyles.modernSectionActionText, { color: colors.primary }]}>
-              Alle anzeigen
-            </Text>
-            <Ionicons name="chevron-forward" size={16} color={colors.primary} />
-          </TouchableOpacity>
-        </View>
+        </TouchableOpacity>
         
         {recentIncidents.length === 0 ? (
-          <View style={dynamicStyles.modernEmptyState}>
-            <View style={[dynamicStyles.modernEmptyIcon, { backgroundColor: colors.success + '15' }]}>
-              <Ionicons name="shield-checkmark" size={32} color={colors.success} />
-            </View>
-            <Text style={[dynamicStyles.modernEmptyTitle, { color: colors.text }]}>
-              Alles ruhig
-            </Text>
-            <Text style={[dynamicStyles.modernEmptySubtext, { color: colors.textSecondary }]}>
-              Keine aktuellen Vorfälle gemeldet
+          <View style={dynamicStyles.emptyState}>
+            <Ionicons name="shield-checkmark" size={64} color={colors.primary} style={dynamicStyles.emptyIcon} />
+            <Text style={dynamicStyles.emptyText}>Keine aktuellen Vorfälle</Text>
+            <Text style={dynamicStyles.emptySubtext}>
+              Derzeit sind keine Vorfälle gemeldet 🛡️
             </Text>
           </View>
         ) : (
@@ -11166,35 +10220,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   };
 
   const renderTeamScreen = () => (
-    <ScrollView 
-      style={[dynamicStyles.modernScreen, { backgroundColor: colors.background }]}
-      refreshControl={<RefreshControl refreshing={teamLoading} onRefresh={() => {
-        loadUsersByStatus();
-        loadTeamStatus();
-      }} />}
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ paddingBottom: 20 }}
-    >
-      {/* Modern Team Header */}
-      <View style={[dynamicStyles.modernTeamHeader, { backgroundColor: colors.surface }]}>
-        <View style={dynamicStyles.modernTeamHeaderContent}>
-          <View style={[dynamicStyles.modernTeamIcon, { backgroundColor: colors.primary + '15' }]}>
-            <Ionicons name="people" size={28} color={colors.primary} />
-          </View>
-          <View style={dynamicStyles.modernTeamTitleContainer}>
-            <Text style={[dynamicStyles.modernTeamTitle, { color: colors.text }]}>
-              Team Management
-            </Text>
-            <Text style={[dynamicStyles.modernTeamSubtitle, { color: colors.textSecondary }]}>
-              {Object.values(usersByStatus).flat().length} Mitglieder • {Object.values(usersByStatus).flat().filter(u => u.status === 'Im Dienst').length} aktiv
-            </Text>
-          </View>
-        </View>
-        
-        <View style={dynamicStyles.modernTeamActions}>
+    <View style={dynamicStyles.content}>
+      <View style={dynamicStyles.screenHeader}>
+        <Text style={dynamicStyles.screenTitle}>👥 Team Übersicht</Text>
+        <View style={dynamicStyles.headerActions}>
           {/* Chat-Symbol */}
           <TouchableOpacity 
-            style={[dynamicStyles.modernActionButton, { backgroundColor: colors.secondary }]}
+            style={[dynamicStyles.addButton, { backgroundColor: colors.secondary, marginRight: 8 }]}
             onPress={() => setShowChannelChatModal(true)}
           >
             <Ionicons name="chatbubbles" size={20} color="#FFFFFF" />
@@ -11202,218 +10234,210 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           
           {user?.role === 'admin' && (
             <TouchableOpacity 
-              style={[dynamicStyles.modernActionButton, { backgroundColor: colors.primary }]}
+              style={dynamicStyles.addButton}
               onPress={() => setShowAddUserModal(true)}
             >
               <Ionicons name="person-add" size={20} color="#FFFFFF" />
             </TouchableOpacity>
           )}
-          
-          <TouchableOpacity 
-            style={[dynamicStyles.modernActionButton, { backgroundColor: colors.textMuted + '20' }]}
-            onPress={() => {
-              loadUsersByStatus();
-              loadTeamStatus();
-            }}
-          >
-            <Ionicons name="refresh" size={20} color={colors.textMuted} />
+          <TouchableOpacity onPress={() => {
+            loadUsersByStatus();
+            loadTeamStatus();
+          }}>
+            <Ionicons name="refresh" size={24} color={colors.primary} />
           </TouchableOpacity>
         </View>
       </View>
-      {/* Modern Teams Section */}
-      {teamStatusList && Array.isArray(teamStatusList) && teamStatusList.length > 0 && (
-        <View style={[dynamicStyles.modernSectionContainer, { backgroundColor: colors.surface, marginHorizontal: 16, marginBottom: 16 }]}>
-          <View style={dynamicStyles.modernSectionHeader}>
-            <View style={dynamicStyles.modernSectionTitleContainer}>
-              <View style={[dynamicStyles.modernSectionIcon, { backgroundColor: colors.warning + '15' }]}>
-                <Ionicons name="business" size={20} color={colors.warning} />
-              </View>
-              <Text style={[dynamicStyles.modernSectionTitle, { color: colors.text }]}>Teams nach Bezirken</Text>
-            </View>
-            <View style={[dynamicStyles.modernSectionBadge, { backgroundColor: colors.warning }]}>
-              <Text style={dynamicStyles.modernSectionBadgeText}>{teamStatusList.length}</Text>
-            </View>
-          </View>
-          
-          <View style={dynamicStyles.modernTeamsGrid}>
+
+      <ScrollView 
+        style={dynamicStyles.teamList}
+        refreshControl={<RefreshControl refreshing={teamLoading} onRefresh={() => {
+          loadUsersByStatus();
+          loadTeamStatus();
+        }} />}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Team-basierte Gruppierung */}
+        {teamStatusList && Array.isArray(teamStatusList) && teamStatusList.length > 0 ? (
+          <>
+            <Text style={dynamicStyles.sectionTitle}>🚔 Teams nach Bezirken</Text>
             {teamStatusList.map((team) => (
-              <TouchableOpacity
-                key={team.id}
-                style={[dynamicStyles.modernTeamCard, { backgroundColor: colors.background }]}
-                activeOpacity={0.8}
-              >
-                <View style={dynamicStyles.modernTeamCardHeader}>
-                  <View style={[dynamicStyles.modernTeamStatusIndicator, { backgroundColor: getTeamStatusColor(team.status) }]} />
-                  <Text style={[dynamicStyles.modernTeamCardTitle, { color: colors.text }]}>{team.name}</Text>
-                </View>
-                
-                <Text style={[dynamicStyles.modernTeamCardDistrict, { color: colors.textSecondary }]}>
-                  📍 {team.district}
-                </Text>
-                
-                <View style={dynamicStyles.modernTeamCardStats}>
-                  <View style={dynamicStyles.modernTeamStat}>
-                    <Ionicons name="people" size={16} color={colors.primary} />
-                    <Text style={[dynamicStyles.modernTeamStatText, { color: colors.text }]}>
-                      {team.member_count} Mitglieder
-                    </Text>
+              <View key={team.id} style={dynamicStyles.teamCard}>
+                <View style={dynamicStyles.teamHeader}>
+                  <View style={dynamicStyles.teamNameSection}>
+                    <Text style={dynamicStyles.teamName}>{team.name}</Text>
+                    <Text style={dynamicStyles.teamDistrict}>🗺️ {team.district}</Text>
                   </View>
-                  <View style={[dynamicStyles.modernTeamStatusBadge, { backgroundColor: getTeamStatusColor(team.status) + '20' }]}>
-                    <Text style={[dynamicStyles.modernTeamStatusText, { color: getTeamStatusColor(team.status) }]}>
+                  <View style={[dynamicStyles.teamStatusBadge, 
+                    { backgroundColor: getTeamStatusColor(team.status) }]}>
+                    <Text style={dynamicStyles.teamStatusText}>
                       {getTeamStatusIcon(team.status)} {team.status}
                     </Text>
                   </View>
                 </View>
-              </TouchableOpacity>
+                
+                <Text style={dynamicStyles.teamMemberCount}>
+                  👥 {team.member_count} Mitglieder
+                </Text>
+                
+                {/* Team-Mitglieder */}
+                {team.members && team.members.length > 0 && (
+                  <View style={dynamicStyles.teamMembersContainer}>
+                    {team.members.map((member, index) => (
+                      <View key={member.id || index} style={dynamicStyles.teamMemberItem}>
+                        <View style={[dynamicStyles.memberStatusDot, 
+                          { backgroundColor: getStatusColor(member.status) }]} />
+                        <Text style={dynamicStyles.memberName}>{member.username}</Text>
+                        <Text style={dynamicStyles.memberStatus}>{member.status}</Text>
+                      </View>
+                    ))}
+                  </View>
+                )}
+              </View>
             ))}
-          </View>
-        </View>
-      )}
+            
+            <Text style={dynamicStyles.sectionTitle}>👤 Benutzer nach Status</Text>
+          </>
+        ) : null}
         
-      {/* Modern Status Groups */}
-      {usersByStatus && Object.entries(usersByStatus).map(([status, users]) => (
-        <View key={status} style={[dynamicStyles.modernStatusGroup, { backgroundColor: colors.surface, marginHorizontal: 16, marginBottom: 16 }]}>
-          <View style={dynamicStyles.modernStatusHeader}>
-            <View style={dynamicStyles.modernStatusTitleContainer}>
-              <View style={[dynamicStyles.modernStatusIndicator, { backgroundColor: getStatusColor(status) }]} />
-              <Text style={[dynamicStyles.modernStatusTitle, { color: colors.text }]}>{status}</Text>
+        {/* Bestehende Status-Gruppierung */}
+        {usersByStatus && Object.entries(usersByStatus).map(([status, users]) => (
+          <View key={status} style={dynamicStyles.statusGroup}>
+            <View style={dynamicStyles.statusHeader}>
+              <View style={[dynamicStyles.statusDot, { backgroundColor: getStatusColor(status) }]} />
+              <Text style={dynamicStyles.statusTitle}>{status}</Text>
+              <View style={dynamicStyles.statusCount}>
+                <Text style={dynamicStyles.statusCountText}>{users.length}</Text>
+              </View>
             </View>
-            <View style={[dynamicStyles.modernStatusBadge, { backgroundColor: getStatusColor(status) }]}>
-              <Text style={dynamicStyles.modernStatusBadgeText}>{users.length}</Text>
-            </View>
-          </View>
-          
-          <View style={dynamicStyles.modernUsersGrid}>
+            
             {users && Array.isArray(users) && users.map((officer) => (
               <TouchableOpacity 
                 key={officer.id} 
-                style={[
-                  dynamicStyles.modernUserCard, 
-                  { backgroundColor: colors.background }
-                ]}
+                style={dynamicStyles.officerCard}
                 onPress={() => {
+                  // Zeige Benutzerinfo bei Klick
                   Alert.alert(
                     '👤 ' + officer.username,
                     `Abteilung: ${officer.department || 'Allgemein'}\nRang: ${officer.rank || 'Beamter'}\nStatus: ${officer.status || 'Im Dienst'}\nDienstnummer: ${officer.service_number || 'N/A'}`,
                     [{ text: 'OK' }]
                   );
                 }}
-                activeOpacity={0.8}
+                disabled={!user}
               >
-                {/* Modern User Card Content */}
-                <View style={dynamicStyles.modernUserCardHeader}>
-                  <View style={dynamicStyles.modernUserAvatar}>
-                    {officer.photo ? (
-                      <Image 
-                        source={{ uri: officer.photo }} 
-                        style={dynamicStyles.modernUserAvatarImage}
-                        onError={(e) => console.log('❌ Image load error:', e.nativeEvent.error)}
-                      />
-                    ) : (
-                      <View style={[dynamicStyles.modernUserAvatarPlaceholder, { backgroundColor: colors.primary }]}>
-                        <Text style={[dynamicStyles.modernUserAvatarText, { color: '#FFFFFF' }]}>
-                          {(officer.username || 'U')[0].toUpperCase()}
-                        </Text>
-                      </View>
-                    )}
-                    <View style={[dynamicStyles.modernUserStatusDot, { backgroundColor: getStatusColor(officer.status) }]} />
-                  </View>
-                  
-                  <View style={dynamicStyles.modernUserInfo}>
-                    <Text style={[dynamicStyles.modernUserName, { color: colors.text }]}>{officer.username}</Text>
-                    <Text style={[dynamicStyles.modernUserRole, { color: colors.textSecondary }]}>
-                      {officer.rank || 'Beamter'} • {officer.department || 'Allgemein'}
-                    </Text>
-                  </View>
-                </View>
-                
-                <View style={dynamicStyles.modernUserDetails}>
-                  <View style={dynamicStyles.modernUserDetailRow}>
-                    <Ionicons name="id-card" size={14} color={colors.textMuted} />
-                    <Text style={[dynamicStyles.modernUserDetailText, { color: colors.textMuted }]}>
-                      {officer.service_number || 'N/A'}
-                    </Text>
-                  </View>
-                  
-                  {officer.patrol_team && (
-                    <View style={dynamicStyles.modernUserDetailRow}>
-                      <Ionicons name="people" size={14} color={colors.secondary} />
-                      <Text style={[dynamicStyles.modernUserDetailText, { color: colors.secondary }]}>
-                        {officer.patrol_team}
-                      </Text>
+                <View style={dynamicStyles.officerInfo}>
+                  <View style={dynamicStyles.officerHeader}>
+                    {/* Profile Photo */}
+                    <View style={dynamicStyles.profilePhotoContainer}>
+                      {officer.photo ? (
+                        <Image 
+                          source={{ uri: officer.photo }} 
+                          style={dynamicStyles.profilePhoto}
+                          onError={(e) => console.log('❌ Image load error:', e.nativeEvent.error)}
+                        />
+                      ) : (
+                        <View style={dynamicStyles.profilePhotoPlaceholder}>
+                          <Ionicons name="person" size={20} color={colors.textMuted} />
+                        </View>
+                      )}
                     </View>
-                  )}
-                  
-                  {officer.assigned_district && (
-                    <View style={dynamicStyles.modernUserDetailRow}>
-                      <Ionicons name="location" size={14} color={colors.warning} />
-                      <Text style={[dynamicStyles.modernUserDetailText, { color: colors.warning }]}>
-                        {officer.assigned_district}
-                      </Text>
-                    </View>
-                  )}
-                  
+                    <Text style={dynamicStyles.officerName}>{officer.username}</Text>
+                  </View>
+                  <Text style={dynamicStyles.officerDetails}>
+                    🏢 {officer.department || 'Allgemein'} • 🎖️ {officer.rank || 'Beamter'}
+                  </Text>
+                  <Text style={dynamicStyles.officerBadge}>
+                    🆔 Dienstnummer: {officer.service_number || 'N/A'}
+                  </Text>
+                  {/* Team-Zugehörigkeit anzeigen */}
+                  <Text style={[dynamicStyles.officerBadge, { color: colors.secondary }]}>
+                    👥 Team: {officer.patrol_team || 'Kein Team'}
+                  </Text>
+                  {/* Zugewiesener Bezirk anzeigen */}
+                  <Text style={[dynamicStyles.officerBadge, { color: colors.warning }]}>
+                    🗺️ Bezirk: {officer.assigned_district || 'Nicht zugewiesen'}
+                  </Text>
                   {officer.is_online && (
-                    <View style={dynamicStyles.modernUserDetailRow}>
-                      <Ionicons name="wifi" size={14} color={colors.success} />
-                      <Text style={[dynamicStyles.modernUserDetailText, { color: colors.success }]}>
-                        {officer.online_status || 'Online'}
-                      </Text>
-                    </View>
+                    <Text style={[dynamicStyles.officerBadge, { color: colors.success }]}>
+                      🟢 {officer.online_status}
+                    </Text>
                   )}
                 </View>
 
-                {/* Modern Action Buttons */}
-                {user?.role === 'admin' && (
-                  <View style={dynamicStyles.modernUserActions}>
-                    <TouchableOpacity 
-                      style={[dynamicStyles.modernActionBtn, { backgroundColor: colors.primary }]}
-                      onPress={(e) => {
-                        e.stopPropagation();
-                        setProfileData({
-                          username: officer.username,
-                          phone: officer.phone || '',
-                          service_number: officer.service_number || '',
-                          rank: officer.rank || '',
-                          department: officer.department || ''
-                        });
-                        setUserStatus(officer.status || 'Im Dienst');
-                        setEditingUser(officer);
-                        setShowProfileModal(true);
-                      }}
-                    >
-                      <Ionicons name="create" size={16} color="#FFFFFF" />
-                    </TouchableOpacity>
+                {/* Action Buttons für alle Benutzer */}
+                <View style={dynamicStyles.reportActions}>
+                  {/* Private Nachricht Button - KOMPLETT ENTFERNT */}
 
-                    <TouchableOpacity 
-                      style={[dynamicStyles.modernActionBtn, { backgroundColor: colors.error }]}
-                      onPress={(e) => {
-                        e.stopPropagation();
-                        Alert.alert(
-                          '🗑️ Benutzer löschen',
-                          `Möchten Sie ${officer.username} wirklich löschen?`,
-                          [
-                            { text: 'Abbrechen', style: 'cancel' },
-                            { 
-                              text: 'Löschen', 
-                              style: 'destructive',
-                              onPress: () => {
-                                const userId = officer.id || officer._id || officer.user_id;
-                                if (userId) {
-                                  deleteUser(userId, officer.username);
-                                } else {
-                                  Alert.alert('❌ Fehler', 'Benutzer-ID nicht gefunden');
-                                }
+                  {/* Edit Button - für ALLE sichtbar, aber nur Admins können verwenden */}
+                  <TouchableOpacity 
+                    style={[
+                      dynamicStyles.editButton, 
+                      { opacity: user?.role === 'admin' ? 1 : 0.5 }
+                    ]}
+                    onPress={(e) => {
+                      e.stopPropagation();
+                      if (user?.role !== 'admin') {
+                        Alert.alert('🔒 Keine Berechtigung', 'Nur Administratoren können Benutzer bearbeiten.');
+                        return;
+                      }
+                      setProfileData({
+                        username: officer.username,
+                        phone: officer.phone || '',
+                        service_number: officer.service_number || '',
+                        rank: officer.rank || '',
+                        department: officer.department || ''
+                      });
+                      setUserStatus(officer.status || 'Im Dienst');
+                      setEditingUser(officer);
+                      setShowProfileModal(true);
+                    }}
+                  >
+                    <Ionicons name="create" size={16} color="#FFFFFF" />
+                  </TouchableOpacity>
+
+                  {/* Delete Button - für ALLE sichtbar, aber nur Admins können verwenden */}
+                  <TouchableOpacity 
+                    style={[
+                      dynamicStyles.editButton, 
+                      { 
+                        backgroundColor: colors.error,
+                        opacity: user?.role === 'admin' ? 1 : 0.5 
+                      }
+                    ]}
+                    onPress={(e) => {
+                      e.stopPropagation();
+                      console.log('🔍 Current user role:', user?.role);
+                      if (user?.role !== 'admin' && user?.role !== 'ADMIN') {
+                        Alert.alert('🔒 Keine Berechtigung', `Nur Administratoren können Benutzer löschen. Ihre Rolle: ${user?.role}`);
+                        return;
+                      }
+                      Alert.alert(
+                        '🗑️ Benutzer löschen',
+                        `Möchten Sie ${officer.username} wirklich löschen?`,
+                        [
+                          { text: 'Abbrechen', style: 'cancel' },
+                          { 
+                            text: 'Löschen', 
+                            style: 'destructive',
+                            onPress: () => {
+                              console.log('🗑️ Delete button pressed for officer:', officer);
+                              const userId = officer.id || officer._id || officer.user_id;
+                              console.log('🔍 Found user ID:', userId);
+                              if (!userId) {
+                                console.error('❌ No valid user ID found in officer object:', Object.keys(officer));
+                                Alert.alert('❌ Fehler', 'Benutzer-ID nicht gefunden. Verfügbare Felder: ' + Object.keys(officer).join(', '));
+                                return;
                               }
+                              deleteUser(userId, officer.username);
                             }
-                          ]
-                        );
-                      }}
-                    >
-                      <Ionicons name="trash" size={16} color="#FFFFFF" />
-                    </TouchableOpacity>
-                  </View>
-                )}
+                          }
+                        ]
+                      );
+                    }}
+                  >
+                    <Ionicons name="trash" size={16} color="#FFFFFF" />
+                  </TouchableOpacity>
+                </View>
               </TouchableOpacity>
             ))}
           </View>
@@ -11428,7 +10452,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         )}
 
         <View style={{ height: 20 }} />
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 
   const renderBerichteScreen = () => (
@@ -13524,11 +12549,7 @@ Beispielinhalt:
             </View>
             
             <TouchableOpacity 
-              onPress={() => {
-                setShowCreateChannelModal(true);
-                // Lade verfügbare Mitglieder wenn Modal geöffnet wird
-                loadAvailableMembers();
-              }}
+              onPress={() => setShowCreateChannelModal(true)}
               style={dynamicStyles.modernChannelsAddButton}
             >
               <Ionicons name="add-circle" size={28} color="#FFFFFF" />
@@ -13671,7 +12692,7 @@ Beispielinhalt:
           >
             <View style={[dynamicStyles.modernCreateModal, { backgroundColor: colors.surface }]}>
               
-              {/* Modern Header - Fixed */}
+              {/* Modern Header */}
               <View style={dynamicStyles.modernCreateHeader}>
                 <TouchableOpacity
                   onPress={() => {
@@ -13681,7 +12702,6 @@ Beispielinhalt:
                     setNewChannelDescription('');
                     setSelectedChannelIcon('💬');
                     setChannelVisibility('public');
-                    setSelectedMembers([]);
                   }}
                   style={dynamicStyles.modernCreateCloseButton}
                 >
@@ -13694,13 +12714,6 @@ Beispielinhalt:
                 
                 <View style={{ width: 24 }} />
               </View>
-              
-              {/* Scrollable Content */}
-              <ScrollView 
-                style={{ flex: 1 }} 
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ paddingBottom: 100 }}
-              >
               
               {/* Icon Selection */}
               <View style={dynamicStyles.modernCreateSection}>
@@ -13862,115 +12875,8 @@ Beispielinhalt:
                 </TouchableOpacity>
               </View>
               
-              {/* Mitglieder-Auswahl für private Channels */}
-              {channelVisibility === 'private' && (
-                <View style={dynamicStyles.modernCreateSection}>
-                  <Text style={[dynamicStyles.modernCreateSectionTitle, { color: colors.text }]}>
-                    Mitglieder auswählen ({selectedMembers.length})
-                  </Text>
-                  
-                  <ScrollView 
-                    style={dynamicStyles.membersScrollView}
-                    showsVerticalScrollIndicator={false}
-                  >
-                    {availableMembers.map((member) => {
-                      const isSelected = selectedMembers.find(m => m.id === member.id);
-                      return (
-                        <TouchableOpacity
-                          key={member.id}
-                          style={[
-                            dynamicStyles.memberSelectionItem,
-                            {
-                              backgroundColor: isSelected ? colors.primary + '10' : colors.background,
-                              borderColor: isSelected ? colors.primary : colors.border,
-                              borderWidth: isSelected ? 2 : 1
-                            }
-                          ]}
-                          onPress={() => toggleMemberSelection(member)}
-                          activeOpacity={0.7}
-                        >
-                          {/* Member Avatar */}
-                          <View style={[
-                            dynamicStyles.memberAvatar,
-                            { backgroundColor: isSelected ? colors.primary : colors.textMuted }
-                          ]}>
-                            <Text style={[
-                              dynamicStyles.memberAvatarText,
-                              { color: '#FFFFFF' }
-                            ]}>
-                              {(member.username || member.name || 'U')[0].toUpperCase()}
-                            </Text>
-                          </View>
-                          
-                          {/* Member Info */}
-                          <View style={dynamicStyles.memberInfo}>
-                            <Text style={[
-                              dynamicStyles.memberName,
-                              { color: colors.text }
-                            ]}>
-                              {member.username || member.name || 'Benutzer'}
-                            </Text>
-                            <Text style={[
-                              dynamicStyles.memberRole,
-                              { color: colors.textSecondary }
-                            ]}>
-                              {member.role === 'admin' ? '👑 Administrator' : 
-                               member.role === 'officer' ? '👮 Beamter' : 
-                               '👤 Mitglied'} • {member.status || 'Verfügbar'}
-                            </Text>
-                          </View>
-                          
-                          {/* Selection Indicator */}
-                          <View style={[
-                            dynamicStyles.memberSelectionIndicator,
-                            { backgroundColor: isSelected ? colors.primary : 'transparent' }
-                          ]}>
-                            {isSelected && (
-                              <Ionicons name="checkmark" size={16} color="#FFFFFF" />
-                            )}
-                          </View>
-                        </TouchableOpacity>
-                      );
-                    })}
-                    
-                    {/* Empty State für Mitglieder */}
-                    {availableMembers.length === 0 && (
-                      <View style={dynamicStyles.membersEmptyState}>
-                        <Ionicons name="people-outline" size={48} color={colors.textMuted} />
-                        <Text style={[dynamicStyles.membersEmptyText, { color: colors.textMuted }]}>
-                          Keine weiteren Mitglieder verfügbar
-                        </Text>
-                        <TouchableOpacity
-                          style={[dynamicStyles.refreshMembersButton, { backgroundColor: colors.primary + '20' }]}
-                          onPress={loadAvailableMembers}
-                        >
-                          <Ionicons name="refresh" size={16} color={colors.primary} />
-                          <Text style={[dynamicStyles.refreshMembersText, { color: colors.primary }]}>
-                            Aktualisieren
-                          </Text>
-                        </TouchableOpacity>
-                      </View>
-                    )}
-                  </ScrollView>
-                  
-                  {/* Ausgewählte Mitglieder Zusammenfassung */}
-                  {selectedMembers.length > 0 && (
-                    <View style={[dynamicStyles.selectedMembersSummary, { backgroundColor: colors.surface }]}>
-                      <Text style={[dynamicStyles.selectedMembersTitle, { color: colors.text }]}>
-                        ✅ {selectedMembers.length} Mitglieder ausgewählt:
-                      </Text>
-                      <Text style={[dynamicStyles.selectedMembersList, { color: colors.textSecondary }]}>
-                        {selectedMembers.map(m => m.username || m.name).join(', ')}
-                      </Text>
-                    </View>
-                  )}
-                </View>
-              )}
-              
-              </ScrollView>
-              
-              {/* Fixed Action Buttons */}
-              <View style={[dynamicStyles.modernCreateActions, { backgroundColor: colors.surface, paddingTop: 16, borderTopWidth: 1, borderTopColor: colors.border }]}>
+              {/* Action Buttons */}
+              <View style={dynamicStyles.modernCreateActions}>
                 <TouchableOpacity
                   style={[
                     dynamicStyles.modernCreateButton,
@@ -13979,12 +12885,7 @@ Beispielinhalt:
                   ]}
                   onPress={() => {
                     setShowCreateChannelModal(false);
-                    // Reset alle Felder
                     setNewChannelName('');
-                    setNewChannelDescription('');
-                    setSelectedChannelIcon('💬');
-                    setChannelVisibility('public');
-                    setSelectedMembers([]);
                   }}
                 >
                   <Text style={[dynamicStyles.modernCreateButtonText, { color: colors.text }]}>
@@ -14009,45 +12910,19 @@ Beispielinhalt:
                         description: newChannelDescription.trim() || 'Benutzerdefinierter Channel',
                         color: '#6B7280',
                         emoji: selectedChannelIcon,
-                        visibility: channelVisibility,
-                        members: channelVisibility === 'private' ? selectedMembers : [],
-                        allowedUsers: channelVisibility === 'private' ? selectedMembers.map(m => m.id) : []
+                        visibility: channelVisibility
                       };
                       
                       console.log('📦 Neuer Channel erstellt:', newChannel);
                       
-                      // Sende Channel-Daten an Backend
-                      try {
-                        const response = await fetch(`${API_URL}/api/channels`, {
-                          method: 'POST',
-                          headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${token}`
-                          },
-                          body: JSON.stringify(newChannel)
-                        });
-                        
-                        if (response.ok) {
-                          console.log('✅ Channel erfolgreich im Backend erstellt');
-                          setAvailableChannels(prev => [...prev, newChannel]);
-                          setChannelMessages(prev => ({ ...prev, [newChannel.id]: [] }));
-                        } else {
-                          console.error('❌ Channel Backend-Erstellung fehlgeschlagen');
-                          Alert.alert('❌ Fehler', 'Channel konnte nicht erstellt werden');
-                          return;
-                        }
-                      } catch (error) {
-                        console.error('❌ Channel API Fehler:', error);
-                        Alert.alert('❌ Fehler', 'Channel konnte nicht erstellt werden');
-                        return;
-                      }
+                      setAvailableChannels(prev => [...prev, newChannel]);
+                      setChannelMessages(prev => ({ ...prev, [newChannel.id]: [] }));
                       
                       // Reset Form
                       setNewChannelName('');
                       setNewChannelDescription('');
                       setSelectedChannelIcon('💬');
                       setChannelVisibility('public');
-                      setSelectedMembers([]);
                       setShowCreateChannelModal(false);
                       
                       // Modern Success Alert
@@ -14158,49 +13033,38 @@ Beispielinhalt:
               const showAvatar = !isMyMessage && (index === 0 || currentChannelMessages[index - 1].sender_id !== message.sender_id);
               const isLastInSequence = index === currentChannelMessages.length - 1 || 
                                      currentChannelMessages[index + 1].sender_id !== message.sender_id;
-              const isFirstInSequence = index === 0 || currentChannelMessages[index - 1].sender_id !== message.sender_id;
 
               return (
                 <View 
                   key={message.id || index} 
                   style={[
-                    dynamicStyles.modernMessageRow,
-                    isMyMessage ? dynamicStyles.modernMyMessageRow : dynamicStyles.modernOtherMessageRow
+                    dynamicStyles.messageRow,
+                    isMyMessage ? dynamicStyles.myMessageRow : dynamicStyles.otherMessageRow
                   ]}
                 >
-                  {/* Modern Avatar für andere Nachrichten */}
+                  {/* Avatar für andere Nachrichten */}
                   {!isMyMessage && (
-                    <View style={dynamicStyles.modernMessageAvatarContainer}>
+                    <View style={dynamicStyles.messageAvatarContainer}>
                       {showAvatar ? (
-                        <View style={[
-                          dynamicStyles.modernMessageAvatar, 
-                          { backgroundColor: colors.primary }
-                        ]}>
-                          <Text style={[dynamicStyles.modernMessageAvatarText, { color: '#FFFFFF' }]}>
+                        <View style={[dynamicStyles.messageAvatar, { backgroundColor: colors.primary }]}>
+                          <Text style={dynamicStyles.messageAvatarText}>
                             {(message.sender_name || 'U')[0].toUpperCase()}
                           </Text>
                         </View>
                       ) : (
-                        <View style={dynamicStyles.modernMessageAvatarSpacer} />
+                        <View style={dynamicStyles.messageAvatarSpacer} />
                       )}
                     </View>
                   )}
 
-                  {/* Modern Message Bubble */}
+                  {/* Message Bubble */}
                   <View style={[
-                    dynamicStyles.modernMessageBubble,
-                    isMyMessage ? dynamicStyles.modernMyMessageBubble : dynamicStyles.modernOtherMessageBubble,
+                    dynamicStyles.messageBubble,
+                    isMyMessage ? dynamicStyles.myMessageBubble : dynamicStyles.otherMessageBubble,
                     {
                       backgroundColor: isMyMessage ? colors.primary : colors.surface,
-                      borderTopRightRadius: isMyMessage && isFirstInSequence ? 20 : 8,
-                      borderTopLeftRadius: !isMyMessage && isFirstInSequence ? 20 : 8,
-                      borderBottomRightRadius: isMyMessage && isLastInSequence ? 8 : 20,
-                      borderBottomLeftRadius: !isMyMessage && isLastInSequence ? 8 : 20,
-                      elevation: 1,
-                      shadowColor: '#000',
-                      shadowOffset: { width: 0, height: 1 },
-                      shadowOpacity: 0.1,
-                      shadowRadius: 2,
+                      borderBottomRightRadius: isMyMessage && isLastInSequence ? 4 : 16,
+                      borderBottomLeftRadius: !isMyMessage && isLastInSequence ? 4 : 16,
                     }
                   ]}>
                     {/* Sender Name für andere Nachrichten */}
@@ -14210,72 +13074,13 @@ Beispielinhalt:
                       </Text>
                     )}
                     
-                    {/* Modern Message Content */}
-                    {message.message_type === 'voice' ? (
-                      <TouchableOpacity
-                        style={[
-                          dynamicStyles.modernVoiceMessageContainer,
-                          { backgroundColor: isMyMessage ? 'rgba(255,255,255,0.15)' : colors.background }
-                        ]}
-                        onPress={() => playVoiceMessage(message.audio_data, message.id || index)}
-                        activeOpacity={0.8}
-                      >
-                        <View style={[
-                          dynamicStyles.modernVoicePlayButton,
-                          { backgroundColor: isMyMessage ? 'rgba(255,255,255,0.9)' : colors.primary }
-                        ]}>
-                          <Ionicons 
-                            name={playingAudioId === (message.id || index) ? "pause" : "play"} 
-                            size={18} 
-                            color={isMyMessage ? colors.primary : '#FFFFFF'} 
-                          />
-                        </View>
-                        
-                        <View style={dynamicStyles.modernVoiceContent}>
-                          <View style={[
-                            dynamicStyles.modernVoiceWaveform,
-                            { backgroundColor: isMyMessage ? 'rgba(255,255,255,0.2)' : colors.border }
-                          ]}>
-                            {[...Array(12)].map((_, i) => (
-                              <View
-                                key={i}
-                                style={[
-                                  dynamicStyles.modernVoiceWaveBar,
-                                  { 
-                                    height: (playingAudioId === (message.id || index) ? 
-                                      Math.sin(i * 0.5) * 8 + 12 : Math.random() * 12 + 6),
-                                    backgroundColor: isMyMessage ? 'rgba(255,255,255,0.8)' : colors.primary,
-                                    opacity: playingAudioId === (message.id || index) ? 0.8 : 0.6
-                                  }
-                                ]}
-                              />
-                            ))}
-                          </View>
-                          
-                          <View style={dynamicStyles.modernVoiceInfo}>
-                            <Text style={[
-                              dynamicStyles.modernVoiceLabel,
-                              { color: isMyMessage ? 'rgba(255,255,255,0.9)' : colors.text }
-                            ]}>
-                              🎙️ Sprachnachricht
-                            </Text>
-                            <Text style={[
-                              dynamicStyles.modernVoiceDuration,
-                              { color: isMyMessage ? 'rgba(255,255,255,0.7)' : colors.textMuted }
-                            ]}>
-                              {message.duration ? `${Math.floor(message.duration / 60)}:${(message.duration % 60).toString().padStart(2, '0')}` : '0:00'}
-                            </Text>
-                          </View>
-                        </View>
-                      </TouchableOpacity>
-                    ) : (
-                      <Text style={[
-                        dynamicStyles.messageText,
-                        { color: isMyMessage ? '#FFFFFF' : colors.text }
-                      ]}>
-                        {message.content}
-                      </Text>
-                    )}
+                    {/* Message Content */}
+                    <Text style={[
+                      dynamicStyles.messageText,
+                      { color: isMyMessage ? '#FFFFFF' : colors.text }
+                    ]}>
+                      {message.content}
+                    </Text>
                     
                     {/* Timestamp */}
                     <Text style={[
@@ -14332,38 +13137,11 @@ Beispielinhalt:
             )}
           </ScrollView>
 
-          {/* Modern Chat Input with Voice Messages */}
+          {/* Chat Input */}
           <KeyboardAvoidingView 
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             style={[dynamicStyles.chatInputContainer, { backgroundColor: colors.surface }]}
           >
-            {/* Voice Recording Indicator */}
-            {isRecording && (
-              <View style={[dynamicStyles.voiceRecordingIndicator, { backgroundColor: colors.primary + '20' }]}>
-                <View style={dynamicStyles.voiceRecordingContent}>
-                  <View style={[dynamicStyles.recordingPulse, { backgroundColor: '#EF4444' }]} />
-                  <Text style={[dynamicStyles.recordingText, { color: colors.text }]}>
-                    🎙️ Aufnahme läuft... {Math.floor(recordingDuration / 60)}:{(recordingDuration % 60).toString().padStart(2, '0')}
-                  </Text>
-                  <TouchableOpacity
-                    onPress={sendVoiceMessage}
-                    style={[dynamicStyles.voiceCompleteButton, { backgroundColor: colors.primary }]}
-                  >
-                    <Ionicons name="checkmark" size={20} color="#FFFFFF" />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={async () => {
-                      await stopRecording();
-                      setRecordingDuration(0);
-                    }}
-                    style={[dynamicStyles.voiceCancelButton, { backgroundColor: '#EF4444' }]}
-                  >
-                    <Ionicons name="close" size={20} color="#FFFFFF" />
-                  </TouchableOpacity>
-                </View>
-              </View>
-            )}
-            
             <View style={dynamicStyles.chatInputRow}>
               <View style={[dynamicStyles.chatInputWrapper, { backgroundColor: colors.background }]}>
                 <TextInput
@@ -14374,7 +13152,6 @@ Beispielinhalt:
                   placeholderTextColor={colors.textMuted}
                   multiline
                   maxLength={500}
-                  editable={!isRecording}
                   onFocus={() => {
                     // Auto-scroll when input is focused
                     setTimeout(() => {
@@ -14386,47 +13163,23 @@ Beispielinhalt:
                 />
               </View>
               
-              {/* Voice Message Button */}
-              {!newMessage.trim() && !sendingMessage && (
-                <TouchableOpacity
-                  style={[
-                    dynamicStyles.voiceButton,
-                    { 
-                      backgroundColor: isRecording ? '#EF4444' : colors.secondary,
-                      opacity: isRecording ? 0.8 : 1
-                    }
-                  ]}
-                  onPress={isRecording ? sendVoiceMessage : startRecording}
-                  activeOpacity={0.7}
-                >
-                  <Ionicons 
-                    name={isRecording ? "stop" : "mic"} 
-                    size={20} 
-                    color="#FFFFFF" 
-                  />
-                </TouchableOpacity>
-              )}
-              
-              {/* Send Text Message Button */}
-              {newMessage.trim() && (
-                <TouchableOpacity
-                  style={[
-                    dynamicStyles.chatSendButton,
-                    { 
-                      backgroundColor: colors.primary,
-                      opacity: sendingMessage ? 0.6 : 1
-                    }
-                  ]}
-                  onPress={sendChatMessage}
-                  disabled={sendingMessage || isRecording}
-                >
-                  {sendingMessage ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
-                  ) : (
-                    <Ionicons name="send" size={20} color="#FFFFFF" />
-                  )}
-                </TouchableOpacity>
-              )}
+              <TouchableOpacity
+                style={[
+                  dynamicStyles.chatSendButton,
+                  { 
+                    backgroundColor: newMessage.trim() ? colors.primary : colors.border,
+                    opacity: sendingMessage ? 0.6 : 1
+                  }
+                ]}
+                onPress={sendChatMessage}
+                disabled={!newMessage.trim() || sendingMessage}
+              >
+                {sendingMessage ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Ionicons name="send" size={20} color="#FFFFFF" />
+                )}
+              </TouchableOpacity>
             </View>
           </KeyboardAvoidingView>
         </SafeAreaView>
