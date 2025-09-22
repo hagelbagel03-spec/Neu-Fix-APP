@@ -3811,11 +3811,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     // Modern Top Header Styles
     modernTopHeader: {
       backgroundColor: colors.primary,
-      paddingHorizontal: 20,
-      paddingTop: 12,
-      paddingBottom: 16,
-      borderBottomLeftRadius: 20,
-      borderBottomRightRadius: 20,
+      paddingHorizontal: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
+      paddingTop: isVerySmallScreen ? 8 : isSmallScreen ? 10 : 12,
+      paddingBottom: isVerySmallScreen ? 10 : isSmallScreen ? 13 : 16,
+      borderBottomLeftRadius: isVerySmallScreen ? 16 : 20,
+      borderBottomRightRadius: isVerySmallScreen ? 16 : 20,
       elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 4 },
@@ -3931,11 +3931,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     // Modern Top Header Styles
     modernTopHeader: {
       backgroundColor: colors.primary,
-      paddingHorizontal: 20,
-      paddingTop: 12,
-      paddingBottom: 16,
-      borderBottomLeftRadius: 20,
-      borderBottomRightRadius: 20,
+      paddingHorizontal: isVerySmallScreen ? 12 : isSmallScreen ? 16 : 20,
+      paddingTop: isVerySmallScreen ? 8 : isSmallScreen ? 10 : 12,
+      paddingBottom: isVerySmallScreen ? 10 : isSmallScreen ? 13 : 16,
+      borderBottomLeftRadius: isVerySmallScreen ? 16 : 20,
+      borderBottomRightRadius: isVerySmallScreen ? 16 : 20,
       elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 4 },
