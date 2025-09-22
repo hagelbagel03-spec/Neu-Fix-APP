@@ -12714,33 +12714,63 @@ Beispielinhalt:
         }}
       >
         <SafeAreaView style={[dynamicStyles.chatContainer, { backgroundColor: colors.background }]}>
-          {/* Chat Header */}
-          <View style={[dynamicStyles.chatHeader, { backgroundColor: colors.primary }]}>
+          {/* Modern Chat Header */}
+          <View style={[dynamicStyles.modernChatHeader, { backgroundColor: colors.primary }]}>
             <TouchableOpacity 
               onPress={() => {
                 stopChatRealtime();
                 setShowModernChatModal(false);
               }}
-              style={dynamicStyles.chatBackButton}
+              style={dynamicStyles.modernChatBackButton}
             >
               <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
             </TouchableOpacity>
             
-            <View style={dynamicStyles.chatHeaderInfo}>
-              <Text style={dynamicStyles.chatHeaderTitle}>
-                {availableChannels.find(ch => ch.id === selectedChannel)?.name || 'Chat'}
-              </Text>
-              <Text style={dynamicStyles.chatHeaderSubtitle}>
-                {currentChannelMessages.length} Nachrichten
-              </Text>
+            <View style={dynamicStyles.modernChatHeaderContent}>
+              <View style={dynamicStyles.modernChatChannelInfo}>
+                <View style={[
+                  dynamicStyles.modernChatChannelIcon, 
+                  { backgroundColor: availableChannels.find(ch => ch.id === selectedChannel)?.color || colors.secondary }
+                ]}>
+                  <Text style={dynamicStyles.modernChatChannelEmoji}>
+                    {selectedChannel === 'general' ? '💬' : 
+                     selectedChannel === 'emergency' ? '🚨' : 
+                     selectedChannel === 'service' ? '🔧' : '👑'}
+                  </Text>
+                </View>
+                <View style={dynamicStyles.modernChatTitleContainer}>
+                  <Text style={dynamicStyles.modernChatHeaderTitle}>
+                    {availableChannels.find(ch => ch.id === selectedChannel)?.name || 'Chat'}
+                  </Text>
+                  <View style={dynamicStyles.modernChatStatusContainer}>
+                    <View style={dynamicStyles.modernOnlineIndicator} />
+                    <Text style={dynamicStyles.modernChatHeaderSubtitle}>
+                      {currentChannelMessages.length === 0 ? 'Noch keine Nachrichten' : 
+                       currentChannelMessages.length === 1 ? '1 Nachricht' : 
+                       `${currentChannelMessages.length} Nachrichten`} • Aktiv
+                    </Text>
+                  </View>
+                </View>
+              </View>
             </View>
             
-            <TouchableOpacity 
-              onPress={() => loadChannelMessages(selectedChannel)}
-              style={dynamicStyles.chatRefreshButton}
-            >
-              <Ionicons name="refresh" size={20} color="#FFFFFF" />
-            </TouchableOpacity>
+            <View style={dynamicStyles.modernChatHeaderActions}>
+              <TouchableOpacity 
+                onPress={() => loadChannelMessages(selectedChannel)}
+                style={dynamicStyles.modernChatActionButton}
+              >
+                <Ionicons name="refresh" size={20} color="#FFFFFF" />
+              </TouchableOpacity>
+              
+              <TouchableOpacity 
+                style={dynamicStyles.modernChatActionButton}
+                onPress={() => {
+                  // Optional: Channel info/settings
+                }}
+              >
+                <Ionicons name="information-circle-outline" size={20} color="#FFFFFF" />
+              </TouchableOpacity>
+            </View>
           </View>
 
           {/* Chat Messages */}
