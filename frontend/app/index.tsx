@@ -12136,7 +12136,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     ]} />
                     <Text style={[
                       dynamicStyles.statusOptionText,
-                      userStatus === status && { color: getStatusColor() }
+                      userStatus === status && { color: getUserStatusColor() }
                     ]}>
                       {status}
                     </Text>
