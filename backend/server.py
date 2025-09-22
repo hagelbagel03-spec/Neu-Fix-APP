@@ -1261,6 +1261,39 @@ async def update_incident(incident_id: str, updates: Dict[str, Any], current_use
     
     return incident_obj
 
+@api_router.get("/channels", response_model=List[Channel])
+async def get_channels(current_user: User = Depends(get_current_user)):
+    channels = await db.channels.find().to_list(length=None)
+    return channels
+
+@api_router.post("/channels", response_model=Channel)
+async def create_channel(channel_data: ChannelCreate, current_user: User = Depends(get_current_user)):
+    channel_dict = channel_data.dict()
+    channel_dict['created_by'] = current_user.id
+    channel_dict['members'] = [current_user.id]  # Creator is automatically a member
+    channel_obj = Channel(**channel_dict)
+    
+    await db.channels.insert_one(channel_obj.dict())
+    return channel_obj
+
+@api_router.post("/channels/{channel_id}/join")
+async def join_channel(channel_id: str, current_user: User = Depends(get_current_user)):
+    # Add user to channel members
+    await db.channels.update_one(
+        {"id": channel_id},
+        {"$addToSet": {"members": current_user.id}}
+    )
+    return {"message": "Successfully joined channel"}
+
+@api_router.post("/channels/{channel_id}/leave")
+async def leave_channel(channel_id: str, current_user: User = Depends(get_current_user)):
+    # Remove user from channel members
+    await db.channels.update_one(
+        {"id": channel_id},
+        {"$pull": {"members": current_user.id}}
+    )
+    return {"message": "Successfully left channel"}
+
 @api_router.get("/messages")
 async def get_messages(channel: str = "general", current_user: User = Depends(get_current_user)):
     """Get messages from specified channel"""
