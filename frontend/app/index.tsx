@@ -1077,6 +1077,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const [newChannelName, setNewChannelName] = useState('');
   const [showCreateChannelModal, setShowCreateChannelModal] = useState(false);
   
+  // Modern Chat States
+  const [showModernChatModal, setShowModernChatModal] = useState(false);
+  const [currentChannelMessages, setCurrentChannelMessages] = useState([]);
+  const [newMessage, setNewMessage] = useState('');
+  const [sendingMessage, setSendingMessage] = useState(false);
+  const [selectedChannel, setSelectedChannel] = useState('general');
+  
   // Database states
   const [persons, setPersons] = useState([]);  
   const [showPersonModal, setShowPersonModal] = useState(false);
