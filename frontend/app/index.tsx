@@ -12437,7 +12437,7 @@ Beispielinhalt:
                         <Text style={dynamicStyles.modernChannelStatusText}>Aktiv</Text>
                       </View>
                       <Text style={[dynamicStyles.modernChannelMembers, { color: colors.textMuted }]}>
-                        • {Math.floor(Math.random() * 20) + 5} Mitglieder
+                        • Online
                       </Text>
                     </View>
                   </View>
