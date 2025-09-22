@@ -13108,8 +13108,10 @@ Beispielinhalt:
                 </View>
               )}
               
-              {/* Action Buttons */}
-              <View style={dynamicStyles.modernCreateActions}>
+              </ScrollView>
+              
+              {/* Fixed Action Buttons */}
+              <View style={[dynamicStyles.modernCreateActions, { backgroundColor: colors.surface, paddingTop: 16, borderTopWidth: 1, borderTopColor: colors.border }]}>
                 <TouchableOpacity
                   style={[
                     dynamicStyles.modernCreateButton,
