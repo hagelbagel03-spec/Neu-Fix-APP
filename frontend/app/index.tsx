@@ -12739,6 +12739,7 @@ Beispielinhalt:
                     setNewChannelDescription('');
                     setSelectedChannelIcon('💬');
                     setChannelVisibility('public');
+                    setSelectedMembers([]);
                   }}
                   style={dynamicStyles.modernCreateCloseButton}
                 >
