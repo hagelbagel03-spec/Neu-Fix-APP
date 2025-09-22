@@ -3276,7 +3276,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   // Professional Chat System Functions
   const loadChannelMessages = async (channel) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/messages?channel=${channel}`, {
+      const response = await fetch(`${API_URL}/api/messages?channel=${channel}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       
@@ -3303,7 +3303,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     
     setSendingMessage(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/messages`, {
+      const response = await fetch(`${API_URL}/api/messages`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -3358,8 +3358,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
   // Load messages for a specific channel (for chat modal)
   const loadMessages = async (channel) => {
-  // Load messages for specific channel
-  const loadChannelMessages = async (channelId) => {
+  // Load messages for specific channel (original function)
+  const loadChannelMessagesOriginal = async (channelId) => {
     try {
       const config = token ? {
         headers: { Authorization: `Bearer ${token}` }
