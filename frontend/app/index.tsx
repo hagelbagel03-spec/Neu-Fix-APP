@@ -1066,6 +1066,17 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   
+  // Channel Chat States
+  const [showChannelChatModal, setShowChannelChatModal] = useState(false);
+  const [availableChannels, setAvailableChannels] = useState([
+    { id: 'general', name: 'Allgemein', description: 'Allgemeine Kommunikation', color: '#3B82F6' },
+    { id: 'emergency', name: 'Notfall', description: 'Nur für Notfälle', color: '#EF4444' },
+    { id: 'service', name: 'Dienst', description: 'Dienstliche Mitteilungen', color: '#10B981' },
+    { id: 'admin', name: 'Admin', description: 'Administratoren-Kanal', color: '#F59E0B' }
+  ]);
+  const [newChannelName, setNewChannelName] = useState('');
+  const [showCreateChannelModal, setShowCreateChannelModal] = useState(false);
+  
   // Database states
   const [persons, setPersons] = useState([]);  
   const [showPersonModal, setShowPersonModal] = useState(false);
