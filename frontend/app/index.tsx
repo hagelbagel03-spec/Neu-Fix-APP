@@ -10001,6 +10001,109 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       minHeight: 4,
     },
     
+    // Modern Chat Message Styles
+    modernMessageRow: {
+      marginBottom: 6,
+      flexDirection: 'row',
+      paddingHorizontal: 4,
+    },
+    modernMyMessageRow: {
+      justifyContent: 'flex-end',
+    },
+    modernOtherMessageRow: {
+      justifyContent: 'flex-start',
+    },
+    modernMessageAvatarContainer: {
+      width: 36,
+      marginRight: 8,
+      alignItems: 'center',
+    },
+    modernMessageAvatar: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+      elevation: 1,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.1,
+      shadowRadius: 2,
+    },
+    modernMessageAvatarText: {
+      fontSize: 14,
+      fontWeight: 'bold',
+    },
+    modernMessageAvatarSpacer: {
+      width: 32,
+      height: 32,
+    },
+    modernMessageBubble: {
+      maxWidth: '78%',
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      marginHorizontal: 4,
+    },
+    modernMyMessageBubble: {
+      marginLeft: 'auto',
+    },
+    modernOtherMessageBubble: {
+      marginRight: 'auto',
+    },
+    
+    // Modern Voice Message Styles
+    modernVoiceMessageContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      borderRadius: 12,
+      marginVertical: 2,
+    },
+    modernVoicePlayButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+      elevation: 2,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.15,
+      shadowRadius: 2,
+    },
+    modernVoiceContent: {
+      flex: 1,
+    },
+    modernVoiceWaveform: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      height: 32,
+      paddingHorizontal: 12,
+      borderRadius: 16,
+      marginBottom: 8,
+      gap: 2,
+    },
+    modernVoiceWaveBar: {
+      width: 3,
+      borderRadius: 1.5,
+      minHeight: 4,
+    },
+    modernVoiceInfo: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+    modernVoiceLabel: {
+      fontSize: 13,
+      fontWeight: '600',
+    },
+    modernVoiceDuration: {
+      fontSize: 12,
+      fontWeight: '500',
+    },
+    
     // Team Übersicht Styles
     sectionTitle: {
       fontSize: isSmallScreen ? 16 : 18,
