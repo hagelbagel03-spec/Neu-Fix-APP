@@ -23,7 +23,7 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 # Database connection - Use environment variable or fallback
-MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017/stadtwache_db")
+MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017")
 DB_NAME = os.getenv("DB_NAME", "stadtwache_db")
 
 # Handle both local and cloud MongoDB URLs
