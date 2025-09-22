@@ -688,6 +688,86 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
           </View>
         </View>
       </Modal>
+      {/* Edit Channel Modal */}
+      <Modal
+        visible={showEditChannelModal}
+        animationType="slide"
+        transparent={true}
+        onRequestClose={() => setShowEditChannelModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { backgroundColor: colors.surface }]}>
+            <View style={styles.modalHeader}>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>
+                Channel bearbeiten
+              </Text>
+              <TouchableOpacity
+                onPress={() => setShowEditChannelModal(false)}
+                style={styles.closeButton}
+              >
+                <Ionicons name="close" size={24} color={colors.textMuted} />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.modalBody}>
+              <Text style={[styles.inputLabel, { color: colors.text }]}>
+                Channel-Name *
+              </Text>
+              <TextInput
+                style={[
+                  styles.modalInput,
+                  {
+                    backgroundColor: colors.card,
+                    color: colors.text,
+                    borderColor: colors.border
+                  }
+                ]}
+                value={newChannelName}
+                onChangeText={setNewChannelName}
+                placeholder="z.B. einsatz-team-1"
+                placeholderTextColor={colors.textMuted}
+                maxLength={50}
+              />
+
+              <Text style={[styles.inputLabel, { color: colors.text }]}>
+                Beschreibung
+              </Text>
+              <TextInput
+                style={[
+                  styles.modalInput,
+                  styles.textArea,
+                  {
+                    backgroundColor: colors.card,
+                    color: colors.text,
+                    borderColor: colors.border
+                  }
+                ]}
+                value={newChannelDescription}
+                onChangeText={setNewChannelDescription}
+                placeholder="Beschreibung des Channels..."
+                placeholderTextColor={colors.textMuted}
+                multiline
+                maxLength={200}
+              />
+
+              <View style={styles.modalActions}>
+                <TouchableOpacity
+                  style={[styles.modalButton, styles.cancelButton, { backgroundColor: colors.textMuted }]}
+                  onPress={() => setShowEditChannelModal(false)}
+                >
+                  <Text style={styles.modalButtonText}>Abbrechen</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.modalButton, styles.createButton, { backgroundColor: colors.primary }]}
+                  onPress={editChannel}
+                >
+                  <Text style={styles.modalButtonText}>Speichern</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </KeyboardAvoidingView>
   );
 };
