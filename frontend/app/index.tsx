@@ -12490,7 +12490,7 @@ Beispielinhalt:
         onRequestClose={() => setShowChannelChatModal(false)}
       >
         <SafeAreaView style={[dynamicStyles.modernChannelsContainer, { backgroundColor: colors.background }]}>
-          {/* Modern Header */}
+          {/* Modern Header - System konsistent */}
           <View style={[dynamicStyles.modernChannelsHeader, { backgroundColor: colors.primary }]}>
             <TouchableOpacity 
               onPress={() => setShowChannelChatModal(false)}
@@ -12500,8 +12500,8 @@ Beispielinhalt:
             </TouchableOpacity>
             
             <View style={dynamicStyles.modernChannelsHeaderContent}>
-              <Text style={dynamicStyles.modernChannelsTitle}>Team Channels</Text>
-              <Text style={dynamicStyles.modernChannelsSubtitle}>
+              <Text style={[dynamicStyles.modernChannelsTitle, { color: '#FFFFFF' }]}>Team Channels</Text>
+              <Text style={[dynamicStyles.modernChannelsSubtitle, { color: 'rgba(255,255,255,0.8)' }]}>
                 {availableChannels.length} verfügbare Kanäle
               </Text>
             </View>
