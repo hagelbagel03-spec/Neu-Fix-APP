@@ -9016,6 +9016,187 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginTop: 4,
       maxWidth: 70,
     },
+    
+    // 🏠 MODERN HOME SCREEN STYLES
+    modernContent: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    modernWelcomeHeader: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      paddingHorizontal: 20,
+      paddingVertical: 16,
+      backgroundColor: colors.surface,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
+    },
+    modernWelcomeText: {
+      flex: 1,
+    },
+    modernHeroText: {
+      fontSize: 24,
+      fontWeight: '700',
+      marginBottom: 4,
+    },
+    modernSubtitleText: {
+      fontSize: 14,
+      fontWeight: '500',
+    },
+    modernStatusBadge: {
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: 16,
+    },
+    modernStatusBadgeText: {
+      color: '#FFFFFF',
+      fontSize: 12,
+      fontWeight: '600',
+    },
+    modernScrollView: {
+      flex: 1,
+      paddingHorizontal: 16,
+    },
+    modernStatusGrid: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginVertical: 16,
+    },
+    modernStatusCard: {
+      flex: 1,
+      marginHorizontal: 4,
+      padding: 16,
+      borderRadius: 12,
+      alignItems: 'center',
+    },
+    modernStatusIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 8,
+    },
+    modernStatusNumber: {
+      fontSize: 20,
+      fontWeight: '700',
+      marginBottom: 4,
+    },
+    modernStatusLabel: {
+      fontSize: 12,
+      color: colors.textMuted,
+      textAlign: 'center',
+    },
+    modernCard: {
+      backgroundColor: colors.surface,
+      borderRadius: 16,
+      padding: 20,
+      marginVertical: 8,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    modernCardTitle: {
+      fontSize: 18,
+      fontWeight: '700',
+      marginBottom: 16,
+    },
+    modernCardHeader: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 16,
+    },
+    modernQuickActionsGrid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+    },
+    modernQuickAction: {
+      width: '48%',
+      padding: 16,
+      borderRadius: 12,
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modernQuickActionIcon: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 8,
+    },
+    modernQuickActionTitle: {
+      fontSize: 14,
+      fontWeight: '600',
+      marginBottom: 4,
+      textAlign: 'center',
+    },
+    modernQuickActionDesc: {
+      fontSize: 12,
+      color: colors.textMuted,
+      textAlign: 'center',
+    },
+    modernInfoRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modernInfoIcon: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    modernInfoContent: {
+      flex: 1,
+    },
+    modernInfoTitle: {
+      fontSize: 14,
+      fontWeight: '600',
+      marginBottom: 2,
+    },
+    modernInfoDesc: {
+      fontSize: 12,
+    },
+    modernSeeAllText: {
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    modernMessagePreview: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingVertical: 8,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
+    },
+    modernMessageIcon: {
+      width: 24,
+      height: 24,
+      borderRadius: 12,
+      backgroundColor: colors.primary + '20',
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+    },
+    modernMessageContent: {
+      flex: 1,
+    },
+    modernMessageSender: {
+      fontSize: 14,
+      fontWeight: '600',
+      marginBottom: 2,
+    },
+    modernMessageText: {
+      fontSize: 12,
+    },
+    modernMessageTime: {
+      fontSize: 11,
+      marginLeft: 8,
+    },
   });
 
   // 🏠 MODERN HOME DASHBOARD - Complete Redesign
