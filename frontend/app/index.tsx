@@ -12243,62 +12243,185 @@ Beispielinhalt:
         </SafeAreaView>
       </Modal>
 
-      {/* Create Channel Modal */}
+      {/* Modern Create Channel Modal */}
       <Modal
         visible={showCreateChannelModal}
         transparent={true}
-        animationType="fade"
+        animationType="slide"
         onRequestClose={() => setShowCreateChannelModal(false)}
       >
-        <View style={dynamicStyles.modalOverlay}>
-          <View style={[dynamicStyles.smallModalContainer, { backgroundColor: colors.surface }]}>
-            <Text style={[dynamicStyles.modalTitle, { color: colors.text, marginBottom: 20 }]}>
-              Neuen Channel erstellen
-            </Text>
-            
-            <TextInput
-              style={[dynamicStyles.input, { backgroundColor: colors.background, color: colors.text }]}
-              placeholder="Channel-Name eingeben"
-              placeholderTextColor={colors.textMuted}
-              value={newChannelName}
-              onChangeText={setNewChannelName}
-              autoFocus
-            />
-            
-            <View style={dynamicStyles.modalActions}>
-              <TouchableOpacity
-                style={[dynamicStyles.modalButton, { backgroundColor: colors.border }]}
-                onPress={() => {
-                  setShowCreateChannelModal(false);
-                  setNewChannelName('');
-                }}
-              >
-                <Text style={{ color: colors.text }}>Abbrechen</Text>
-              </TouchableOpacity>
+        <View style={dynamicStyles.modernCreateModalOverlay}>
+          <KeyboardAvoidingView 
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            style={dynamicStyles.modernCreateModalContent}
+          >
+            <View style={[dynamicStyles.modernCreateModal, { backgroundColor: colors.surface }]}>
               
-              <TouchableOpacity
-                style={[dynamicStyles.modalButton, { backgroundColor: colors.primary }]}
-                onPress={() => {
-                  if (newChannelName.trim()) {
-                    const newChannel = {
-                      id: newChannelName.toLowerCase().replace(/\s+/g, '-'),
-                      name: newChannelName.trim(),
-                      description: 'Benutzerdefinierter Channel',
-                      color: '#6B7280'
-                    };
-                    setAvailableChannels(prev => [...prev, newChannel]);
-                    setChannelMessages(prev => ({ ...prev, [newChannel.id]: [] }));
-                    setNewChannelName('');
+              {/* Modern Header */}
+              <View style={dynamicStyles.modernCreateHeader}>
+                <TouchableOpacity
+                  onPress={() => {
                     setShowCreateChannelModal(false);
-                    Alert.alert('✅ Erfolg', `Channel "${newChannel.name}" wurde erstellt!`);
-                  }
-                }}
-                disabled={!newChannelName.trim()}
-              >
-                <Text style={{ color: '#FFFFFF', fontWeight: '600' }}>Erstellen</Text>
-              </TouchableOpacity>
+                    setNewChannelName('');
+                  }}
+                  style={dynamicStyles.modernCreateCloseButton}
+                >
+                  <Ionicons name="close" size={24} color={colors.textMuted} />
+                </TouchableOpacity>
+                
+                <Text style={[dynamicStyles.modernCreateTitle, { color: colors.text }]}>
+                  Neuen Channel erstellen
+                </Text>
+                
+                <View style={{ width: 24 }} />
+              </View>
+              
+              {/* Icon Selection */}
+              <View style={dynamicStyles.modernCreateSection}>
+                <Text style={[dynamicStyles.modernCreateSectionTitle, { color: colors.text }]}>
+                  Channel-Icon wählen
+                </Text>
+                <View style={dynamicStyles.modernIconGrid}>
+                  {['💬', '📢', '🔧', '🚨', '📊', '💼', '🎯', '⚡'].map((emoji, index) => (
+                    <TouchableOpacity
+                      key={index}
+                      style={[
+                        dynamicStyles.modernIconOption,
+                        { 
+                          backgroundColor: colors.background,
+                          borderColor: colors.border
+                        }
+                      ]}
+                      onPress={() => {
+                        // Icon selection logic could be added here
+                      }}
+                    >
+                      <Text style={dynamicStyles.modernIconEmoji}>{emoji}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </View>
+              
+              {/* Channel Name Input */}
+              <View style={dynamicStyles.modernCreateSection}>
+                <Text style={[dynamicStyles.modernCreateSectionTitle, { color: colors.text }]}>
+                  Channel-Name
+                </Text>
+                <View style={[dynamicStyles.modernCreateInputContainer, { backgroundColor: colors.background }]}>
+                  <Ionicons name="chatbubbles-outline" size={20} color={colors.textMuted} />
+                  <TextInput
+                    style={[dynamicStyles.modernCreateInput, { color: colors.text }]}
+                    placeholder="z.B. Einsatz-Koordination"
+                    placeholderTextColor={colors.textMuted}
+                    value={newChannelName}
+                    onChangeText={setNewChannelName}
+                    autoFocus
+                    maxLength={30}
+                  />
+                </View>
+                <Text style={[dynamicStyles.modernCreateHint, { color: colors.textMuted }]}>
+                  {newChannelName.length}/30 Zeichen
+                </Text>
+              </View>
+              
+              {/* Channel Description */}
+              <View style={dynamicStyles.modernCreateSection}>
+                <Text style={[dynamicStyles.modernCreateSectionTitle, { color: colors.text }]}>
+                  Beschreibung (optional)
+                </Text>
+                <View style={[dynamicStyles.modernCreateInputContainer, { backgroundColor: colors.background }]}>
+                  <Ionicons name="document-text-outline" size={20} color={colors.textMuted} />
+                  <TextInput
+                    style={[dynamicStyles.modernCreateInput, { color: colors.text }]}
+                    placeholder="Kurze Beschreibung des Channels"
+                    placeholderTextColor={colors.textMuted}
+                    maxLength={100}
+                  />
+                </View>
+              </View>
+              
+              {/* Channel Privacy */}
+              <View style={dynamicStyles.modernCreateSection}>
+                <Text style={[dynamicStyles.modernCreateSectionTitle, { color: colors.text }]}>
+                  Sichtbarkeit
+                </Text>
+                <TouchableOpacity style={[dynamicStyles.modernPrivacyOption, { backgroundColor: colors.background }]}>
+                  <View style={dynamicStyles.modernPrivacyLeft}>
+                    <View style={[dynamicStyles.modernPrivacyIcon, { backgroundColor: colors.primary + '20' }]}>
+                      <Ionicons name="people" size={20} color={colors.primary} />
+                    </View>
+                    <View>
+                      <Text style={[dynamicStyles.modernPrivacyTitle, { color: colors.text }]}>
+                        Öffentlich
+                      </Text>
+                      <Text style={[dynamicStyles.modernPrivacyDesc, { color: colors.textMuted }]}>
+                        Alle Team-Mitglieder können beitreten
+                      </Text>
+                    </View>
+                  </View>
+                  <Ionicons name="checkmark-circle" size={24} color={colors.primary} />
+                </TouchableOpacity>
+              </View>
+              
+              {/* Action Buttons */}
+              <View style={dynamicStyles.modernCreateActions}>
+                <TouchableOpacity
+                  style={[
+                    dynamicStyles.modernCreateButton,
+                    dynamicStyles.modernCreateCancelButton,
+                    { backgroundColor: colors.background, borderColor: colors.border }
+                  ]}
+                  onPress={() => {
+                    setShowCreateChannelModal(false);
+                    setNewChannelName('');
+                  }}
+                >
+                  <Text style={[dynamicStyles.modernCreateButtonText, { color: colors.text }]}>
+                    Abbrechen
+                  </Text>
+                </TouchableOpacity>
+                
+                <TouchableOpacity
+                  style={[
+                    dynamicStyles.modernCreateButton,
+                    dynamicStyles.modernCreatePrimaryButton,
+                    { 
+                      backgroundColor: newChannelName.trim() ? colors.primary : colors.border,
+                      opacity: newChannelName.trim() ? 1 : 0.6
+                    }
+                  ]}
+                  onPress={() => {
+                    if (newChannelName.trim()) {
+                      const newChannel = {
+                        id: newChannelName.toLowerCase().replace(/\s+/g, '-'),
+                        name: newChannelName.trim(),
+                        description: 'Benutzerdefinierter Channel',
+                        color: '#6B7280'
+                      };
+                      setAvailableChannels(prev => [...prev, newChannel]);
+                      setChannelMessages(prev => ({ ...prev, [newChannel.id]: [] }));
+                      setNewChannelName('');
+                      setShowCreateChannelModal(false);
+                      
+                      // Modern Success Alert
+                      Alert.alert(
+                        '🎉 Channel erstellt!',
+                        `Der Channel "${newChannel.name}" wurde erfolgreich erstellt und ist jetzt verfügbar.`,
+                        [{ text: 'Perfekt!', style: 'default' }]
+                      );
+                    }
+                  }}
+                  disabled={!newChannelName.trim()}
+                >
+                  <Ionicons name="add-circle" size={20} color="#FFFFFF" style={{ marginRight: 8 }} />
+                  <Text style={[dynamicStyles.modernCreateButtonText, { color: '#FFFFFF' }]}>
+                    Channel erstellen
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              
             </View>
-          </View>
+          </KeyboardAvoidingView>
         </View>
       </Modal>
 
