@@ -9028,6 +9028,55 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontSize: 12,
       textAlign: 'right',
     },
+    // Modern Empty State Styles
+    modernChatEmptyState: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: 32,
+      paddingVertical: 60,
+    },
+    modernEmptyIcon: {
+      width: 80,
+      height: 80,
+      borderRadius: 40,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 24,
+    },
+    modernEmptyEmoji: {
+      fontSize: 36,
+    },
+    modernEmptyTitle: {
+      fontSize: 20,
+      fontWeight: 'bold',
+      marginBottom: 8,
+      textAlign: 'center',
+    },
+    modernEmptySubtext: {
+      fontSize: 16,
+      textAlign: 'center',
+      marginBottom: 32,
+      lineHeight: 22,
+    },
+    modernEmptyTips: {
+      width: '100%',
+      padding: 16,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: 'rgba(0,0,0,0.1)',
+    },
+    modernEmptyTipsTitle: {
+      fontSize: 14,
+      fontWeight: '600',
+      marginBottom: 4,
+    },
+    modernEmptyTipsText: {
+      fontSize: 14,
+      lineHeight: 20,
+    },
+    
+    // Legacy Empty State (fallback)
     chatEmptyState: {
       flex: 1,
       justifyContent: 'center',
