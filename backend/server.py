@@ -200,6 +200,9 @@ class MessageCreate(BaseModel):
     recipient_id: Optional[str] = None
     channel: str = "general"
     message_type: str = "text"
+    # Voice message fields
+    audio_data: Optional[str] = None  # base64 encoded audio data
+    audio_duration: Optional[int] = None  # duration in seconds
 
 class LocationUpdate(BaseModel):
     user_id: str
