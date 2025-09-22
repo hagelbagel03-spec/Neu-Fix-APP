@@ -173,6 +173,7 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
         headers: { Authorization: `Bearer ${token}` }
       } : {};
 
+      console.log(`📥 Lade Nachrichten für Channel: ${channelId}`);
       const response = await axios.get(`${apiUrl}/api/messages?channel=${channelId}`, config);
       
       if (response.data) {
@@ -181,15 +182,26 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
           new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
         );
         
-        setMessages(sortedMessages);
+        console.log(`✅ ${sortedMessages.length} Nachrichten geladen für Channel: ${channelId}`);
         
-        // Auto-scroll nach unten zu neuen Nachrichten
-        setTimeout(() => {
-          flatListRef.current?.scrollToEnd({ animated: true });
-        }, 100);
+        // Cache Messages für diesen Channel
+        setChannelMessages(prev => ({
+          ...prev,
+          [channelId]: sortedMessages
+        }));
+        
+        // Setze Messages nur wenn es der aktive Channel ist
+        if (channelId === activeChannel) {
+          setMessages(sortedMessages);
+          
+          // Auto-scroll nach unten zu neuen Nachrichten
+          setTimeout(() => {
+            flatListRef.current?.scrollToEnd({ animated: true });
+          }, 100);
+        }
       }
     } catch (error) {
-      console.error('❌ Fehler beim Laden der Nachrichten:', error);
+      console.error(`❌ Fehler beim Laden der Nachrichten für Channel ${channelId}:`, error);
     } finally {
       if (!silent) setLoading(false);
     }
