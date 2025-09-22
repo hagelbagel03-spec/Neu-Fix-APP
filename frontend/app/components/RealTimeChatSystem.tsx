@@ -247,6 +247,95 @@ const RealTimeChatSystem: React.FC<RealTimeChatSystemProps> = ({
     }
   };
 
+  const editChannel = async () => {
+    if (!editingChannel || !newChannelName.trim()) {
+      Alert.alert('Fehler', 'Channel-Name ist erforderlich.');
+      return;
+    }
+
+    try {
+      const config = token ? {
+        headers: { Authorization: `Bearer ${token}` }
+      } : {};
+
+      const updateData = {
+        name: newChannelName.trim(),
+        description: newChannelDescription.trim() || editingChannel.description,
+        type: editingChannel.type
+      };
+
+      await axios.put(`${apiUrl}/api/channels/${editingChannel.id}`, updateData, config);
+
+      // Update local channels
+      setChannels(prev => prev.map(ch => 
+        ch.id === editingChannel.id 
+          ? { ...ch, name: updateData.name, description: updateData.description }
+          : ch
+      ));
+
+      setShowEditChannelModal(false);
+      setEditingChannel(null);
+      setNewChannelName('');
+      setNewChannelDescription('');
+      
+      Alert.alert('✅ Erfolg', `Channel "${updateData.name}" wurde aktualisiert!`);
+      
+    } catch (error: any) {
+      console.error('❌ Fehler beim Bearbeiten des Channels:', error);
+      const errorMsg = error.response?.data?.detail || 'Channel konnte nicht bearbeitet werden.';
+      Alert.alert('Fehler', errorMsg);
+    }
+  };
+
+  const deleteChannel = async (channel: Channel) => {
+    Alert.alert(
+      'Channel löschen',
+      `Möchten Sie den Channel "${channel.name}" wirklich löschen?\n\nAlle Nachrichten in diesem Channel werden ebenfalls gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.`,
+      [
+        { text: 'Abbrechen', style: 'cancel' },
+        { 
+          text: 'Löschen', 
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              const config = token ? {
+                headers: { Authorization: `Bearer ${token}` }
+              } : {};
+
+              await axios.delete(`${apiUrl}/api/channels/${channel.id}`, config);
+
+              // Remove from local channels
+              setChannels(prev => prev.filter(ch => ch.id !== channel.id));
+
+              // Switch to default channel if current channel was deleted
+              if (activeChannel === channel.id) {
+                setActiveChannel('allgemein');
+              }
+              
+              Alert.alert('✅ Erfolg', `Channel "${channel.name}" wurde gelöscht.`);
+              
+            } catch (error: any) {
+              console.error('❌ Fehler beim Löschen des Channels:', error);
+              const errorMsg = error.response?.data?.detail || 'Channel konnte nicht gelöscht werden.';
+              Alert.alert('Fehler', errorMsg);
+            }
+          }
+        }
+      ]
+    );
+  };
+
+  const openEditChannel = (channel: Channel) => {
+    setEditingChannel(channel);
+    setNewChannelName(channel.name);
+    setNewChannelDescription(channel.description || '');
+    setShowEditChannelModal(true);
+  };
+
+  const canManageChannel = (channel: Channel): boolean => {
+    return channel.created_by === user?.id && channel.created_by !== 'system';
+  };
+
   const createChannel = async () => {
     if (!newChannelName.trim()) {
       Alert.alert('Fehler', 'Channel-Name ist erforderlich.');
