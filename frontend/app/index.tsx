@@ -13025,12 +13025,12 @@ Beispielinhalt:
                   👥 Empfänger auswählen
                 </Text>
                 <ScrollView style={dynamicStyles.userSelectionContainer}>
-                  {Object.entries(usersByStatus).map(([status, users]) => (
+                  {Object.entries(usersByStatus || {}).map(([status, users]) => (
                     <View key={status}>
                       <Text style={dynamicStyles.statusHeaderText}>
-                        {status} ({users.length})
+                        {status} ({(users || []).length})
                       </Text>
-                      {users.map((user) => (
+                      {(users || []).map((user) => (
                         <TouchableOpacity
                           key={user.id}
                           style={dynamicStyles.userSelectionItem}
