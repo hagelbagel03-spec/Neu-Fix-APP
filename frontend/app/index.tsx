@@ -3280,16 +3280,29 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       
       if (response.ok) {
         const messages = await response.json();
+        console.log(`📩 ${messages.length} Nachrichten geladen für Channel: ${channel}`);
+        
         // Sortiere Nachrichten nach Zeitstempel (älteste zuerst, neueste unten)
-        const sortedMessages = messages.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+        const sortedMessages = messages.sort((a, b) => {
+          const dateA = new Date(a.timestamp || a.created_at);
+          const dateB = new Date(b.timestamp || b.created_at);
+          return dateA - dateB;
+        });
+        
         setCurrentChannelMessages(sortedMessages);
+        
+        // Update channel message counts
+        setChannelMessages(prev => ({
+          ...prev,
+          [channel]: sortedMessages
+        }));
         
         // Auto-scroll zum Ende nach kurzer Verzögerung
         setTimeout(() => {
           if (chatScrollViewRef) {
             chatScrollViewRef.scrollToEnd({ animated: true });
           }
-        }, 100);
+        }, 200);
       }
     } catch (error) {
       console.error('❌ Fehler beim Laden der Nachrichten:', error);
