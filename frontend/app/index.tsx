@@ -13405,8 +13405,31 @@ Beispielinhalt:
                       
                       console.log('📦 Neuer Channel erstellt:', newChannel);
                       
-                      setAvailableChannels(prev => [...prev, newChannel]);
-                      setChannelMessages(prev => ({ ...prev, [newChannel.id]: [] }));
+                      // Sende Channel-Daten an Backend
+                      try {
+                        const response = await fetch(`${API_URL}/api/channels`, {
+                          method: 'POST',
+                          headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                          },
+                          body: JSON.stringify(newChannel)
+                        });
+                        
+                        if (response.ok) {
+                          console.log('✅ Channel erfolgreich im Backend erstellt');
+                          setAvailableChannels(prev => [...prev, newChannel]);
+                          setChannelMessages(prev => ({ ...prev, [newChannel.id]: [] }));
+                        } else {
+                          console.error('❌ Channel Backend-Erstellung fehlgeschlagen');
+                          Alert.alert('❌ Fehler', 'Channel konnte nicht erstellt werden');
+                          return;
+                        }
+                      } catch (error) {
+                        console.error('❌ Channel API Fehler:', error);
+                        Alert.alert('❌ Fehler', 'Channel konnte nicht erstellt werden');
+                        return;
+                      }
                       
                       // Reset Form
                       setNewChannelName('');
