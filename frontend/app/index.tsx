@@ -9064,13 +9064,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     </ScrollView>
   );
 
-  // Render chat screen function - Enhanced Chat with Voice Messages
+  // Render Real-Time Chat System
   const renderChatScreen = () => {
     return (
-      <EnhancedChat 
-        channel="general"
-        token={token || ''}
+      <RealTimeChatSystem 
         user={user || { username: 'Test Beamter', id: 'test-123' }}
+        token={token || ''}
         colors={colors}
         apiUrl={API_URL}
       />
