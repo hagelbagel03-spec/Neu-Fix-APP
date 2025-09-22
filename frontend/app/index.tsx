@@ -10964,48 +10964,55 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         }} />}
         showsVerticalScrollIndicator={false}
       >
-        {/* Team-basierte Gruppierung */}
-        {teamStatusList && Array.isArray(teamStatusList) && teamStatusList.length > 0 ? (
-          <>
-            <Text style={dynamicStyles.sectionTitle}>🚔 Teams nach Bezirken</Text>
+      {/* Modern Teams Section */}
+      {teamStatusList && Array.isArray(teamStatusList) && teamStatusList.length > 0 && (
+        <View style={[dynamicStyles.modernSectionContainer, { backgroundColor: colors.surface, marginHorizontal: 16, marginBottom: 16 }]}>
+          <View style={dynamicStyles.modernSectionHeader}>
+            <View style={dynamicStyles.modernSectionTitleContainer}>
+              <View style={[dynamicStyles.modernSectionIcon, { backgroundColor: colors.warning + '15' }]}>
+                <Ionicons name="business" size={20} color={colors.warning} />
+              </View>
+              <Text style={[dynamicStyles.modernSectionTitle, { color: colors.text }]}>Teams nach Bezirken</Text>
+            </View>
+            <View style={[dynamicStyles.modernSectionBadge, { backgroundColor: colors.warning }]}>
+              <Text style={dynamicStyles.modernSectionBadgeText}>{teamStatusList.length}</Text>
+            </View>
+          </View>
+          
+          <View style={dynamicStyles.modernTeamsGrid}>
             {teamStatusList.map((team) => (
-              <View key={team.id} style={dynamicStyles.teamCard}>
-                <View style={dynamicStyles.teamHeader}>
-                  <View style={dynamicStyles.teamNameSection}>
-                    <Text style={dynamicStyles.teamName}>{team.name}</Text>
-                    <Text style={dynamicStyles.teamDistrict}>🗺️ {team.district}</Text>
+              <TouchableOpacity
+                key={team.id}
+                style={[dynamicStyles.modernTeamCard, { backgroundColor: colors.background }]}
+                activeOpacity={0.8}
+              >
+                <View style={dynamicStyles.modernTeamCardHeader}>
+                  <View style={[dynamicStyles.modernTeamStatusIndicator, { backgroundColor: getTeamStatusColor(team.status) }]} />
+                  <Text style={[dynamicStyles.modernTeamCardTitle, { color: colors.text }]}>{team.name}</Text>
+                </View>
+                
+                <Text style={[dynamicStyles.modernTeamCardDistrict, { color: colors.textSecondary }]}>
+                  📍 {team.district}
+                </Text>
+                
+                <View style={dynamicStyles.modernTeamCardStats}>
+                  <View style={dynamicStyles.modernTeamStat}>
+                    <Ionicons name="people" size={16} color={colors.primary} />
+                    <Text style={[dynamicStyles.modernTeamStatText, { color: colors.text }]}>
+                      {team.member_count} Mitglieder
+                    </Text>
                   </View>
-                  <View style={[dynamicStyles.teamStatusBadge, 
-                    { backgroundColor: getTeamStatusColor(team.status) }]}>
-                    <Text style={dynamicStyles.teamStatusText}>
+                  <View style={[dynamicStyles.modernTeamStatusBadge, { backgroundColor: getTeamStatusColor(team.status) + '20' }]}>
+                    <Text style={[dynamicStyles.modernTeamStatusText, { color: getTeamStatusColor(team.status) }]}>
                       {getTeamStatusIcon(team.status)} {team.status}
                     </Text>
                   </View>
                 </View>
-                
-                <Text style={dynamicStyles.teamMemberCount}>
-                  👥 {team.member_count} Mitglieder
-                </Text>
-                
-                {/* Team-Mitglieder */}
-                {team.members && team.members.length > 0 && (
-                  <View style={dynamicStyles.teamMembersContainer}>
-                    {team.members.map((member, index) => (
-                      <View key={member.id || index} style={dynamicStyles.teamMemberItem}>
-                        <View style={[dynamicStyles.memberStatusDot, 
-                          { backgroundColor: getStatusColor(member.status) }]} />
-                        <Text style={dynamicStyles.memberName}>{member.username}</Text>
-                        <Text style={dynamicStyles.memberStatus}>{member.status}</Text>
-                      </View>
-                    ))}
-                  </View>
-                )}
-              </View>
+              </TouchableOpacity>
             ))}
-            
-            <Text style={dynamicStyles.sectionTitle}>👤 Benutzer nach Status</Text>
-          </>
-        ) : null}
+          </View>
+        </View>
+      )}
         
         {/* Bestehende Status-Gruppierung */}
         {usersByStatus && Object.entries(usersByStatus).map(([status, users]) => (
