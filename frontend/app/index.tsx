@@ -4267,7 +4267,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderColor: colors.border,
     },
     statNumber: {
-      fontSize: 24,
+      fontSize: isVerySmallScreen ? 18 : isSmallScreen ? 20 : 24,
       fontWeight: '700',
       color: colors.text,
       marginTop: 8,
