@@ -3345,17 +3345,28 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   };
 
   const startChatRealtime = () => {
+    console.log('🚀 Starte Echtzeit-Chat für Channel:', selectedChannel);
+    
     // Stoppe vorheriges Interval
     if (chatInterval) {
       clearInterval(chatInterval);
     }
     
-    // Starte Echtzeit-Updates alle 2 Sekunden
+    // Lade zuerst aktuelle Nachrichten
+    if (selectedChannel) {
+      loadChannelMessages(selectedChannel);
+    }
+    
+    // Starte Echtzeit-Updates alle 3 Sekunden (optimiert für Performance)
     const interval = setInterval(() => {
       if (showModernChatModal && selectedChannel) {
+        console.log('🔄 Aktualisiere Chat-Nachrichten...');
         loadChannelMessages(selectedChannel);
+      } else {
+        console.log('⏹️ Chat-Modal geschlossen, stoppe Updates');
+        clearInterval(interval);
       }
-    }, 2000);
+    }, 3000);
     
     setChatInterval(interval);
   };
