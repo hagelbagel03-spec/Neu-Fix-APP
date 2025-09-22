@@ -9212,7 +9212,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontSize: 16,
       fontWeight: '700',
       marginBottom: 16,
-      color: '#374151',
     },
     modernChannelCard: {
       flexDirection: 'row',
