@@ -9118,7 +9118,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernChatHeaderTitle: {
       fontSize: 18,
       fontWeight: 'bold',
-      color: '#FFFFFF',
       marginBottom: 2,
     },
     modernChatStatusContainer: {
@@ -9129,12 +9128,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 8,
       height: 8,
       borderRadius: 4,
-      backgroundColor: '#10B981',
       marginRight: 6,
     },
     modernChatHeaderSubtitle: {
       fontSize: 13,
-      color: 'rgba(255,255,255,0.8)',
     },
     modernChatHeaderActions: {
       flexDirection: 'row',
