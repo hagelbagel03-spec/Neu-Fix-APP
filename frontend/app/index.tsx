@@ -9064,15 +9064,15 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     </ScrollView>
   );
 
-  // Render chat screen function - Back to DiscordMessages with fixed users
+  // Render chat screen function - Enhanced Chat with Voice Messages
   const renderChatScreen = () => {
     return (
-      <DiscordMessages 
+      <EnhancedChat 
+        channel="general"
+        token={token || ''}
         user={user || { username: 'Test Beamter', id: 'test-123' }}
-        token={token || 'demo-token'}
-        selectedChannel="allgemein"
-        theme={{ colors, isDarkMode }}
-        usersByStatus={usersByStatus}
+        colors={colors}
+        apiUrl={API_URL}
       />
     );
   };
