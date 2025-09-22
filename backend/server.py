@@ -1239,6 +1239,57 @@ async def update_incident(incident_id: str, updates: Dict[str, Any], current_use
     
     return incident_obj
 
+# Channel Management
+@api_router.post("/channels")
+async def create_channel(
+    channel_data: dict, 
+    current_user: dict = Depends(get_current_user)
+):
+    """Create a new channel with member permissions"""
+    try:
+        channel = {
+            "id": channel_data.get("id"),
+            "name": channel_data.get("name"),
+            "description": channel_data.get("description", ""),
+            "emoji": channel_data.get("emoji", "💬"),
+            "color": channel_data.get("color", "#6B7280"),
+            "visibility": channel_data.get("visibility", "public"),
+            "creator_id": current_user['_id'],
+            "creator_name": current_user['username'],
+            "members": channel_data.get("members", []),
+            "allowed_users": channel_data.get("allowedUsers", []),
+            "created_at": datetime.now()
+        }
+        
+        result = await db.channels.insert_one(channel)
+        print(f"✅ Channel '{channel['name']}' created with {len(channel['members'])} members")
+        return {"message": "Channel created successfully", "id": str(result.inserted_id)}
+    except Exception as e:
+        print(f"❌ Channel creation error: {e}")
+        raise HTTPException(status_code=500, detail="Channel creation failed")
+
+@api_router.get("/channels")
+async def get_user_channels(current_user: dict = Depends(get_current_user)):
+    """Get channels accessible to current user"""
+    try:
+        # Get public channels + private channels where user is member
+        query = {
+            "$or": [
+                {"visibility": "public"},
+                {"allowed_users": current_user['_id']},
+                {"creator_id": current_user['_id']}
+            ]
+        }
+        
+        channels = await db.channels.find(query).to_list(None)
+        for channel in channels:
+            channel['_id'] = str(channel['_id'])
+            
+        print(f"📋 Found {len(channels)} channels for user {current_user['username']}")
+        return channels
+    except Exception as e:
+        print(f"❌ Channel fetch error: {e}")
+        return []
 @api_router.get("/messages")
 async def get_messages(channel: str = "general", current_user: User = Depends(get_current_user)):
     """Get messages from specified channel"""
