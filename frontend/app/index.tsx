@@ -6748,10 +6748,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     
     modernTitle: {
-      fontSize: 26,
+      fontSize: isVerySmallScreen ? 18 : isSmallScreen ? 22 : 26,
       fontWeight: '800',
       color: colors.text,
-      marginBottom: 6,
+      marginBottom: isVerySmallScreen ? 4 : 6,
       letterSpacing: -0.5,
     },
     
