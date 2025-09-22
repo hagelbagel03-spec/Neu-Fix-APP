@@ -260,7 +260,7 @@ const EnhancedChat: React.FC<EnhancedChatProps> = ({
           />
 
           {/* Voice Recorder */}
-          <VoiceRecorder
+          <VoiceRecorderFixed
             onAudioRecorded={sendVoiceMessage}
             colors={colors}
             disabled={sending}
