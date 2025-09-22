@@ -13761,38 +13761,49 @@ Beispielinhalt:
               const showAvatar = !isMyMessage && (index === 0 || currentChannelMessages[index - 1].sender_id !== message.sender_id);
               const isLastInSequence = index === currentChannelMessages.length - 1 || 
                                      currentChannelMessages[index + 1].sender_id !== message.sender_id;
+              const isFirstInSequence = index === 0 || currentChannelMessages[index - 1].sender_id !== message.sender_id;
 
               return (
                 <View 
                   key={message.id || index} 
                   style={[
-                    dynamicStyles.messageRow,
-                    isMyMessage ? dynamicStyles.myMessageRow : dynamicStyles.otherMessageRow
+                    dynamicStyles.modernMessageRow,
+                    isMyMessage ? dynamicStyles.modernMyMessageRow : dynamicStyles.modernOtherMessageRow
                   ]}
                 >
-                  {/* Avatar für andere Nachrichten */}
+                  {/* Modern Avatar für andere Nachrichten */}
                   {!isMyMessage && (
-                    <View style={dynamicStyles.messageAvatarContainer}>
+                    <View style={dynamicStyles.modernMessageAvatarContainer}>
                       {showAvatar ? (
-                        <View style={[dynamicStyles.messageAvatar, { backgroundColor: colors.primary }]}>
-                          <Text style={dynamicStyles.messageAvatarText}>
+                        <View style={[
+                          dynamicStyles.modernMessageAvatar, 
+                          { backgroundColor: colors.primary }
+                        ]}>
+                          <Text style={[dynamicStyles.modernMessageAvatarText, { color: '#FFFFFF' }]}>
                             {(message.sender_name || 'U')[0].toUpperCase()}
                           </Text>
                         </View>
                       ) : (
-                        <View style={dynamicStyles.messageAvatarSpacer} />
+                        <View style={dynamicStyles.modernMessageAvatarSpacer} />
                       )}
                     </View>
                   )}
 
-                  {/* Message Bubble */}
+                  {/* Modern Message Bubble */}
                   <View style={[
-                    dynamicStyles.messageBubble,
-                    isMyMessage ? dynamicStyles.myMessageBubble : dynamicStyles.otherMessageBubble,
+                    dynamicStyles.modernMessageBubble,
+                    isMyMessage ? dynamicStyles.modernMyMessageBubble : dynamicStyles.modernOtherMessageBubble,
                     {
                       backgroundColor: isMyMessage ? colors.primary : colors.surface,
-                      borderBottomRightRadius: isMyMessage && isLastInSequence ? 4 : 16,
-                      borderBottomLeftRadius: !isMyMessage && isLastInSequence ? 4 : 16,
+                      borderTopRightRadius: isMyMessage && isFirstInSequence ? 20 : 8,
+                      borderTopLeftRadius: !isMyMessage && isFirstInSequence ? 20 : 8,
+                      borderBottomRightRadius: isMyMessage && isLastInSequence ? 8 : 20,
+                      borderBottomLeftRadius: !isMyMessage && isLastInSequence ? 8 : 20,
+                      elevation: 1,
+                      shadowColor: '#000',
+                      shadowOffset: { width: 0, height: 1 },
+                      shadowOpacity: 0.1,
+                      shadowRadius: 2,
                     }
                   ]}>
                     {/* Sender Name für andere Nachrichten */}
