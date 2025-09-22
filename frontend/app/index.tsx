@@ -12859,11 +12859,11 @@ Beispielinhalt:
             </View>
           </View>
 
-          {/* Chat Messages */}
+          {/* Modern Chat Messages */}
           <ScrollView
             ref={(ref) => setChatScrollViewRef(ref)}
-            style={dynamicStyles.chatMessagesContainer}
-            contentContainerStyle={dynamicStyles.chatMessagesContent}
+            style={[dynamicStyles.modernChatMessagesContainer, { backgroundColor: '#F8F9FA' }]}
+            contentContainerStyle={dynamicStyles.modernChatMessagesContent}
             showsVerticalScrollIndicator={false}
             onContentSizeChange={() => {
               if (chatScrollViewRef) {
