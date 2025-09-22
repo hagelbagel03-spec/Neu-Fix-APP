@@ -3100,8 +3100,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     }
   }, [selectedChannel]);
 
-  // Send new message in chat
-  const sendChatMessage = async () => {
+  // Send new message in chat (Private Chat)
+  const sendPrivateChatMessage = async () => {
     if (!newMessage.trim() || !selectedChatUser) return;
 
     const tempMessage = {
