@@ -10169,32 +10169,38 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         </TouchableOpacity>
       </View>
 
-      {/* Admin Quick Actions - NUR FÜR ADMINS */}
-      {/* Aktuelle Vorfälle */}
-      <View style={dynamicStyles.card}>
-        <TouchableOpacity 
-          style={dynamicStyles.cardHeader}
-          onPress={openAllIncidentsModal}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="time" size={24} color={colors.primary} />
-          <Text style={dynamicStyles.cardTitle}>Aktuelle Vorfälle</Text>
-          <View style={dynamicStyles.cardHeaderRight}>
-            {recentIncidents.length > 0 && (
-              <View style={[dynamicStyles.statusCount, { backgroundColor: colors.primary }]}>
-                <Text style={dynamicStyles.statusCountText}>{recentIncidents.length}</Text>
-              </View>
-            )}
-            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+      {/* Modern Recent Activity Section */}
+      <View style={[dynamicStyles.modernActivitySection, { backgroundColor: colors.surface, marginHorizontal: 16, marginBottom: 16 }]}>
+        <View style={dynamicStyles.modernSectionHeader}>
+          <View style={dynamicStyles.modernSectionTitleContainer}>
+            <View style={[dynamicStyles.modernSectionIcon, { backgroundColor: colors.primary + '15' }]}>
+              <Ionicons name="time" size={20} color={colors.primary} />
+            </View>
+            <Text style={[dynamicStyles.modernSectionTitle, { color: colors.text }]}>
+              Aktuelle Vorfälle
+            </Text>
           </View>
-        </TouchableOpacity>
+          <TouchableOpacity 
+            onPress={openAllIncidentsModal}
+            style={[dynamicStyles.modernSectionAction, { backgroundColor: colors.primary + '10' }]}
+          >
+            <Text style={[dynamicStyles.modernSectionActionText, { color: colors.primary }]}>
+              Alle anzeigen
+            </Text>
+            <Ionicons name="chevron-forward" size={16} color={colors.primary} />
+          </TouchableOpacity>
+        </View>
         
         {recentIncidents.length === 0 ? (
-          <View style={dynamicStyles.emptyState}>
-            <Ionicons name="shield-checkmark" size={64} color={colors.primary} style={dynamicStyles.emptyIcon} />
-            <Text style={dynamicStyles.emptyText}>Keine aktuellen Vorfälle</Text>
-            <Text style={dynamicStyles.emptySubtext}>
-              Derzeit sind keine Vorfälle gemeldet 🛡️
+          <View style={dynamicStyles.modernEmptyState}>
+            <View style={[dynamicStyles.modernEmptyIcon, { backgroundColor: colors.success + '15' }]}>
+              <Ionicons name="shield-checkmark" size={32} color={colors.success} />
+            </View>
+            <Text style={[dynamicStyles.modernEmptyTitle, { color: colors.text }]}>
+              Alles ruhig
+            </Text>
+            <Text style={[dynamicStyles.modernEmptySubtext, { color: colors.textSecondary }]}>
+              Keine aktuellen Vorfälle gemeldet
             </Text>
           </View>
         ) : (
