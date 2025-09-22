@@ -11044,42 +11044,66 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 }}
                 activeOpacity={0.8}
               >
-                <View style={dynamicStyles.officerInfo}>
-                  <View style={dynamicStyles.officerHeader}>
-                    {/* Profile Photo */}
-                    <View style={dynamicStyles.profilePhotoContainer}>
-                      {officer.photo ? (
-                        <Image 
-                          source={{ uri: officer.photo }} 
-                          style={dynamicStyles.profilePhoto}
-                          onError={(e) => console.log('❌ Image load error:', e.nativeEvent.error)}
-                        />
-                      ) : (
-                        <View style={dynamicStyles.profilePhotoPlaceholder}>
-                          <Ionicons name="person" size={20} color={colors.textMuted} />
-                        </View>
-                      )}
-                    </View>
-                    <Text style={dynamicStyles.officerName}>{officer.username}</Text>
+                {/* Modern User Card Content */}
+                <View style={dynamicStyles.modernUserCardHeader}>
+                  <View style={dynamicStyles.modernUserAvatar}>
+                    {officer.photo ? (
+                      <Image 
+                        source={{ uri: officer.photo }} 
+                        style={dynamicStyles.modernUserAvatarImage}
+                        onError={(e) => console.log('❌ Image load error:', e.nativeEvent.error)}
+                      />
+                    ) : (
+                      <View style={[dynamicStyles.modernUserAvatarPlaceholder, { backgroundColor: colors.primary }]}>
+                        <Text style={[dynamicStyles.modernUserAvatarText, { color: '#FFFFFF' }]}>
+                          {(officer.username || 'U')[0].toUpperCase()}
+                        </Text>
+                      </View>
+                    )}
+                    <View style={[dynamicStyles.modernUserStatusDot, { backgroundColor: getStatusColor(officer.status) }]} />
                   </View>
-                  <Text style={dynamicStyles.officerDetails}>
-                    🏢 {officer.department || 'Allgemein'} • 🎖️ {officer.rank || 'Beamter'}
-                  </Text>
-                  <Text style={dynamicStyles.officerBadge}>
-                    🆔 Dienstnummer: {officer.service_number || 'N/A'}
-                  </Text>
-                  {/* Team-Zugehörigkeit anzeigen */}
-                  <Text style={[dynamicStyles.officerBadge, { color: colors.secondary }]}>
-                    👥 Team: {officer.patrol_team || 'Kein Team'}
-                  </Text>
-                  {/* Zugewiesener Bezirk anzeigen */}
-                  <Text style={[dynamicStyles.officerBadge, { color: colors.warning }]}>
-                    🗺️ Bezirk: {officer.assigned_district || 'Nicht zugewiesen'}
-                  </Text>
-                  {officer.is_online && (
-                    <Text style={[dynamicStyles.officerBadge, { color: colors.success }]}>
-                      🟢 {officer.online_status}
+                  
+                  <View style={dynamicStyles.modernUserInfo}>
+                    <Text style={[dynamicStyles.modernUserName, { color: colors.text }]}>{officer.username}</Text>
+                    <Text style={[dynamicStyles.modernUserRole, { color: colors.textSecondary }]}>
+                      {officer.rank || 'Beamter'} • {officer.department || 'Allgemein'}
                     </Text>
+                  </View>
+                </View>
+                
+                <View style={dynamicStyles.modernUserDetails}>
+                  <View style={dynamicStyles.modernUserDetailRow}>
+                    <Ionicons name="id-card" size={14} color={colors.textMuted} />
+                    <Text style={[dynamicStyles.modernUserDetailText, { color: colors.textMuted }]}>
+                      {officer.service_number || 'N/A'}
+                    </Text>
+                  </View>
+                  
+                  {officer.patrol_team && (
+                    <View style={dynamicStyles.modernUserDetailRow}>
+                      <Ionicons name="people" size={14} color={colors.secondary} />
+                      <Text style={[dynamicStyles.modernUserDetailText, { color: colors.secondary }]}>
+                        {officer.patrol_team}
+                      </Text>
+                    </View>
+                  )}
+                  
+                  {officer.assigned_district && (
+                    <View style={dynamicStyles.modernUserDetailRow}>
+                      <Ionicons name="location" size={14} color={colors.warning} />
+                      <Text style={[dynamicStyles.modernUserDetailText, { color: colors.warning }]}>
+                        {officer.assigned_district}
+                      </Text>
+                    </View>
+                  )}
+                  
+                  {officer.is_online && (
+                    <View style={dynamicStyles.modernUserDetailRow}>
+                      <Ionicons name="wifi" size={14} color={colors.success} />
+                      <Text style={[dynamicStyles.modernUserDetailText, { color: colors.success }]}>
+                        {officer.online_status || 'Online'}
+                      </Text>
+                    </View>
                   )}
                 </View>
 
