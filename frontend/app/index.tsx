@@ -9323,7 +9323,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const handleRefresh = () => {
     setRefreshing(true);
     Promise.all([
-      loadMessages(),
+      loadRecentMessages(),
       loadReports(),
       // Add other data loading here
     ]).finally(() => {
