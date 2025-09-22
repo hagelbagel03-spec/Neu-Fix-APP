@@ -11108,7 +11108,20 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           </Text>
         </TouchableOpacity>
         
-        {/* Nachrichten Tab komplett entfernt */}
+        {/* Chat Tab für Sprachnachrichten */}
+        <TouchableOpacity 
+          style={[dynamicStyles.tabItem, activeTab === 'chat' && dynamicStyles.tabItemActive]}
+          onPress={() => setActiveTab('chat')}
+        >
+          <Ionicons 
+            name={activeTab === 'chat' ? 'chatbubbles' : 'chatbubbles-outline'} 
+            size={24} 
+            color={activeTab === 'chat' ? '#FFFFFF' : colors.textMuted} 
+          />
+          <Text style={[dynamicStyles.tabLabel, activeTab === 'chat' && dynamicStyles.tabLabelActive]}>
+            Chat
+          </Text>
+        </TouchableOpacity>
         
         <TouchableOpacity 
           style={[dynamicStyles.tabItem, activeTab === 'report' && dynamicStyles.tabItemActive]}
