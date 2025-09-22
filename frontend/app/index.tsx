@@ -354,15 +354,15 @@ const LoginScreen = ({ appConfig }) => {
     },
     header: {
       alignItems: 'center',
-      marginBottom: 64,
+      marginBottom: isVerySmallScreen ? 32 : isSmallScreen ? 48 : 64,
     },
     logoContainer: {
-      marginBottom: 32,
+      marginBottom: isVerySmallScreen ? 16 : isSmallScreen ? 24 : 32,
     },
     logoCircle: {
-      width: 120,
-      height: 120,
-      borderRadius: 60,
+      width: isVerySmallScreen ? 80 : isSmallScreen ? 100 : 120,
+      height: isVerySmallScreen ? 80 : isSmallScreen ? 100 : 120,
+      borderRadius: isVerySmallScreen ? 40 : isSmallScreen ? 50 : 60,
       backgroundColor: 'rgba(255, 255, 255, 0.15)',
       justifyContent: 'center',
       alignItems: 'center',
