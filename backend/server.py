@@ -468,7 +468,9 @@ async def send_message(sid, data):
             "channel": channel,
             "timestamp": datetime.utcnow(),
             "created_at": datetime.utcnow(),
-            "message_type": message_type
+            "message_type": message_type,
+            "audio_data": data.get('audio_data'),
+            "audio_duration": data.get('audio_duration')
         }
         
         if recipient_id:
