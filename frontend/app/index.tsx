@@ -11107,80 +11107,57 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   )}
                 </View>
 
-                {/* Action Buttons für alle Benutzer */}
-                <View style={dynamicStyles.reportActions}>
-                  {/* Private Nachricht Button - KOMPLETT ENTFERNT */}
+                {/* Modern Action Buttons */}
+                {user?.role === 'admin' && (
+                  <View style={dynamicStyles.modernUserActions}>
+                    <TouchableOpacity 
+                      style={[dynamicStyles.modernActionBtn, { backgroundColor: colors.primary }]}
+                      onPress={(e) => {
+                        e.stopPropagation();
+                        setProfileData({
+                          username: officer.username,
+                          phone: officer.phone || '',
+                          service_number: officer.service_number || '',
+                          rank: officer.rank || '',
+                          department: officer.department || ''
+                        });
+                        setUserStatus(officer.status || 'Im Dienst');
+                        setEditingUser(officer);
+                        setShowProfileModal(true);
+                      }}
+                    >
+                      <Ionicons name="create" size={16} color="#FFFFFF" />
+                    </TouchableOpacity>
 
-                  {/* Edit Button - für ALLE sichtbar, aber nur Admins können verwenden */}
-                  <TouchableOpacity 
-                    style={[
-                      dynamicStyles.editButton, 
-                      { opacity: user?.role === 'admin' ? 1 : 0.5 }
-                    ]}
-                    onPress={(e) => {
-                      e.stopPropagation();
-                      if (user?.role !== 'admin') {
-                        Alert.alert('🔒 Keine Berechtigung', 'Nur Administratoren können Benutzer bearbeiten.');
-                        return;
-                      }
-                      setProfileData({
-                        username: officer.username,
-                        phone: officer.phone || '',
-                        service_number: officer.service_number || '',
-                        rank: officer.rank || '',
-                        department: officer.department || ''
-                      });
-                      setUserStatus(officer.status || 'Im Dienst');
-                      setEditingUser(officer);
-                      setShowProfileModal(true);
-                    }}
-                  >
-                    <Ionicons name="create" size={16} color="#FFFFFF" />
-                  </TouchableOpacity>
-
-                  {/* Delete Button - für ALLE sichtbar, aber nur Admins können verwenden */}
-                  <TouchableOpacity 
-                    style={[
-                      dynamicStyles.editButton, 
-                      { 
-                        backgroundColor: colors.error,
-                        opacity: user?.role === 'admin' ? 1 : 0.5 
-                      }
-                    ]}
-                    onPress={(e) => {
-                      e.stopPropagation();
-                      console.log('🔍 Current user role:', user?.role);
-                      if (user?.role !== 'admin' && user?.role !== 'ADMIN') {
-                        Alert.alert('🔒 Keine Berechtigung', `Nur Administratoren können Benutzer löschen. Ihre Rolle: ${user?.role}`);
-                        return;
-                      }
-                      Alert.alert(
-                        '🗑️ Benutzer löschen',
-                        `Möchten Sie ${officer.username} wirklich löschen?`,
-                        [
-                          { text: 'Abbrechen', style: 'cancel' },
-                          { 
-                            text: 'Löschen', 
-                            style: 'destructive',
-                            onPress: () => {
-                              console.log('🗑️ Delete button pressed for officer:', officer);
-                              const userId = officer.id || officer._id || officer.user_id;
-                              console.log('🔍 Found user ID:', userId);
-                              if (!userId) {
-                                console.error('❌ No valid user ID found in officer object:', Object.keys(officer));
-                                Alert.alert('❌ Fehler', 'Benutzer-ID nicht gefunden. Verfügbare Felder: ' + Object.keys(officer).join(', '));
-                                return;
+                    <TouchableOpacity 
+                      style={[dynamicStyles.modernActionBtn, { backgroundColor: colors.error }]}
+                      onPress={(e) => {
+                        e.stopPropagation();
+                        Alert.alert(
+                          '🗑️ Benutzer löschen',
+                          `Möchten Sie ${officer.username} wirklich löschen?`,
+                          [
+                            { text: 'Abbrechen', style: 'cancel' },
+                            { 
+                              text: 'Löschen', 
+                              style: 'destructive',
+                              onPress: () => {
+                                const userId = officer.id || officer._id || officer.user_id;
+                                if (userId) {
+                                  deleteUser(userId, officer.username);
+                                } else {
+                                  Alert.alert('❌ Fehler', 'Benutzer-ID nicht gefunden');
+                                }
                               }
-                              deleteUser(userId, officer.username);
                             }
-                          }
-                        ]
-                      );
-                    }}
-                  >
-                    <Ionicons name="trash" size={16} color="#FFFFFF" />
-                  </TouchableOpacity>
-                </View>
+                          ]
+                        );
+                      }}
+                    >
+                      <Ionicons name="trash" size={16} color="#FFFFFF" />
+                    </TouchableOpacity>
+                  </View>
+                )}
               </TouchableOpacity>
             ))}
           </View>
