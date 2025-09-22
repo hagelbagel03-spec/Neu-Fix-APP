@@ -12238,8 +12238,8 @@ Beispielinhalt:
                             '✅ Erfolg',
                             'Farben wurden erfolgreich gespeichert und übernommen!',
                             [{ text: 'OK', onPress: () => {
-                              // Reload colors in app
-                              loadAppConfig();
+                              // Colors will be reloaded on next app restart
+                              console.log('✅ Colors saved successfully');
                             }}]
                           );
                         } else {
