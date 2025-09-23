@@ -3817,19 +3817,21 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontWeight: '600',
     },
     
-    // Modern Top Header Styles
+    // Ultra-Modern Top Header Styles  
     modernTopHeader: {
-      backgroundColor: colors.primary,
+      backgroundColor: '#000000', // Ultra-dark background
       paddingHorizontal: 20,
       paddingTop: 12,
-      paddingBottom: 16,
-      borderBottomLeftRadius: 20,
-      borderBottomRightRadius: 20,
-      elevation: 8,
-      shadowColor: '#000000',
-      shadowOffset: { width: 0, height: 4 },
+      paddingBottom: 20,
+      borderBottomLeftRadius: 24,
+      borderBottomRightRadius: 24,
+      elevation: 20,
+      shadowColor: '#00FF88',
+      shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.3,
-      shadowRadius: 8,
+      shadowRadius: 16,
+      borderBottomWidth: 1,
+      borderBottomColor: 'rgba(0, 255, 136, 0.3)',
     },
     modernHeaderContent: {
       flexDirection: 'row',
