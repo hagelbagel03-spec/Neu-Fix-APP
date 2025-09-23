@@ -16859,13 +16859,39 @@ const AppContent = ({ appConfig, setAppConfig }) => {
       flex: 1,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: colors.background,
+      backgroundColor: '#000000', // Ultra-dark modern background
     },
     loadingText: {
-      marginTop: 20,
-      fontSize: 18,
-      color: colors.text,
-      fontWeight: '600',
+      marginTop: 32,
+      fontSize: 22,
+      color: '#FFFFFF',
+      fontWeight: '700',
+      letterSpacing: 1,
+    },
+    loadingSubText: {
+      marginTop: 12,
+      fontSize: 16,
+      color: '#00FF88', // Neon green accent
+      fontWeight: '500',
+      letterSpacing: 0.5,
+    },
+    logoContainer: {
+      marginBottom: 48,
+    },
+    logoCircle: {
+      width: 100,
+      height: 100,
+      borderRadius: 50,
+      backgroundColor: 'rgba(255, 255, 255, 0.1)', 
+      justifyContent: 'center',
+      alignItems: 'center',
+      borderWidth: 1,
+      borderColor: 'rgba(0, 255, 136, 0.4)',
+      shadowColor: '#00FF88',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.5,
+      shadowRadius: 20,
+      elevation: 10,
     },
   });
 
