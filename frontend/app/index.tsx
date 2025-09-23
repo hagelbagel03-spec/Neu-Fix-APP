@@ -8993,8 +8993,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               🚨 Neuester Vorfall
             </Text>
             
-            {/* Show only the most recent incident */}
-            {recentIncidents.slice(0, 1).map((incident, index) => (
+            {/* Show only the most recent incident - KRITISCHER FIX */}
+            {(recentIncidents || []).slice(0, 1).map((incident, index) => (
               <TouchableOpacity 
                 key={incident.id || index} 
                 style={[dynamicStyles.incidentCard, 
