@@ -16898,8 +16898,45 @@ const AppContent = ({ appConfig, setAppConfig }) => {
   if (loading) {
     return (
       <SafeAreaView style={dynamicStyles.loadingContainer}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={dynamicStyles.loadingText}>Stadtwache wird geladen...</Text>
+        <StatusBar barStyle="light-content" backgroundColor="#000000" />
+        
+        {/* Modern Logo mit Glow */}
+        <View style={dynamicStyles.logoContainer}>
+          <View style={dynamicStyles.logoCircle}>
+            <Ionicons name="shield-checkmark" size={48} color="#00FF88" />
+          </View>
+        </View>
+
+        {/* Modern Loading Indicator */}
+        <ActivityIndicator size="large" color="#00FF88" />
+        
+        {/* Ultra-Modern Text */}
+        <Text style={dynamicStyles.loadingText}>STADTWACHE</Text>
+        <Text style={dynamicStyles.loadingSubText}>System wird initialisiert...</Text>
+        
+        {/* Status Indicator */}
+        <View style={{ 
+          marginTop: 32,
+          flexDirection: 'row',
+          alignItems: 'center',
+          backgroundColor: 'rgba(0, 255, 136, 0.1)',
+          paddingHorizontal: 16,
+          paddingVertical: 8,
+          borderRadius: 20,
+          borderWidth: 1,
+          borderColor: 'rgba(0, 255, 136, 0.3)',
+        }}>
+          <View style={{
+            width: 6,
+            height: 6,
+            borderRadius: 3,
+            backgroundColor: '#00FF88',
+            marginRight: 8,
+          }} />
+          <Text style={{ color: '#00FF88', fontSize: 12, fontWeight: '600' }}>
+            SECURE CONNECTION
+          </Text>
+        </View>
       </SafeAreaView>
     );
   }
