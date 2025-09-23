@@ -411,14 +411,14 @@ const LoginScreen = ({ appConfig }) => {
     input: {
       backgroundColor: 'rgba(255, 255, 255, 0.08)', // Ultra-moderne Transparenz
       borderWidth: 1,
-      borderColor: 'rgba(0, 255, 136, 0.2)', // Neon Border
+      borderColor: 'rgba(0, 168, 85, 0.3)', // Darker Green Border
       borderRadius: 16,
       paddingHorizontal: 24,
       paddingVertical: 18,
       fontSize: 16,
       color: '#FFFFFF', // White Text
       fontWeight: '500',
-      shadowColor: '#00FF88',
+      shadowColor: '#00A855',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
@@ -428,12 +428,12 @@ const LoginScreen = ({ appConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: '#00FF88', // Neon Green Button
+      backgroundColor: '#00A855', // Darker Green Button
       paddingVertical: 20,
       paddingHorizontal: 32,
       borderRadius: 16,
       marginTop: 24,
-      shadowColor: '#00FF88',
+      shadowColor: '#00A855',
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.4,
       shadowRadius: 20,
