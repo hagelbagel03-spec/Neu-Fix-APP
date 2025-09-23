@@ -10506,7 +10506,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 </Text>
               </View>
             ) : (
-              incidents.map((incident) => (
+              (incidents || []).map((incident) => (
                 <TouchableOpacity 
                   key={incident.id}
                   style={[
