@@ -11130,7 +11130,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <Ionicons 
             name={activeTab === 'report' ? 'alert-circle' : 'alert-circle-outline'} 
             size={24} 
-            color={activeTab === 'report' ? '#FFFFFF' : colors.textMuted} 
+            color={activeTab === 'report' ? '#00FF88' : 'rgba(255, 255, 255, 0.6)'} 
           />
           <Text style={[dynamicStyles.tabLabel, activeTab === 'report' && dynamicStyles.tabLabelActive]}>
             Melden
