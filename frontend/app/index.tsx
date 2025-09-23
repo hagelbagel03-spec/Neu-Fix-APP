@@ -409,36 +409,41 @@ const LoginScreen = ({ appConfig }) => {
       marginBottom: 12,
     },
     input: {
-      backgroundColor: 'rgba(255, 255, 255, 0.12)',
-      borderWidth: 2,
-      borderColor: 'rgba(255, 255, 255, 0.25)',
+      backgroundColor: 'rgba(255, 255, 255, 0.08)', // Ultra-moderne Transparenz
+      borderWidth: 1,
+      borderColor: 'rgba(0, 255, 136, 0.2)', // Neon Border
       borderRadius: 16,
       paddingHorizontal: 24,
       paddingVertical: 18,
       fontSize: 16,
-      color: '#FFFFFF',
+      color: '#FFFFFF', // White Text
       fontWeight: '500',
+      shadowColor: '#00FF88',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 8,
+      elevation: 4,
     },
     loginButton: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: '#FFFFFF',
+      backgroundColor: '#00FF88', // Neon Green Button
       paddingVertical: 20,
       paddingHorizontal: 32,
       borderRadius: 16,
       marginTop: 24,
-      shadowColor: '#000000',
-      shadowOffset: { width: 0, height: 6 },
-      shadowOpacity: 0.25,
-      shadowRadius: 12,
+      shadowColor: '#00FF88',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.4,
+      shadowRadius: 20,
       elevation: 12,
     },
     loginButtonDisabled: {
       backgroundColor: 'rgba(255, 255, 255, 0.7)',
     },
     loginButtonText: {
-      color: colors.primary,
+      color: '#000000', // Black text on neon green
       fontSize: 18,
       fontWeight: '700',
       marginLeft: 12,
