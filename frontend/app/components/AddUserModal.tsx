@@ -1026,7 +1026,7 @@ const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
                   placeholderTextColor={colors.textMuted}
                   multiline
                   numberOfLines={3}
-                />
+                /> 
               </View>
 
               <View style={dynamicStyles.formGroup}>
