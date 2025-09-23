@@ -344,7 +344,7 @@ const LoginScreen = ({ appConfig }) => {
   const dynamicStyles = StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.primary,
+      backgroundColor: '#000000', // Ultra-dark modern background
     },
     content: {
       flex: 1,
