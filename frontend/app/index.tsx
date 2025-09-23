@@ -78,12 +78,12 @@ const ThemeProvider = ({ children, appConfig }) => {
   };
 
   const getColors = (isDarkMode) => ({
-    // 🚀 ULTRA-MODERNE FARBEN - Das wird dir Angst machen!
-    primary: '#00FF88',           // Neon Green - Ultra Modern
-    primaryLight: '#00FF88',      
+    // 🚀 ULTRA-MODERNE FARBEN - Dunkleres Grün
+    primary: '#00A855',           // Darker Green - Professioneller
+    primaryLight: '#00A855',      
     secondary: '#0052FF',         // Electric Blue  
-    accent: '#00FF88',            // Neon Green
-    success: '#00FF88',           // Neon Green
+    accent: '#00A855',            // Darker Green
+    success: '#00A855',           // Darker Green
     warning: '#FFD700',           // Gold Warning
     error: '#FF1744',            // Danger Red
     
@@ -98,9 +98,9 @@ const ThemeProvider = ({ children, appConfig }) => {
     textSecondary: 'rgba(255, 255, 255, 0.8)',   // Secondary Text
     textMuted: 'rgba(255, 255, 255, 0.6)',       // Muted Text
     
-    // 🎯 ULTRA-MODERN BORDERS & EFFECTS
-    border: 'rgba(0, 255, 136, 0.2)',       // Neon Borders
-    shadow: '#00FF88',            // Neon Shadows
+    // 🎯 ULTRA-MODERN BORDERS & EFFECTS - Dunkleres Grün
+    border: 'rgba(0, 168, 85, 0.3)',       // Darker Green Borders
+    shadow: '#00A855',            // Darker Green Shadows
     overlay: 'rgba(0, 0, 0, 0.8)',
   });
 
