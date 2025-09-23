@@ -15805,7 +15805,7 @@ Beispielinhalt:
                         paddingVertical: 12
                       }]}>
                         <Ionicons name="people" size={20} color={colors.success} style={{ marginRight: 8 }} />
-                        {newTeamData.selectedMembers.map((member, index) => (
+                        {(newTeamData.selectedMembers || []).map((member, index) => (
                           <View key={member.id || index} style={{
                             backgroundColor: colors.success + '20',
                             paddingHorizontal: 8,
