@@ -411,8 +411,8 @@ const LoginScreen = ({ appConfig }) => {
       fontWeight: '500',
       shadowColor: '#00FF88',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
     },
     loginButton: {
@@ -576,7 +576,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
       paddingVertical: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     headerTitle: {
       fontSize: 18,
@@ -594,10 +594,10 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
       borderRadius: 16,
       overflow: 'hidden',
       elevation: 8,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
-      shadowRadius: 8,
+      shadowRadius: 12,
     },
     webMapContainer: {
       flex: 1,
@@ -616,10 +616,10 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
       padding: 20,
       borderRadius: 16,
       elevation: 8,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
-      shadowRadius: 8,
+      shadowRadius: 12,
     },
     incidentTitle: {
       fontSize: 18,
@@ -3898,7 +3898,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       padding: 16,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     userSelectionName: {
       fontSize: 16,
@@ -3922,7 +3922,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 16,
       marginBottom: 8,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     userSelectionItemSelected: {
       backgroundColor: #00FF88 + '20',
@@ -4034,7 +4034,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: #000000,
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     selectedMembersTitle: {
       fontSize: 14,
@@ -4111,13 +4111,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 16,
       padding: 20,
       marginBottom: 16,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
       borderWidth: 1,
-      borderColor: colors.border + '30',
+      borderColor: rgba(0, 255, 136, 0.2) + '30',
     },
     sosAlarmIcon: {
       marginRight: 16,
@@ -4158,7 +4158,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       paddingBottom: 20,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border + '30',
+      borderBottomColor: rgba(0, 255, 136, 0.2) + '30',
       marginBottom: 20,
     },
     shiftModernModalIconContainer: {
@@ -4210,7 +4210,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       backgroundColor: #000000,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderRadius: 12,
       paddingHorizontal: 16,
       paddingVertical: 12,
@@ -4240,7 +4240,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'space-between',
       paddingTop: 20,
       borderTopWidth: 1,
-      borderTopColor: colors.border + '30',
+      borderTopColor: rgba(0, 255, 136, 0.2) + '30',
     },
     shiftModernActionButton: {
       flex: 1,
@@ -4250,9 +4250,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 16,
       paddingHorizontal: 20,
       borderRadius: 12,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 4,
       elevation: 3,
       marginHorizontal: 6,
@@ -4277,7 +4277,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flex: 1,
       minWidth: 100,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     statNumber: {
       fontSize: 24,
@@ -4299,7 +4299,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       marginBottom: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     userCardHeader: {
       flexDirection: 'row',
@@ -4341,7 +4341,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     userCardDetails: {
       paddingTop: 12,
       borderTopWidth: 1,
-      borderTopColor: colors.border + '30',
+      borderTopColor: rgba(0, 255, 136, 0.2) + '30',
     },
     userDetailRow: {
       flexDirection: 'row',
@@ -4371,7 +4371,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.25,
-      shadowRadius: 8,
+      shadowRadius: 12,
     },
     actionButtonText: {
       color: '#FFFFFF',
@@ -4394,7 +4394,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flex: 1,
       minWidth: 140,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     statusIcon: {
       width: 40,
@@ -4424,7 +4424,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       marginBottom: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     attendanceInfo: {
       flex: 1,
@@ -4451,7 +4451,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       marginBottom: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     requestHeader: {
       flexDirection: 'row',
@@ -4544,7 +4544,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingBottom: 20,
       paddingTop: 16,
       borderTopWidth: 1,
-      borderTopColor: colors.border,
+      borderTopColor: rgba(0, 255, 136, 0.2),
     },
     rejectionCancelButton: {
       backgroundColor: colors.textMuted + '20',
@@ -4624,7 +4624,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       marginBottom: 32,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     sosLocationTitle: {
       fontSize: 18,
@@ -4645,7 +4645,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowColor: '#DC2626',
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.3,
-      shadowRadius: 8,
+      shadowRadius: 12,
       elevation: 8,
     },
     sosSendButtonText: {
@@ -4696,7 +4696,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       marginBottom: 8,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     memberInfo: {
       flexDirection: 'row',
@@ -4760,7 +4760,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       alignItems: 'center',
       minWidth: 80,
     },
@@ -4800,10 +4800,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       borderLeftWidth: 4,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
     },
     statContent: {
@@ -4850,9 +4850,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginTop: 24,
       borderRadius: 20,
       padding: 20,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.15,
+      shadowOpacity: 0.255,
       shadowRadius: 12,
       elevation: 6,
     },
@@ -4972,7 +4972,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 4,
       elevation: 3,
     },
@@ -5051,7 +5051,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -5083,7 +5083,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       alignItems: 'center',
       minWidth: 80,
     },
@@ -5123,7 +5123,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 20,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       marginBottom: 8,
     },
     pickerButtonActive: {
@@ -5147,7 +5147,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       marginBottom: 16,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     detailSectionTitle: {
       fontSize: 18,
@@ -5155,7 +5155,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       color: colors.text,
       marginBottom: 12,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
       paddingBottom: 8,
     },
     detailRow: {
@@ -5212,7 +5212,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'column',
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 4,
       elevation: 3,
     },
@@ -5294,12 +5294,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       paddingHorizontal: 16,
       paddingVertical: 12,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 4,
       elevation: 2,
     },
@@ -5349,7 +5349,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginTop: 12,
       paddingTop: 12,
       borderTopWidth: 1,
-      borderTopColor: colors.border,
+      borderTopColor: rgba(0, 255, 136, 0.2),
     },
     summaryItem: {
       alignItems: 'center',
@@ -5466,7 +5466,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 20,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     screenTitle: {
       fontSize: 24,
@@ -5514,7 +5514,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     formInput: {
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderRadius: 12,
       paddingHorizontal: 16,
       paddingVertical: 14,
@@ -5533,7 +5533,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderStyle: 'dashed',
     },
     photoUploadButtons: {
@@ -5583,7 +5583,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 40,
       resizeMode: 'cover',
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     noPhotoContainer: {
       width: 80,
@@ -5591,7 +5591,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 40,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -5619,7 +5619,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 8,
       resizeMode: 'cover',
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     // Team Profile Photo Styles
     officerHeader: {
@@ -5644,7 +5644,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 20,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -5652,7 +5652,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     themeToggleButton: {
       backgroundColor: colors.elevated,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     // Professional Stats Styles
     statContent: {
@@ -5698,11 +5698,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 14,
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       gap: 12,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 4,
       elevation: 2,
     },
@@ -5719,7 +5719,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       paddingVertical: 8,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     configLabel: {
       fontSize: 14,
@@ -5792,13 +5792,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 20,
       marginHorizontal: 16,
       marginVertical: 8,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     professionalHeader: {
       flexDirection: 'row',
@@ -5851,13 +5851,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 20,
       marginHorizontal: 16,
       marginVertical: 8,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     professionalHeader: {
       flexDirection: 'row',
@@ -5911,7 +5911,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 20,
       paddingVertical: 16,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
       backgroundColor: colors.elevated,
     },
     profileCloseButton: {
@@ -5967,7 +5967,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 8,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderRadius: 8,
       flex: 1,
       minWidth: '45%',
@@ -5993,7 +5993,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 12,
       borderRadius: 8,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       gap: 12,
     },
     toggleButtonActive: {
@@ -6021,11 +6021,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 14,
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       gap: 12,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 4,
       elevation: 2,
     },
@@ -6041,7 +6041,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 8,
       resizeMode: 'cover',
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     locationInput: {
       flexDirection: 'row',
@@ -6063,7 +6063,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 16,
       borderRadius: 12,
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       alignItems: 'center',
       backgroundColor: rgba(255, 255, 255, 0.08),
     },
@@ -6087,10 +6087,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 18,
       borderRadius: 16,
       marginTop: 24,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.3,
-      shadowRadius: 8,
+      shadowRadius: 12,
       elevation: 8,
     },
     submitButtonDisabled: {
@@ -6109,7 +6109,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 20,
       padding: 20,
       marginVertical: 10,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.2,
       shadowRadius: 20,
@@ -6125,7 +6125,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginBottom: 16,
       paddingBottom: 12,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     warmCardTitle: {
       fontSize: 20,
@@ -6151,7 +6151,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       gap: 12,
       paddingTop: 16,
       borderTopWidth: 1,
-      borderTopColor: colors.border,
+      borderTopColor: rgba(0, 255, 136, 0.2),
     },
 
     // Gradient Card für Premium Features
@@ -6159,7 +6159,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 24,
       padding: 24,
       marginVertical: 12,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 12 },
       shadowOpacity: 0.3,
       shadowRadius: 24,
@@ -6184,10 +6184,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 24,
       marginVertical: 12,
       borderWidth: 1,
-      borderColor: colors.border,
-      shadowColor: colors.shadow,
+      borderColor: rgba(0, 255, 136, 0.2),
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 10 },
-      shadowOpacity: 0.15,
+      shadowOpacity: 0.255,
       shadowRadius: 25,
       elevation: 10,
     },
@@ -6199,7 +6199,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       color: colors.text,
       letterSpacing: -1.2,
       lineHeight: 42,
-      textShadowColor: colors.shadow,
+      textShadowColor: #00FF88,
       textShadowOffset: { width: 2, height: 2 },
       textShadowRadius: 4,
     },
@@ -6275,16 +6275,16 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     warmInput: {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderRadius: 16,
       paddingHorizontal: 16,
       paddingVertical: 14,
       fontSize: 16,
       color: colors.text,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 3,
     },
     warmInputFocused: {
@@ -6315,10 +6315,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 18,
       borderRadius: 16,
       marginBottom: 12,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
     },
     statusTitle: {
@@ -6344,10 +6344,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 20,
       borderRadius: 16,
       marginBottom: 12,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
     },
     officerInfo: {
@@ -6378,7 +6378,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     modalTitle: {
       fontSize: 20,
@@ -6417,13 +6417,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 16,
       padding: 20,
       marginBottom: 12,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
       borderWidth: 1,
-      borderColor: colors.border + '30',
+      borderColor: rgba(0, 255, 136, 0.2) + '30',
     },
     profileActionIcon: {
       width: 48,
@@ -6542,9 +6542,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       marginVertical: 6,
       minHeight: 48,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.15,
+      shadowOpacity: 0.255,
       shadowRadius: 4,
       elevation: 3,
     },
@@ -6564,9 +6564,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       marginVertical: 6,
       minHeight: 48,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.15,
+      shadowOpacity: 0.255,
       shadowRadius: 4,
       elevation: 3,
     },
@@ -6605,7 +6605,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     previewTitle: {
       fontSize: 18,
@@ -6662,7 +6662,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: '100%',
       maxWidth: 400,
       maxHeight: '90%',
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.3,
       shadowRadius: 16,
@@ -6674,7 +6674,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       padding: 20,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     modalTitle: {
       fontSize: 20,
@@ -6712,10 +6712,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 16,
       borderRadius: 12,
       marginTop: 24,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.3,
-      shadowRadius: 8,
+      shadowRadius: 12,
       elevation: 8,
     },
     registerButtonDisabled: {
@@ -6741,11 +6741,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginTop: 16,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     
     headerIconContainer: {
@@ -6786,10 +6786,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 4,
       elevation: 3,
     },
@@ -6820,7 +6820,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginRight: 12,
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.15,
+      shadowOpacity: 0.255,
       shadowRadius: 4,
       elevation: 2,
     },
@@ -6846,7 +6846,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
 
     messagesArea: {
@@ -6862,7 +6862,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 16,
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 2,
       elevation: 1,
     },
@@ -6878,7 +6878,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomLeftRadius: 4,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
 
     modernMessageText: {
@@ -6919,7 +6919,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernMessageInput: {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderTopWidth: 1,
-      borderTopColor: colors.border,
+      borderTopColor: rgba(0, 255, 136, 0.2),
       padding: 16,
       paddingBottom: 32,
     },
@@ -6930,7 +6930,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: #000000,
       borderRadius: 24,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       paddingHorizontal: 16,
       paddingVertical: 8,
       shadowColor: '#000',
@@ -7001,11 +7001,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.15,
-      shadowRadius: 8,
+      shadowOpacity: 0.255,
+      shadowRadius: 12,
       elevation: 8,
       zIndex: 1000,
       minWidth: 200,
@@ -7016,7 +7016,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       padding: 16,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border + '50',
+      borderBottomColor: rgba(0, 255, 136, 0.2) + '50',
     },
 
     dropdownText: {
@@ -7083,7 +7083,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 4,
       elevation: 2,
     },
@@ -7115,7 +7115,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       marginBottom: 16,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
 
     privateChatSection: {
@@ -7124,7 +7124,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       padding: 16,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
 
     sectionHeader: {
@@ -7147,7 +7147,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 8,
       marginBottom: 8,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
 
     fixedChannel: {
@@ -7213,7 +7213,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginBottom: 8,
       backgroundColor: #000000,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
 
     chatAvatar: {
@@ -7300,7 +7300,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     
     chatHeaderTitle: {
@@ -7318,7 +7318,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 8,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -7362,7 +7362,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     editNameInput: {
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderRadius: 8,
       padding: 12,
       fontSize: 16,
@@ -7402,7 +7402,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       padding: 16,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
 
     chatAvatar: {
@@ -7464,7 +7464,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     chatContainer: {
       flex: 1,
@@ -7477,7 +7477,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 12,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     backButton: {
       padding: 8,
@@ -7521,7 +7521,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     
     theirMessageBubble: {
-      backgroundColor: colors.border,
+      backgroundColor: rgba(0, 255, 136, 0.2),
       borderBottomLeftRadius: 4,
     },
     messageText: {
@@ -7554,7 +7554,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     messageInputContainer: {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderTopWidth: 1,
-      borderTopColor: colors.border,
+      borderTopColor: rgba(0, 255, 136, 0.2),
       position: 'absolute',
       bottom: 0,
       left: 0,
@@ -7571,7 +7571,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       minHeight: 40,
       maxHeight: 100,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderRadius: 20,
       paddingHorizontal: 16,
       paddingVertical: 10,
@@ -7600,7 +7600,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       padding: 16,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     chatAvatar: {
       width: 48,
@@ -7655,7 +7655,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 8,
       paddingVertical: 8,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     
     channelTab: {
@@ -7700,7 +7700,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     title: {
       fontSize: 24,
@@ -7764,10 +7764,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       overflow: 'hidden',
       elevation: 8,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
-      shadowRadius: 8,
+      shadowRadius: 12,
     },
     mapPreview: {
       backgroundColor: rgba(255, 255, 255, 0.08),
@@ -7777,7 +7777,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       minHeight: 200,
       borderRadius: 12,
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderStyle: 'dashed',
     },
     mapPreviewTitle: {
@@ -7827,7 +7827,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: isSmallScreen ? '98%' : '95%',
       maxWidth: isSmallScreen ? '100%' : 600,
       maxHeight: isSmallScreen ? '95%' : '90%',
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: isSmallScreen ? 4 : 8 },
       shadowOpacity: 0.3,
       shadowRadius: isSmallScreen ? 8 : 16,
@@ -7839,7 +7839,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'space-between',
       padding: isSmallScreen ? 16 : 20,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
       backgroundColor: #00FF88 + '10',
       borderTopLeftRadius: isSmallScreen ? 16 : 20,
       borderTopRightRadius: isSmallScreen ? 16 : 20,
@@ -7880,7 +7880,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 16,
       paddingVertical: 10,
       borderRadius: 12,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.2,
       shadowRadius: 4,
@@ -7897,7 +7897,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     configText: {
       fontSize: 14,
@@ -7913,7 +7913,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       marginBottom: 16,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     vacationHeader: {
       flexDirection: 'row',
@@ -7979,7 +7979,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       marginBottom: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     attendanceHeader: {
       flexDirection: 'row',
@@ -8014,7 +8014,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       marginBottom: 16,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     teamHeader: {
       flexDirection: 'row',
@@ -8058,7 +8058,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 8,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     statusButtonText: {
       fontSize: 11,
@@ -8074,11 +8074,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginBottom: 16,
       marginHorizontal: 16,
       borderWidth: 1,
-      borderColor: colors.border,
-      shadowColor: colors.shadow,
+      borderColor: rgba(0, 255, 136, 0.2),
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
     },
     userOverviewHeader: {
@@ -8112,7 +8112,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     userAssignmentInfo: {
       borderTopWidth: 1,
-      borderTopColor: colors.border,
+      borderTopColor: rgba(0, 255, 136, 0.2),
       paddingTop: 16,
     },
     assignmentRow: {
@@ -8166,10 +8166,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     modernScreenHeaderIcon: {
       width: 56,
@@ -8180,7 +8180,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       marginRight: 16,
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     modernScreenHeaderText: {
       flex: 1,
@@ -8226,10 +8226,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     modernFormHeader: {
       flexDirection: 'row',
@@ -8245,7 +8245,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       marginRight: 16,
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     modernFormTitle: {
       fontSize: 20,
@@ -8272,7 +8272,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       backgroundColor: #000000,
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderRadius: 16,
       paddingHorizontal: 16,
       paddingVertical: 4,
@@ -8485,9 +8485,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 16,
       marginBottom: 16,
       marginHorizontal: 16,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.25,
       shadowRadius: 12,
       elevation: 6,
       overflow: 'hidden',
@@ -8498,7 +8498,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 16,
       backgroundColor: #000000,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: rgba(0, 255, 136, 0.2),
     },
     userAvatarContainer: {
       width: 44,
@@ -8636,10 +8636,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 20,
       borderRadius: 16,
       marginBottom: 16,
-      shadowColor: colors.shadow,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
     },
     sectionIconContainer: {
@@ -8746,7 +8746,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       padding: 16,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
     },
     teamHeader: {
       flexDirection: 'row',
@@ -8774,7 +8774,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     teamMembersContainer: {
       borderTopWidth: 1,
-      borderTopColor: colors.border,
+      borderTopColor: rgba(0, 255, 136, 0.2),
       paddingTop: 12,
     },
     teamMemberItem: {
@@ -8827,7 +8827,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 16,
       backgroundColor: #000000,
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: rgba(0, 255, 136, 0.2),
       borderStyle: 'dashed',
       justifyContent: 'center',
       alignItems: 'center',
@@ -10013,7 +10013,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               marginTop: 12,
               paddingTop: 12,
               borderTopWidth: 1,
-              borderTopColor: colors.border + '40',
+              borderTopColor: rgba(0, 255, 136, 0.2) + '40',
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'center'
@@ -10109,7 +10109,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               marginTop: 12,
               paddingTop: 12,
               borderTopWidth: 1,
-              borderTopColor: colors.border + '40',
+              borderTopColor: rgba(0, 255, 136, 0.2) + '40',
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'center'
@@ -14204,10 +14204,10 @@ Beispielinhalt:
               margin: 20,
               width: '90%',
               maxHeight: '80%',
-              shadowColor: colors.shadow,
+              shadowColor: #00FF88,
               shadowOffset: { width: 0, height: 4 },
               shadowOpacity: 0.3,
-              shadowRadius: 8,
+              shadowRadius: 12,
               elevation: 8
             }}>
               
@@ -14219,7 +14219,7 @@ Beispielinhalt:
                 marginBottom: 20,
                 paddingBottom: 16,
                 borderBottomWidth: 1,
-                borderBottomColor: colors.border
+                borderBottomColor: rgba(0, 255, 136, 0.2)
               }}>
                 <Text style={{
                   fontSize: 20,
@@ -14259,11 +14259,11 @@ Beispielinhalt:
                   borderRadius: 16,
                   padding: 4,
                   borderWidth: 1,
-                  borderColor: colors.border + '60',
+                  borderColor: rgba(0, 255, 136, 0.2) + '60',
                   // Moderner Schatten
-                  shadowColor: colors.shadow,
+                  shadowColor: #00FF88,
                   shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.1,
+                  shadowOpacity: 0.25,
                   shadowRadius: 12,
                   elevation: 6
                 }}>
@@ -14298,11 +14298,11 @@ Beispielinhalt:
                           width: 120,
                           alignItems: 'center',
                           borderWidth: selectedUser?.id === user.id ? 3 : 1,
-                          borderColor: selectedUser?.id === user.id ? #00FF88 : colors.border + '40',
+                          borderColor: selectedUser?.id === user.id ? #00FF88 : rgba(0, 255, 136, 0.2) + '40',
                           minHeight: 100,
                           justifyContent: 'center',
                           // Moderner Schatten und Elevation
-                          shadowColor: selectedUser?.id === user.id ? #00FF88 : colors.shadow,
+                          shadowColor: selectedUser?.id === user.id ? #00FF88 : #00FF88,
                           shadowOffset: { width: 0, height: selectedUser?.id === user.id ? 6 : 2 },
                           shadowOpacity: selectedUser?.id === user.id ? 0.3 : 0.1,
                           shadowRadius: selectedUser?.id === user.id ? 8 : 4,
@@ -14403,7 +14403,7 @@ Beispielinhalt:
                           width: selectedUser && availableUsers.findIndex(u => u.id === selectedUser.id) === index ? 12 : 4,
                           height: 4,
                           borderRadius: 2,
-                          backgroundColor: selectedUser && availableUsers.findIndex(u => u.id === selectedUser.id) === index ? #00FF88 : colors.border,
+                          backgroundColor: selectedUser && availableUsers.findIndex(u => u.id === selectedUser.id) === index ? #00FF88 : rgba(0, 255, 136, 0.2),
                           marginHorizontal: 2
                         }}
                       />
@@ -14440,7 +14440,7 @@ Beispielinhalt:
                       marginVertical: 4,
                       borderRadius: 12,
                       borderWidth: 2,
-                      borderColor: selectedDistrict === district.id ? #00FF88 : colors.border,
+                      borderColor: selectedDistrict === district.id ? #00FF88 : rgba(0, 255, 136, 0.2),
                       flexDirection: 'row',
                       alignItems: 'center'
                     }}
@@ -14506,7 +14506,7 @@ Beispielinhalt:
                 marginTop: 20,
                 paddingTop: 16,
                 borderTopWidth: 1,
-                borderTopColor: colors.border
+                borderTopColor: rgba(0, 255, 136, 0.2)
               }}>
                 <TouchableOpacity
                   style={{
@@ -14672,7 +14672,7 @@ Beispielinhalt:
               margin: 16,
               width: '92%',
               maxHeight: '85%',
-              shadowColor: colors.shadow,
+              shadowColor: #00FF88,
               shadowOffset: { width: 0, height: 8 },
               shadowOpacity: 0.3,
               shadowRadius: 12,
@@ -14687,7 +14687,7 @@ Beispielinhalt:
                 marginBottom: 24,
                 paddingBottom: 16,
                 borderBottomWidth: 1,
-                borderBottomColor: colors.border
+                borderBottomColor: rgba(0, 255, 136, 0.2)
               }}>
                 <Text style={{
                   fontSize: 22,
@@ -14767,7 +14767,7 @@ Beispielinhalt:
                       borderRadius: 16,
                       padding: 20,
                       borderWidth: 1,
-                      borderColor: colors.border
+                      borderColor: rgba(0, 255, 136, 0.2)
                     }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
                         <Ionicons name="location" size={24} color={#00FF88} />
@@ -14812,7 +14812,7 @@ Beispielinhalt:
                     borderRadius: 16,
                     padding: 20,
                     borderWidth: 1,
-                    borderColor: colors.border
+                    borderColor: rgba(0, 255, 136, 0.2)
                   }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
                       <Ionicons name="person" size={24} color={#00FF88} />
@@ -14863,7 +14863,7 @@ Beispielinhalt:
                     borderRadius: 16,
                     padding: 20,
                     borderWidth: 1,
-                    borderColor: colors.border
+                    borderColor: rgba(0, 255, 136, 0.2)
                   }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
                       <Ionicons name="call" size={24} color={#00FF88} />
@@ -14904,7 +14904,7 @@ Beispielinhalt:
                   borderRadius: 16,
                   padding: 20,
                   borderWidth: 1,
-                  borderColor: colors.border,
+                  borderColor: rgba(0, 255, 136, 0.2),
                   marginTop: 16,
                   marginBottom: 16
                 }}>
@@ -15101,7 +15101,7 @@ Beispielinhalt:
               margin: 16,
               width: '92%',
               maxHeight: '85%',
-              shadowColor: colors.shadow,
+              shadowColor: #00FF88,
               shadowOffset: { width: 0, height: 8 },
               shadowOpacity: 0.3,
               shadowRadius: 12,
@@ -15116,7 +15116,7 @@ Beispielinhalt:
                 marginBottom: 24,
                 paddingBottom: 16,
                 borderBottomWidth: 1,
-                borderBottomColor: colors.border
+                borderBottomColor: rgba(0, 255, 136, 0.2)
               }}>
                 <Text style={{
                   fontSize: 22,
@@ -15192,7 +15192,7 @@ Beispielinhalt:
                     borderRadius: 16,
                     padding: 20,
                     borderWidth: 1,
-                    borderColor: colors.border,
+                    borderColor: rgba(0, 255, 136, 0.2),
                     marginBottom: 16
                   }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
@@ -15220,7 +15220,7 @@ Beispielinhalt:
                               backgroundColor: teamMember.id === user?.id ? #00FF88 + '20' : rgba(255, 255, 255, 0.08),
                               borderRadius: 12,
                               borderWidth: 1,
-                              borderColor: teamMember.id === user?.id ? #00FF88 : colors.border + '40'
+                              borderColor: teamMember.id === user?.id ? #00FF88 : rgba(0, 255, 136, 0.2) + '40'
                             }}>
                               <View style={{
                                 width: 40,
@@ -15308,7 +15308,7 @@ Beispielinhalt:
                   borderRadius: 16,
                   padding: 20,
                   borderWidth: 1,
-                  borderColor: colors.border
+                  borderColor: rgba(0, 255, 136, 0.2)
                 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
                     <Ionicons name="information-circle" size={24} color={#00FF88} />
@@ -15643,7 +15643,7 @@ Beispielinhalt:
                               dynamicStyles.shiftModernInputContainer,
                               {
                                 backgroundColor: isSelected ? colors.success + '20' : rgba(255, 255, 255, 0.08),
-                                borderColor: isSelected ? colors.success : colors.border,
+                                borderColor: isSelected ? colors.success : rgba(0, 255, 136, 0.2),
                                 borderWidth: 1,
                                 marginBottom: 8
                               }
@@ -15949,9 +15949,9 @@ Beispielinhalt:
                         borderRadius: 18,
                         borderBottomRightRadius: isOwnMessage ? 4 : 18,
                         borderBottomLeftRadius: isOwnMessage ? 18 : 4,
-                        shadowColor: colors.shadow,
+                        shadowColor: #00FF88,
                         shadowOffset: { width: 0, height: 1 },
-                        shadowOpacity: 0.1,
+                        shadowOpacity: 0.25,
                         shadowRadius: 2,
                         elevation: 2
                       }}>
@@ -16012,7 +16012,7 @@ Beispielinhalt:
               padding: 16,
               paddingTop: 12,
               borderTopWidth: 1,
-              borderTopColor: colors.border,
+              borderTopColor: rgba(0, 255, 136, 0.2),
               backgroundColor: #000000,
               alignItems: 'flex-end'
             }}>
@@ -16041,7 +16041,7 @@ Beispielinhalt:
                   backgroundColor: newMessage.trim() ? #00FF88 : colors.textMuted,
                   justifyContent: 'center',
                   alignItems: 'center',
-                  shadowColor: colors.shadow,
+                  shadowColor: #00FF88,
                   shadowOffset: { width: 0, height: 2 },
                   shadowOpacity: 0.2,
                   shadowRadius: 4,
@@ -16177,7 +16177,7 @@ Beispielinhalt:
               margin: 16,
               width: '95%',
               maxHeight: '90%',
-              shadowColor: colors.shadow,
+              shadowColor: #00FF88,
               shadowOffset: { width: 0, height: 8 },
               shadowOpacity: 0.3,
               shadowRadius: 12,
@@ -16192,7 +16192,7 @@ Beispielinhalt:
                 marginBottom: 24,
                 paddingBottom: 16,
                 borderBottomWidth: 1,
-                borderBottomColor: colors.border
+                borderBottomColor: rgba(0, 255, 136, 0.2)
               }}>
                 <Text style={{
                   fontSize: 22,
@@ -16238,10 +16238,10 @@ Beispielinhalt:
                   borderRadius: 16,
                   padding: 4,
                   borderWidth: 1,
-                  borderColor: colors.border + '60',
-                  shadowColor: colors.shadow,
+                  borderColor: rgba(0, 255, 136, 0.2) + '60',
+                  shadowColor: #00FF88,
                   shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.1,
+                  shadowOpacity: 0.25,
                   shadowRadius: 12,
                   elevation: 6
                 }}>
@@ -16274,10 +16274,10 @@ Beispielinhalt:
                           width: 120,
                           alignItems: 'center',
                           borderWidth: selectedUser?.id === user.id ? 3 : 1,
-                          borderColor: selectedUser?.id === user.id ? #00FF88 : colors.border + '40',
+                          borderColor: selectedUser?.id === user.id ? #00FF88 : rgba(0, 255, 136, 0.2) + '40',
                           minHeight: 100,
                           justifyContent: 'center',
-                          shadowColor: selectedUser?.id === user.id ? #00FF88 : colors.shadow,
+                          shadowColor: selectedUser?.id === user.id ? #00FF88 : #00FF88,
                           shadowOffset: { width: 0, height: selectedUser?.id === user.id ? 6 : 2 },
                           shadowOpacity: selectedUser?.id === user.id ? 0.3 : 0.1,
                           shadowRadius: selectedUser?.id === user.id ? 8 : 4,
@@ -16351,7 +16351,7 @@ Beispielinhalt:
                     marginVertical: 4,
                     borderRadius: 12,
                     borderWidth: 2,
-                    borderColor: selectedTeam?.id === 'alpha' ? #00FF88 : colors.border,
+                    borderColor: selectedTeam?.id === 'alpha' ? #00FF88 : rgba(0, 255, 136, 0.2),
                     flexDirection: 'row',
                     alignItems: 'center'
                   }}
@@ -16378,7 +16378,7 @@ Beispielinhalt:
                     marginVertical: 4,
                     borderRadius: 12,
                     borderWidth: 2,
-                    borderColor: selectedTeam?.id === 'bravo' ? #00FF88 : colors.border,
+                    borderColor: selectedTeam?.id === 'bravo' ? #00FF88 : rgba(0, 255, 136, 0.2),
                     flexDirection: 'row',
                     alignItems: 'center'
                   }}
@@ -16405,7 +16405,7 @@ Beispielinhalt:
                     marginVertical: 4,
                     borderRadius: 12,
                     borderWidth: 2,
-                    borderColor: selectedTeam?.id === 'charlie' ? #00FF88 : colors.border,
+                    borderColor: selectedTeam?.id === 'charlie' ? #00FF88 : rgba(0, 255, 136, 0.2),
                     flexDirection: 'row',
                     alignItems: 'center'
                   }}
@@ -16452,7 +16452,7 @@ Beispielinhalt:
                           marginVertical: 2,
                           borderRadius: 8,
                           borderWidth: 1,
-                          borderColor: selectedRole?.id === role.id ? colors.success : colors.border + '40',
+                          borderColor: selectedRole?.id === role.id ? colors.success : rgba(0, 255, 136, 0.2) + '40',
                           flexDirection: 'row',
                           alignItems: 'center'
                         }}
@@ -16524,7 +16524,7 @@ Beispielinhalt:
                 marginTop: 20,
                 paddingTop: 16,
                 borderTopWidth: 1,
-                borderTopColor: colors.border
+                borderTopColor: rgba(0, 255, 136, 0.2)
               }}>
                 <TouchableOpacity
                   style={{
