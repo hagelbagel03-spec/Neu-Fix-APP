@@ -11024,59 +11024,86 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         backgroundColor={colors.primary} 
       />
       
-      {/* MODERNER TOP HEADER */}
-      <View style={dynamicStyles.modernTopHeader}>
+      {/* ULTRA-MODERNER TOP HEADER mit besserer Struktur */}
+      <View style={[dynamicStyles.modernTopHeader, { backgroundColor: '#000000' }]}>
         <View style={dynamicStyles.modernHeaderContent}>
           <View style={dynamicStyles.modernUserSection}>
-            <View style={dynamicStyles.modernUserAvatar}>
-              <Ionicons name="shield-checkmark" size={28} color="#FFFFFF" />
+            <View style={[dynamicStyles.modernUserAvatar, { 
+              backgroundColor: 'rgba(0, 168, 85, 0.2)', 
+              borderColor: 'rgba(0, 168, 85, 0.4)' 
+            }]}>
+              <Ionicons name="shield-checkmark" size={28} color="#00A855" />
             </View>
             <View style={dynamicStyles.modernUserInfo}>
-              <Text style={dynamicStyles.modernUserName}>
-                {user?.username || 'Benutzer'}
+              <Text style={[dynamicStyles.modernUserName, { color: '#FFFFFF' }]}>
+                {user?.username || 'Officer'}
               </Text>
-              <Text style={dynamicStyles.modernUserRole}>
-                {user?.role === 'admin' ? 'Administrator' : 
-                 user?.role === 'police' ? 'Polizeibeamter' : 
-                 user?.role === 'community' ? 'Community' : 'Benutzer'} • 
-                {activeTab === 'home' ? ' Dashboard' : 
-                 activeTab === 'report' ? ' Meldungen' : 
-                 activeTab === 'berichte' ? ' Berichte' : 
-                 activeTab === 'schichten' ? ' Schichten' : 
-                 activeTab === 'team' ? ' Team' : 
-                 activeTab === 'database' ? ' Datenbank' : ' Profil'}
+              <Text style={[dynamicStyles.modernUserRole, { color: 'rgba(255, 255, 255, 0.8)' }]}>
+                {user?.role === 'admin' ? '👑 Administrator' : 
+                 user?.role === 'police' ? '🛡️ Polizeibeamter' : 
+                 user?.role === 'community' ? '👥 Community' : '👤 Benutzer'}
+              </Text>
+              <Text style={[dynamicStyles.modernUserRole, { 
+                color: '#00A855', 
+                fontSize: 12, 
+                fontWeight: '600' 
+              }]}>
+                📍 {activeTab === 'home' ? 'Command Center' : 
+                   activeTab === 'report' ? 'Incident Reports' : 
+                   activeTab === 'berichte' ? 'Case Files' : 
+                   activeTab === 'schichten' ? 'Shift Management' : 
+                   activeTab === 'team' ? 'Team Operations' : 
+                   activeTab === 'database' ? 'Police Database' : 'Profile Center'}
               </Text>
             </View>
           </View>
           
           <View style={dynamicStyles.modernHeaderActions}>
-            {/* SOS Button */}
+            {/* Emergency SOS Button */}
             <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
+              style={[dynamicStyles.modernHeaderButton, { 
+                backgroundColor: '#FF1744',
+                shadowColor: '#FF1744',
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.4,
+                shadowRadius: 8,
+                elevation: 6,
+              }]}
               onPress={() => setShowSOSModal(true)}
             >
-              <Ionicons name="warning" size={24} color="#FFFFFF" />
+              <Ionicons name="warning" size={20} color="#FFFFFF" />
             </TouchableOpacity>
             
-            {/* Theme Toggle */}
+            {/* Quick Actions Menu */}
             <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : colors.surface }]}
-              onPress={toggleTheme}
+              style={[dynamicStyles.modernHeaderButton, { 
+                backgroundColor: 'rgba(0, 168, 85, 0.2)',
+                borderWidth: 1,
+                borderColor: 'rgba(0, 168, 85, 0.4)',
+              }]}
+              onPress={() => {/* Quick Actions */}}
             >
-              <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
+              <Ionicons name="apps" size={20} color="#00A855" />
             </TouchableOpacity>
             
-            {/* Admin Settings - Nur für Admins */}
+            {/* Admin Dashboard - Nur für Admins */}
             {user?.role === 'admin' && (
               <TouchableOpacity 
-                style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.accent }]}
+                style={[dynamicStyles.modernHeaderButton, { 
+                  backgroundColor: '#0052FF',
+                  shadowColor: '#0052FF',
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.3,
+                  shadowRadius: 8,
+                  elevation: 4,
+                }]}
                 onPress={() => setShowAdminDashboardModal(true)}
               >
-                <Ionicons name="settings" size={22} color="#FFFFFF" />
+                <Ionicons name="shield-checkmark-outline" size={20} color="#FFFFFF" />
               </TouchableOpacity>
             )}
             
-            {/* Profil */}
+            {/* Profile Menu */}
             <TouchableOpacity 
               style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.secondary }]}
               onPress={() => setShowProfileModal(true)}
