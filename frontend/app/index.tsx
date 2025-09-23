@@ -16355,7 +16355,7 @@ Beispielinhalt:
                     bounces={true}
                     style={{ flex: 1 }}
                   >
-                    {availableUsers.map((user, index) => (
+                    {(availableUsers || []).map((user, index) => (
                       <TouchableOpacity
                         key={user.id}
                         onPress={() => {
