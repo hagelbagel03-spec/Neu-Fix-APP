@@ -5449,7 +5449,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       letterSpacing: 0.5,
     },
     tabLabelActive: {
-      color: '#FFFFFF',
+      color: '#00FF88', // Neon green für aktive Labels
       fontWeight: '800',
     },
 
