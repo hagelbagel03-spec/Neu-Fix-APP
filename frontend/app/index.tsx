@@ -396,9 +396,9 @@ const LoginScreen = ({ appConfig }) => {
       marginBottom: 12,
     },
     input: {
-      backgroundColor: 'rgba(255, 255, 255, 0.12)',
+      backgroundColor: 'rgba(255, 255, 255, 0.08)', // ULTRA-MODERNE TRANSPARENZ
       borderWidth: 2,
-      borderColor: 'rgba(255, 255, 255, 0.25)',
+      borderColor: 'rgba(0, 168, 85, 0.3)', // DUNKELGRÜN
       borderRadius: 16,
       paddingHorizontal: 24,
       paddingVertical: 18,
