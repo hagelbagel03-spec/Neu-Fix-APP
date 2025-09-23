@@ -1652,3 +1652,4 @@ const ShiftManagementComponent = ({ user, token, API_URL, colors, isDarkMode, is
 };
 
 export default ShiftManagementComponent;
+
