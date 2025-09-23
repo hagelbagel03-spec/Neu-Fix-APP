@@ -11144,7 +11144,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <Ionicons 
             name={activeTab === 'berichte' ? 'document-text' : 'document-text-outline'} 
             size={24} 
-            color={activeTab === 'berichte' ? '#FFFFFF' : colors.textMuted} 
+            color={activeTab === 'berichte' ? '#00FF88' : 'rgba(255, 255, 255, 0.6)'} 
           />
           <Text style={[dynamicStyles.tabLabel, activeTab === 'berichte' && dynamicStyles.tabLabelActive]}>
             Berichte
@@ -11159,7 +11159,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <Ionicons 
             name={activeTab === 'schichten' ? 'time' : 'time-outline'} 
             size={24} 
-            color={activeTab === 'schichten' ? '#FFFFFF' : colors.textMuted} 
+            color={activeTab === 'schichten' ? '#00FF88' : 'rgba(255, 255, 255, 0.6)'} 
           />
           <Text style={[dynamicStyles.tabLabel, activeTab === 'schichten' && dynamicStyles.tabLabelActive]}>
             Schichten
@@ -11173,7 +11173,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <Ionicons 
             name={activeTab === 'database' ? 'library' : 'library-outline'} 
             size={24} 
-            color={activeTab === 'database' ? '#FFFFFF' : colors.textMuted} 
+            color={activeTab === 'database' ? '#00FF88' : 'rgba(255, 255, 255, 0.6)'} 
           />
           <Text style={[dynamicStyles.tabLabel, activeTab === 'database' && dynamicStyles.tabLabelActive]}>
             Datenbank
@@ -11187,7 +11187,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <Ionicons 
             name={activeTab === 'team' ? 'people' : 'people-outline'} 
             size={24} 
-            color={activeTab === 'team' ? '#FFFFFF' : colors.textMuted} 
+            color={activeTab === 'team' ? '#00FF88' : 'rgba(255, 255, 255, 0.6)'} 
           />
           <Text style={[dynamicStyles.tabLabel, activeTab === 'team' && dynamicStyles.tabLabelActive]}>
             Team
