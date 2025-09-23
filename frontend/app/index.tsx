@@ -2568,8 +2568,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         const users = await response.json();
         console.log('🔍 Raw users data:', users);
         
-        // Zeige Benutzerdaten direkt an - ohne zusätzliche API-Calls
-        const enhancedUsers = users.map((user) => {
+        // KRITISCHER FIX: Null-Check für users Array
+        const enhancedUsers = (users || []).map((user) => {
           return {
             ...user,
             teamName: user.patrol_team || 'Nicht zugewiesen',
