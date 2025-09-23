@@ -34,94 +34,64 @@ const { width, height } = Dimensions.get('window');
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || "http://212.227.57.238:8001";
 
 // 🎨 ULTRA-MODERN DESIGN SYSTEM - Das wird dir Angst machen!
-const DESIGN_SYSTEM = {
+const DS = {
   colors: {
-    // Futuristic Police Theme
-    primary: '#0052FF', // Electric Blue
-    primaryGradient: ['#0052FF', '#00BFFF', '#7C3AED'],
-    secondary: '#FF1744', // Danger Red
-    accent: '#00FF88', // Neon Green
+    // 🚀 FUTURISTIC POLICE THEME
+    primary: '#0052FF',        // Electric Blue
+    primaryDark: '#0040CC',    // Darker Electric Blue
+    secondary: '#FF1744',      // Danger Red
+    accent: '#00FF88',         // Neon Green
+    accentDark: '#00CC6A',     // Darker Neon Green
     success: '#00FF88',
     warning: '#FFD700',
     error: '#FF1744',
     
-    // Glass & Dark Theme
-    dark: {
-      background: '#000000',
-      surface: 'rgba(15, 23, 42, 0.95)',
-      glass: 'rgba(255, 255, 255, 0.1)',
+    // 🌙 ULTRA-DARK THEME
+    bg: {
+      primary: '#000000',           // Pure Black
+      secondary: '#0A0A0F',         // Near Black
+      card: '#1A1A2E',            // Dark Purple
+      glass: 'rgba(26, 26, 46, 0.85)',
+      glassLight: 'rgba(255, 255, 255, 0.05)',
+      glassMedium: 'rgba(255, 255, 255, 0.1)',
       glassStrong: 'rgba(255, 255, 255, 0.15)',
-      text: '#FFFFFF',
-      textSecondary: 'rgba(255, 255, 255, 0.8)',
-      textMuted: 'rgba(255, 255, 255, 0.6)',
-      border: 'rgba(255, 255, 255, 0.2)',
-      shadow: 'rgba(0, 82, 255, 0.3)',
     },
     
-    light: {
-      background: '#F8FAFC',
-      surface: '#FFFFFF',
-      glass: 'rgba(255, 255, 255, 0.9)',
-      glassStrong: 'rgba(255, 255, 255, 0.95)',
-      text: '#0F172A',
-      textSecondary: '#475569',
-      textMuted: '#64748B',
-      border: 'rgba(0, 0, 0, 0.1)',
-      shadow: 'rgba(0, 82, 255, 0.15)',
+    text: {
+      primary: '#FFFFFF',
+      secondary: 'rgba(255, 255, 255, 0.8)',
+      muted: 'rgba(255, 255, 255, 0.6)',
+      accent: '#00FF88',
+    },
+    
+    border: {
+      primary: 'rgba(255, 255, 255, 0.1)',
+      accent: 'rgba(0, 255, 136, 0.3)',
+      glow: 'rgba(0, 255, 136, 0.5)',
     }
   },
   
-  // Modern Spacing System
-  spacing: {
-    xs: 4,
-    sm: 8,
-    md: 16,
-    lg: 24,
-    xl: 32,
-    xxl: 48,
+  // 📏 SPACING SYSTEM
+  space: {
+    xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48, xxxl: 64
   },
   
-  // Typography Scale
-  fonts: {
-    title: {
-      fontSize: 32,
-      fontWeight: '900',
-      letterSpacing: -1,
-    },
-    heading: {
-      fontSize: 24,
-      fontWeight: '700',
-      letterSpacing: -0.5,
-    },
-    subheading: {
-      fontSize: 18,
-      fontWeight: '600',
-    },
-    body: {
-      fontSize: 16,
-      fontWeight: '500',
-    },
-    caption: {
-      fontSize: 14,
-      fontWeight: '400',
-    },
-    small: {
-      fontSize: 12,
-      fontWeight: '500',
-    }
+  // 📱 TYPOGRAPHY
+  text: {
+    hero: { fontSize: 36, fontWeight: '900', letterSpacing: -1.5 },
+    title: { fontSize: 28, fontWeight: '800', letterSpacing: -1 },
+    heading: { fontSize: 22, fontWeight: '700', letterSpacing: -0.5 },
+    subheading: { fontSize: 18, fontWeight: '600' },
+    body: { fontSize: 16, fontWeight: '500' },
+    caption: { fontSize: 14, fontWeight: '400' },
+    small: { fontSize: 12, fontWeight: '500' },
   },
   
-  // Border Radius System
-  radius: {
-    sm: 8,
-    md: 12,
-    lg: 16,
-    xl: 24,
-    full: 9999,
-  },
+  // 🎯 RADIUS
+  radius: { sm: 8, md: 12, lg: 16, xl: 20, xxl: 28, full: 9999 },
   
-  // Shadow System
-  shadows: {
+  // ✨ SHADOWS & GLOWS
+  shadow: {
     sm: {
       shadowColor: '#0052FF',
       shadowOffset: { width: 0, height: 2 },
@@ -132,23 +102,30 @@ const DESIGN_SYSTEM = {
     md: {
       shadowColor: '#0052FF',
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.15,
+      shadowOpacity: 0.2,
       shadowRadius: 8,
       elevation: 4,
     },
     lg: {
       shadowColor: '#0052FF',
       shadowOffset: { width: 0, height: 8 },
-      shadowOpacity: 0.2,
-      shadowRadius: 16,
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 8,
     },
     glow: {
       shadowColor: '#00FF88',
       shadowOffset: { width: 0, height: 0 },
-      shadowOpacity: 0.5,
+      shadowOpacity: 0.8,
       shadowRadius: 20,
-      elevation: 10,
+      elevation: 15,
+    },
+    danger: {
+      shadowColor: '#FF1744',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.6,
+      shadowRadius: 16,
+      elevation: 12,
     }
   }
 };
@@ -156,45 +133,24 @@ const DESIGN_SYSTEM = {
 // 🌟 ULTRA-MODERN COMPONENTS
 
 // Glass Card Component
-const GlassCard = ({ children, style, intensity = 'medium', gradient = false, ...props }) => {
-  const getIntensity = () => {
+const GlassCard = ({ children, style, intensity = 'medium', glow = false, ...props }) => {
+  const getBackground = () => {
     switch(intensity) {
-      case 'light': return 'rgba(255, 255, 255, 0.05)';
-      case 'medium': return 'rgba(255, 255, 255, 0.1)';
-      case 'strong': return 'rgba(255, 255, 255, 0.15)';
-      default: return 'rgba(255, 255, 255, 0.1)';
+      case 'light': return DS.colors.bg.glassLight;
+      case 'strong': return DS.colors.bg.glassStrong;
+      default: return DS.colors.bg.glassMedium;
     }
   };
-
-  if (gradient) {
-    return (
-      <LinearGradient
-        colors={['rgba(255, 255, 255, 0.15)', 'rgba(255, 255, 255, 0.05)']}
-        style={[
-          {
-            borderRadius: DESIGN_SYSTEM.radius.lg,
-            borderWidth: 1,
-            borderColor: 'rgba(255, 255, 255, 0.2)',
-            ...DESIGN_SYSTEM.shadows.md,
-          },
-          style
-        ]}
-        {...props}
-      >
-        {children}
-      </LinearGradient>
-    );
-  }
 
   return (
     <View
       style={[
         {
-          backgroundColor: getIntensity(),
-          borderRadius: DESIGN_SYSTEM.radius.lg,
+          backgroundColor: getBackground(),
+          borderRadius: DS.radius.lg,
           borderWidth: 1,
-          borderColor: 'rgba(255, 255, 255, 0.2)',
-          ...DESIGN_SYSTEM.shadows.md,
+          borderColor: glow ? DS.colors.border.glow : DS.colors.border.accent,
+          ...(glow ? DS.shadow.glow : DS.shadow.md),
         },
         style
       ]}
@@ -205,21 +161,42 @@ const GlassCard = ({ children, style, intensity = 'medium', gradient = false, ..
   );
 };
 
-// Modern Button Component
-const ModernButton = ({ 
+// Modern Button with Animations
+const FutureButton = ({ 
   title, 
   onPress, 
   variant = 'primary', 
-  size = 'medium',
+  size = 'md',
   icon,
   loading = false,
   disabled = false,
-  gradient = true,
   glow = false,
   style,
   ...props 
 }) => {
   const [scaleAnim] = useState(new Animated.Value(1));
+  const [glowAnim] = useState(new Animated.Value(0));
+
+  useEffect(() => {
+    if (glow) {
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(glowAnim, {
+            toValue: 1,
+            duration: 2000,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: false,
+          }),
+          Animated.timing(glowAnim, {
+            toValue: 0,
+            duration: 2000,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: false,
+          }),
+        ])
+      ).start();
+    }
+  }, [glow]);
 
   const handlePressIn = () => {
     Animated.spring(scaleAnim, {
@@ -237,63 +214,67 @@ const ModernButton = ({
 
   const getButtonStyle = () => {
     const base = {
-      borderRadius: DESIGN_SYSTEM.radius.lg,
+      borderRadius: DS.radius.lg,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      ...(glow ? DESIGN_SYSTEM.shadows.glow : DESIGN_SYSTEM.shadows.md),
+      borderWidth: 1,
     };
 
-    switch(size) {
-      case 'small':
-        return { ...base, paddingHorizontal: 16, paddingVertical: 8, minHeight: 36 };
-      case 'large':
-        return { ...base, paddingHorizontal: 32, paddingVertical: 20, minHeight: 56 };
-      default:
-        return { ...base, paddingHorizontal: 24, paddingVertical: 16, minHeight: 48 };
-    }
-  };
+    const sizes = {
+      sm: { paddingHorizontal: 16, paddingVertical: 8, minHeight: 36 },
+      md: { paddingHorizontal: 24, paddingVertical: 16, minHeight: 48 },
+      lg: { paddingHorizontal: 32, paddingVertical: 20, minHeight: 56 },
+    };
 
-  const getTextStyle = () => {
-    switch(variant) {
-      case 'secondary':
-        return { color: DESIGN_SYSTEM.colors.primary, fontWeight: '600' };
-      case 'danger':
-        return { color: '#FFFFFF', fontWeight: '700' };
-      default:
-        return { color: '#FFFFFF', fontWeight: '700' };
-    }
+    return { ...base, ...sizes[size] };
   };
 
   const getColors = () => {
-    if (disabled) return ['rgba(255, 255, 255, 0.3)', 'rgba(255, 255, 255, 0.1)'];
-    
-    switch(variant) {
-      case 'secondary':
-        return ['rgba(255, 255, 255, 0.15)', 'rgba(255, 255, 255, 0.05)'];
-      case 'danger':
-        return ['#FF1744', '#D32F2F'];
-      case 'success':
-        return ['#00FF88', '#00E676'];
-      case 'warning':
-        return ['#FFD700', '#FFC107'];
-      default:
-        return gradient ? DESIGN_SYSTEM.colors.primaryGradient : [DESIGN_SYSTEM.colors.primary, DESIGN_SYSTEM.colors.primary];
+    if (disabled) {
+      return {
+        bg: DS.colors.bg.glassMedium,
+        border: DS.colors.border.primary,
+        text: DS.colors.text.muted,
+        shadow: null,
+      };
     }
+    
+    const variants = {
+      primary: {
+        bg: DS.colors.primary,
+        border: DS.colors.primary,
+        text: '#FFFFFF',
+        shadow: DS.shadow.md,
+      },
+      secondary: {
+        bg: DS.colors.bg.glassMedium,
+        border: DS.colors.border.accent,
+        text: DS.colors.accent,
+        shadow: DS.shadow.sm,
+      },
+      danger: {
+        bg: DS.colors.error,
+        border: DS.colors.error,
+        text: '#FFFFFF',
+        shadow: glow ? DS.shadow.danger : DS.shadow.md,
+      },
+      success: {
+        bg: DS.colors.success,
+        border: DS.colors.success,
+        text: '#000000',
+        shadow: glow ? DS.shadow.glow : DS.shadow.md,
+      },
+    };
+
+    return variants[variant] || variants.primary;
   };
 
-  const ButtonContent = () => (
-    <>
-      {icon && !loading && (
-        <Ionicons name={icon} size={20} color={getTextStyle().color} style={{ marginRight: 8 }} />
-      )}
-      {loading ? (
-        <ActivityIndicator color={getTextStyle().color} size="small" />
-      ) : (
-        <Text style={[DESIGN_SYSTEM.fonts.body, getTextStyle()]}>{title}</Text>
-      )}
-    </>
-  );
+  const colors = getColors();
+  const glowOpacity = glowAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.3, 1],
+  });
 
   return (
     <Animated.View style={[{ transform: [{ scale: scaleAnim }] }, style]}>
@@ -302,24 +283,36 @@ const ModernButton = ({
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         disabled={disabled || loading}
-        activeOpacity={0.9}
+        activeOpacity={0.8}
         {...props}
       >
-        <LinearGradient
-          colors={getColors()}
-          style={getButtonStyle()}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
+        <Animated.View
+          style={[
+            getButtonStyle(),
+            {
+              backgroundColor: colors.bg,
+              borderColor: colors.border,
+              opacity: glow ? glowOpacity : 1,
+              ...colors.shadow,
+            }
+          ]}
         >
-          <ButtonContent />
-        </LinearGradient>
+          {icon && !loading && (
+            <Ionicons name={icon} size={20} color={colors.text} style={{ marginRight: 8 }} />
+          )}
+          {loading ? (
+            <ActivityIndicator color={colors.text} size="small" />
+          ) : (
+            <Text style={[DS.text.body, { color: colors.text, fontWeight: '600' }]}>{title}</Text>
+          )}
+        </Animated.View>
       </TouchableOpacity>
     </Animated.View>
   );
 };
 
-// Modern Input Component
-const ModernInput = ({ 
+// Modern Input with Focus Animations
+const FutureInput = ({ 
   placeholder, 
   value, 
   onChangeText, 
@@ -331,33 +324,52 @@ const ModernInput = ({
 }) => {
   const [isFocused, setIsFocused] = useState(false);
   const [borderAnim] = useState(new Animated.Value(0));
+  const [glowAnim] = useState(new Animated.Value(0));
 
   useEffect(() => {
-    Animated.timing(borderAnim, {
-      toValue: isFocused ? 1 : 0,
-      duration: 200,
-      useNativeDriver: false,
-    }).start();
+    Animated.parallel([
+      Animated.timing(borderAnim, {
+        toValue: isFocused ? 1 : 0,
+        duration: 300,
+        easing: Easing.out(Easing.ease),
+        useNativeDriver: false,
+      }),
+      Animated.timing(glowAnim, {
+        toValue: isFocused ? 1 : 0,
+        duration: 300,
+        easing: Easing.out(Easing.ease),
+        useNativeDriver: false,
+      }),
+    ]).start();
   }, [isFocused]);
 
   const borderColor = borderAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: ['rgba(255, 255, 255, 0.2)', DESIGN_SYSTEM.colors.accent],
+    outputRange: [DS.colors.border.primary, DS.colors.accent],
+  });
+
+  const shadowOpacity = glowAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.1, 0.4],
   });
 
   return (
     <Animated.View
       style={[
         {
-          backgroundColor: 'rgba(255, 255, 255, 0.1)',
-          borderRadius: DESIGN_SYSTEM.radius.lg,
+          backgroundColor: DS.colors.bg.glassMedium,
+          borderRadius: DS.radius.lg,
           borderWidth: 2,
           borderColor: borderColor,
           flexDirection: 'row',
           alignItems: 'center',
           paddingHorizontal: 20,
           paddingVertical: 16,
-          ...DESIGN_SYSTEM.shadows.sm,
+          shadowColor: DS.colors.accent,
+          shadowOffset: { width: 0, height: 0 },
+          shadowOpacity: shadowOpacity,
+          shadowRadius: 8,
+          elevation: isFocused ? 8 : 2,
         },
         style
       ]}
@@ -366,13 +378,13 @@ const ModernInput = ({
         <Ionicons 
           name={icon} 
           size={20} 
-          color={isFocused ? DESIGN_SYSTEM.colors.accent : 'rgba(255, 255, 255, 0.6)'} 
+          color={isFocused ? DS.colors.accent : DS.colors.text.muted} 
           style={{ marginRight: 12 }} 
         />
       )}
       <TextInput
         placeholder={placeholder}
-        placeholderTextColor="rgba(255, 255, 255, 0.5)"
+        placeholderTextColor={DS.colors.text.muted}
         value={value}
         onChangeText={onChangeText}
         onFocus={() => setIsFocused(true)}
@@ -380,10 +392,10 @@ const ModernInput = ({
         secureTextEntry={secureTextEntry}
         keyboardType={keyboardType}
         style={[
-          DESIGN_SYSTEM.fonts.body,
+          DS.text.body,
           {
             flex: 1,
-            color: '#FFFFFF',
+            color: DS.colors.text.primary,
           }
         ]}
         {...props}
@@ -392,18 +404,29 @@ const ModernInput = ({
   );
 };
 
-// Stats Card Component
-const StatsCard = ({ title, value, icon, color, trend }) => {
+// Animated Stats Card
+const StatsCard = ({ title, value, icon, color, trend, delay = 0 }) => {
   const [animation] = useState(new Animated.Value(0));
+  const [countAnim] = useState(new Animated.Value(0));
 
   useEffect(() => {
-    Animated.spring(animation, {
-      toValue: 1,
-      tension: 50,
-      friction: 7,
-      useNativeDriver: true,
-    }).start();
-  }, []);
+    setTimeout(() => {
+      Animated.parallel([
+        Animated.spring(animation, {
+          toValue: 1,
+          tension: 50,
+          friction: 7,
+          useNativeDriver: true,
+        }),
+        Animated.timing(countAnim, {
+          toValue: value,
+          duration: 1500,
+          easing: Easing.out(Easing.ease),
+          useNativeDriver: false,
+        }),
+      ]).start();
+    }, delay);
+  }, [value]);
 
   return (
     <Animated.View
@@ -415,44 +438,66 @@ const StatsCard = ({ title, value, icon, color, trend }) => {
               outputRange: [0.8, 1],
             }),
           },
+          {
+            translateY: animation.interpolate({
+              inputRange: [0, 1],
+              outputRange: [30, 0],
+            }),
+          },
         ],
         opacity: animation,
       }}
     >
-      <GlassCard intensity="strong" style={{ padding: 20, margin: 8, flex: 1 }}>
+      <GlassCard 
+        intensity="strong" 
+        style={{ 
+          padding: DS.space.lg, 
+          margin: DS.space.sm, 
+          flex: 1,
+        }}
+      >
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <View style={{ flex: 1 }}>
-            <Text style={[DESIGN_SYSTEM.fonts.caption, { color: 'rgba(255, 255, 255, 0.7)', marginBottom: 4 }]}>
+            <Text style={[DS.text.caption, { color: DS.colors.text.muted, marginBottom: 4 }]}>
               {title}
             </Text>
-            <Text style={[DESIGN_SYSTEM.fonts.heading, { color: color || DESIGN_SYSTEM.colors.accent }]}>
-              {value}
-            </Text>
-            {trend && (
-              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
+            <Animated.Text style={[
+              DS.text.hero, 
+              { 
+                color: color || DS.colors.accent,
+                fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto',
+              }
+            ]}>
+              {Math.round(countAnim._value) || value}
+            </Animated.Text>
+            {trend !== undefined && (
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
                 <Ionicons 
-                  name={trend > 0 ? 'trending-up' : 'trending-down'} 
+                  name={trend > 0 ? 'trending-up' : trend < 0 ? 'trending-down' : 'remove'} 
                   size={16} 
-                  color={trend > 0 ? DESIGN_SYSTEM.colors.success : DESIGN_SYSTEM.colors.error} 
+                  color={trend > 0 ? DS.colors.success : trend < 0 ? DS.colors.error : DS.colors.text.muted} 
                 />
                 <Text style={[
-                  DESIGN_SYSTEM.fonts.small,
+                  DS.text.small,
                   { 
-                    color: trend > 0 ? DESIGN_SYSTEM.colors.success : DESIGN_SYSTEM.colors.error,
-                    marginLeft: 4 
+                    color: trend > 0 ? DS.colors.success : trend < 0 ? DS.colors.error : DS.colors.text.muted,
+                    marginLeft: 4,
+                    fontWeight: '600',
                   }
                 ]}>
-                  {Math.abs(trend)}%
+                  {trend !== 0 ? `${Math.abs(trend)}%` : '0%'}
                 </Text>
               </View>
             )}
           </View>
           <View style={{
-            backgroundColor: `${color}20`,
-            padding: 12,
-            borderRadius: DESIGN_SYSTEM.radius.md,
+            backgroundColor: `${color}15`,
+            padding: 16,
+            borderRadius: DS.radius.lg,
+            borderWidth: 1,
+            borderColor: `${color}30`,
           }}>
-            <Ionicons name={icon} size={24} color={color} />
+            <Ionicons name={icon} size={28} color={color} />
           </View>
         </View>
       </GlassCard>
@@ -472,7 +517,7 @@ const useTheme = () => {
 };
 
 const ThemeProvider = ({ children }) => {
-  const [isDarkMode, setIsDarkMode] = useState(true); // Default to dark for modern look
+  const [isDarkMode, setIsDarkMode] = useState(true);
 
   const toggleTheme = async () => {
     const newMode = !isDarkMode;
@@ -484,17 +529,8 @@ const ThemeProvider = ({ children }) => {
     }
   };
 
-  const colors = isDarkMode ? DESIGN_SYSTEM.colors.dark : DESIGN_SYSTEM.colors.light;
-
-  const theme = {
-    isDarkMode,
-    toggleTheme,
-    colors,
-    ...DESIGN_SYSTEM
-  };
-
   return (
-    <ThemeContext.Provider value={theme}>
+    <ThemeContext.Provider value={{ isDarkMode, toggleTheme, colors: DS.colors }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -581,7 +617,7 @@ const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('❌ Auto-Login Fehler:', error);
     } finally {
-      await new Promise(resolve => setTimeout(resolve, 1500)); // Longer splash for better UX
+      await new Promise(resolve => setTimeout(resolve, 2000)); // Longer splash for effect
       setLoading(false);
     }
   };
@@ -627,42 +663,62 @@ const AuthProvider = ({ children }) => {
 // 🚀 ULTRA-MODERN LOGIN SCREEN
 const UltraModernLoginScreen = () => {
   const { login } = useAuth();
-  const { colors } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   
   // Animations
   const [fadeAnim] = useState(new Animated.Value(0));
-  const [slideAnim] = useState(new Animated.Value(50));
-  const [logoScale] = useState(new Animated.Value(0.8));
+  const [slideAnim] = useState(new Animated.Value(100));
+  const [logoScale] = useState(new Animated.Value(0.5));
+  const [particleAnims] = useState([...Array(20)].map(() => new Animated.Value(0)));
 
   useEffect(() => {
     // Entrance animations
-    Animated.parallel([
+    Animated.stagger(100, [
       Animated.timing(fadeAnim, {
         toValue: 1,
-        duration: 1000,
+        duration: 1200,
         useNativeDriver: true,
       }),
       Animated.timing(slideAnim, {
         toValue: 0,
-        duration: 800,
-        easing: Easing.out(Easing.back(1.1)),
+        duration: 1000,
+        easing: Easing.out(Easing.back(1.2)),
         useNativeDriver: true,
       }),
       Animated.spring(logoScale, {
         toValue: 1,
-        tension: 50,
-        friction: 7,
+        tension: 30,
+        friction: 8,
         useNativeDriver: true,
       }),
     ]).start();
+
+    // Floating particles animation
+    particleAnims.forEach((anim, index) => {
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(anim, {
+            toValue: 1,
+            duration: 3000 + Math.random() * 2000,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: true,
+          }),
+          Animated.timing(anim, {
+            toValue: 0,
+            duration: 3000 + Math.random() * 2000,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: true,
+          }),
+        ])
+      ).start();
+    });
   }, []);
 
   const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert('Fehler', 'Bitte E-Mail und Passwort eingeben');
+      Alert.alert('⚠️ Fehler', 'Bitte E-Mail und Passwort eingeben');
       return;
     }
 
@@ -673,147 +729,232 @@ const UltraModernLoginScreen = () => {
       setLoading(false);
 
       if (!result.success) {
-        Alert.alert('Anmeldung fehlgeschlagen', result.error);
+        Alert.alert('❌ Anmeldung fehlgeschlagen', result.error);
       }
     } catch (error) {
       setLoading(false);
-      Alert.alert('Verbindungsfehler', 'Login fehlgeschlagen. Bitte prüfen Sie Ihre Internetverbindung.');
+      Alert.alert('❌ Verbindungsfehler', 'Login fehlgeschlagen. Bitte prüfen Sie Ihre Internetverbindung.');
     }
   };
 
+  // Render floating particles
+  const renderParticles = () => {
+    return particleAnims.map((anim, index) => {
+      const translateY = anim.interpolate({
+        inputRange: [0, 1],
+        outputRange: [height, -100],
+      });
+      
+      const opacity = anim.interpolate({
+        inputRange: [0, 0.1, 0.9, 1],
+        outputRange: [0, 1, 1, 0],
+      });
+
+      return (
+        <Animated.View
+          key={index}
+          style={{
+            position: 'absolute',
+            left: Math.random() * width,
+            width: 4,
+            height: 4,
+            backgroundColor: DS.colors.accent,
+            borderRadius: 2,
+            opacity,
+            transform: [{ translateY }],
+          }}
+        />
+      );
+    });
+  };
+
   return (
-    <ImageBackground
-      source={{ uri: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIxMDAwIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZGVmcz4KPGV4dCBpZD0iYmdHcmFkaWVudCIgeDI9IjEiIHkyPSIxIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+CjxzdG9wIHN0b3AtY29sb3I9IiMwMDAwMDAiLz4KPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzAwMTIzNCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDA2MUEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2JnR3JhZGllbnQpIi8+Cjwvc3ZnPgo=' }}
-      style={{ flex: 1 }}
-      resizeMode="cover"
-    >
-      <LinearGradient
-        colors={['rgba(0, 82, 255, 0.1)', 'rgba(0, 0, 0, 0.8)', 'rgba(0, 0, 0, 0.9)']}
-        style={{ flex: 1 }}
-      >
-        <SafeAreaView style={{ flex: 1 }}>
-          <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-          
-          <KeyboardAvoidingView 
-            style={{ flex: 1, padding: 32 }}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    <View style={{ flex: 1, backgroundColor: DS.colors.bg.primary }}>
+      {/* Animated Background */}
+      <View style={StyleSheet.absoluteFillObject}>
+        {/* Gradient Background Effect with Colors */}
+        <View style={{
+          position: 'absolute',
+          top: -200,
+          left: -100,
+          width: 400,
+          height: 400,
+          backgroundColor: DS.colors.primary,
+          opacity: 0.05,
+          borderRadius: 200,
+        }} />
+        <View style={{
+          position: 'absolute',
+          bottom: -150,
+          right: -100,
+          width: 300,
+          height: 300,
+          backgroundColor: DS.colors.accent,
+          opacity: 0.03,
+          borderRadius: 150,
+        }} />
+        
+        {/* Floating Particles */}
+        {renderParticles()}
+      </View>
+
+      <SafeAreaView style={{ flex: 1 }}>
+        <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+        
+        <KeyboardAvoidingView 
+          style={{ flex: 1, padding: DS.space.xl }}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+          <Animated.View
+            style={{
+              flex: 1,
+              justifyContent: 'center',
+              opacity: fadeAnim,
+              transform: [{ translateY: slideAnim }],
+            }}
           >
-            <Animated.View
-              style={{
-                flex: 1,
-                justifyContent: 'center',
-                opacity: fadeAnim,
-                transform: [{ translateY: slideAnim }],
-              }}
-            >
-              {/* Header */}
-              <View style={{ alignItems: 'center', marginBottom: 64 }}>
-                <Animated.View
-                  style={{
-                    transform: [{ scale: logoScale }],
-                    marginBottom: 32,
+            {/* Header */}
+            <View style={{ alignItems: 'center', marginBottom: DS.space.xxxl }}>
+              <Animated.View
+                style={{
+                  transform: [{ scale: logoScale }],
+                  marginBottom: DS.space.xl,
+                }}
+              >
+                <GlassCard 
+                  intensity="strong" 
+                  glow
+                  style={{ 
+                    padding: DS.space.xl, 
+                    borderRadius: DS.radius.full,
+                    alignItems: 'center',
+                    justifyContent: 'center',
                   }}
                 >
-                  <GlassCard 
-                    intensity="strong" 
-                    style={{ 
-                      padding: 24, 
-                      borderRadius: DESIGN_SYSTEM.radius.full,
-                      ...DESIGN_SYSTEM.shadows.glow,
-                    }}
-                  >
-                    <Ionicons name="shield-checkmark" size={64} color={DESIGN_SYSTEM.colors.accent} />
-                  </GlassCard>
-                </Animated.View>
-                
-                <Text style={[
-                  DESIGN_SYSTEM.fonts.title,
-                  { 
-                    color: '#FFFFFF',
-                    textAlign: 'center',
-                    marginBottom: 8,
-                  }
-                ]}>
-                  STADTWACHE
-                </Text>
-                
-                <Text style={[
-                  DESIGN_SYSTEM.fonts.body,
-                  { 
-                    color: 'rgba(255, 255, 255, 0.8)',
-                    textAlign: 'center',
-                  }
-                ]}>
-                  Polizei Management System
-                </Text>
-              </View>
-
-              {/* Form */}
-              <View style={{ marginBottom: 48 }}>
-                <ModernInput
-                  placeholder="E-Mail Adresse"
-                  value={email}
-                  onChangeText={setEmail}
-                  icon="mail"
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  style={{ marginBottom: 20 }}
-                />
-
-                <ModernInput
-                  placeholder="Passwort"
-                  value={password}
-                  onChangeText={setPassword}
-                  icon="lock-closed"
-                  secureTextEntry
-                  style={{ marginBottom: 32 }}
-                />
-
-                <ModernButton
-                  title={loading ? "Anmelden..." : "Anmelden"}
-                  onPress={handleLogin}
-                  icon={loading ? undefined : "log-in"}
-                  loading={loading}
-                  disabled={!email.trim() || !password.trim() || loading}
-                  size="large"
-                  glow
-                />
-              </View>
-
-              {/* Footer */}
-              <View style={{ alignItems: 'center' }}>
-                <GlassCard intensity="light" style={{ paddingVertical: 12, paddingHorizontal: 20 }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: 4,
-                      backgroundColor: DESIGN_SYSTEM.colors.success,
-                      marginRight: 8,
-                    }} />
-                    <Text style={[
-                      DESIGN_SYSTEM.fonts.caption,
-                      { color: 'rgba(255, 255, 255, 0.9)' }
-                    ]}>
-                      Sichere Verbindung
-                    </Text>
-                  </View>
+                  <Ionicons name="shield-checkmark" size={72} color={DS.colors.accent} />
                 </GlassCard>
+              </Animated.View>
+              
+              <Text style={[
+                DS.text.hero,
+                { 
+                  color: DS.colors.text.primary,
+                  textAlign: 'center',
+                  marginBottom: DS.space.sm,
+                  textShadowColor: DS.colors.accent,
+                  textShadowOffset: { width: 0, height: 0 },
+                  textShadowRadius: 10,
+                }
+              ]}>
+                STADTWACHE
+              </Text>
+              
+              <Text style={[
+                DS.text.subheading,
+                { 
+                  color: DS.colors.text.secondary,
+                  textAlign: 'center',
+                  letterSpacing: 2,
+                }
+              ]}>
+                POLICE COMMAND CENTER
+              </Text>
+
+              <View style={{
+                marginTop: DS.space.md,
+                paddingVertical: DS.space.sm,
+                paddingHorizontal: DS.space.lg,
+                backgroundColor: DS.colors.bg.glassMedium,
+                borderRadius: DS.radius.full,
+                borderWidth: 1,
+                borderColor: DS.colors.border.accent,
+              }}>
+                <Text style={[DS.text.small, { color: DS.colors.accent, fontWeight: '600' }]}>
+                  SYSTEM OPERATIONAL
+                </Text>
               </View>
-            </Animated.View>
-          </KeyboardAvoidingView>
-        </SafeAreaView>
-      </LinearGradient>
-    </ImageBackground>
+            </View>
+
+            {/* Form */}
+            <View style={{ marginBottom: DS.space.xxl }}>
+              <FutureInput
+                placeholder="Benutzer-ID oder E-Mail"
+                value={email}
+                onChangeText={setEmail}
+                icon="person"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                style={{ marginBottom: DS.space.lg }}
+              />
+
+              <FutureInput
+                placeholder="Sicherheitscode"
+                value={password}
+                onChangeText={setPassword}
+                icon="lock-closed"
+                secureTextEntry
+                style={{ marginBottom: DS.space.xl }}
+              />
+
+              <FutureButton
+                title={loading ? "AUTHENTIFIZIERUNG..." : "SYSTEM ZUGANG"}
+                onPress={handleLogin}
+                icon={loading ? undefined : "arrow-forward"}
+                loading={loading}
+                disabled={!email.trim() || !password.trim() || loading}
+                size="lg"
+                glow={!loading}
+                variant={loading ? "secondary" : "success"}
+              />
+            </View>
+
+            {/* Footer */}
+            <View style={{ alignItems: 'center' }}>
+              <GlassCard 
+                intensity="light" 
+                style={{ 
+                  paddingVertical: DS.space.md, 
+                  paddingHorizontal: DS.space.lg,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                }}
+              >
+                <View style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: 4,
+                  backgroundColor: DS.colors.success,
+                  marginRight: DS.space.sm,
+                }}>
+                  <Animated.View
+                    style={{
+                      ...StyleSheet.absoluteFillObject,
+                      backgroundColor: DS.colors.success,
+                      borderRadius: 4,
+                      opacity: fadeAnim,
+                    }}
+                  />
+                </View>
+                <Text style={[
+                  DS.text.caption,
+                  { color: DS.colors.text.secondary, fontWeight: '600' }
+                ]}>
+                  SECURE CONNECTION ESTABLISHED
+                </Text>
+              </GlassCard>
+            </View>
+          </Animated.View>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </View>
   );
 };
 
 // 🚀 ULTRA-MODERN MAIN APP
 const UltraModernMainApp = () => {
-  const { user, logout } = useAuth();
-  const { colors } = useTheme();
+  const { user, logout, token } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [stats, setStats] = useState({ incidents: 0, officers: 0, messages: 0 });
+  const [stats, setStats] = useState({ incidents: 0, officers: 0, messages: 0, alerts: 0 });
   const [recentIncidents, setRecentIncidents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -822,20 +963,42 @@ const UltraModernMainApp = () => {
   const loadData = async () => {
     setLoading(true);
     try {
-      const config = { headers: { Authorization: `Bearer ${user.token}` } };
+      const config = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
       
       // Load incidents
-      const incidentsResponse = await axios.get(`${API_URL}/api/incidents`, config);
-      setRecentIncidents(incidentsResponse.data);
+      try {
+        const incidentsResponse = await axios.get(`${API_URL}/api/incidents`, config);
+        setRecentIncidents(incidentsResponse.data || []);
+        console.log('✅ Incidents loaded:', incidentsResponse.data?.length || 0);
+      } catch (error) {
+        console.error('❌ Error loading incidents:', error);
+        setRecentIncidents([]);
+      }
       
       // Load stats
       if (user?.role === 'admin') {
-        const statsResponse = await axios.get(`${API_URL}/api/admin/stats`, config);
-        setStats({
-          incidents: statsResponse.data.total_incidents,
-          officers: statsResponse.data.total_users,
-          messages: statsResponse.data.total_messages
-        });
+        try {
+          const statsResponse = await axios.get(`${API_URL}/api/admin/stats`, config);
+          setStats({
+            incidents: statsResponse.data.total_incidents || 0,
+            officers: statsResponse.data.total_users || 0,
+            messages: statsResponse.data.total_messages || 0,
+            alerts: 3, // Mock active alerts
+          });
+          console.log('✅ Admin stats loaded:', statsResponse.data);
+        } catch (error) {
+          console.error('❌ Error loading admin stats:', error);
+          setStats({ incidents: 0, officers: 0, messages: 0, alerts: 0 });
+        }
+      } else {
+        // For non-admin users, set stats based on incidents
+        setStats(prev => ({
+          ...prev,
+          incidents: recentIncidents.length,
+          officers: 12, // Mock data
+          messages: 5,
+          alerts: 1,
+        }));
       }
     } catch (error) {
       console.error('❌ Error loading data:', error);
@@ -856,17 +1019,17 @@ const UltraModernMainApp = () => {
 
   // Tab Navigation
   const tabs = [
-    { id: 'dashboard', icon: 'speedometer', label: 'Dashboard' },
-    { id: 'incidents', icon: 'warning', label: 'Vorfälle' },
-    { id: 'team', icon: 'people', label: 'Team' },
-    { id: 'reports', icon: 'document-text', label: 'Berichte' },
-    { id: 'profile', icon: 'person', label: 'Profil' },
+    { id: 'dashboard', icon: 'speedometer', label: 'Command' },
+    { id: 'incidents', icon: 'warning', label: 'Incidents' },
+    { id: 'team', icon: 'people', label: 'Officers' },
+    { id: 'reports', icon: 'document-text', label: 'Reports' },
+    { id: 'profile', icon: 'person-circle', label: 'Profile' },
   ];
 
   const renderTabContent = () => {
     switch (activeTab) {
       case 'dashboard':
-        return <DashboardScreen stats={stats} incidents={recentIncidents} />;
+        return <DashboardScreen stats={stats} incidents={recentIncidents} user={user} />;
       case 'incidents':
         return <IncidentsScreen incidents={recentIncidents} />;
       case 'team':
@@ -876,15 +1039,26 @@ const UltraModernMainApp = () => {
       case 'profile':
         return <ProfileScreen user={user} onLogout={logout} />;
       default:
-        return <DashboardScreen stats={stats} incidents={recentIncidents} />;
+        return <DashboardScreen stats={stats} incidents={recentIncidents} user={user} />;
     }
   };
 
   return (
-    <LinearGradient
-      colors={['#000000', '#001234', '#00061A']}
-      style={{ flex: 1 }}
-    >
+    <View style={{ flex: 1, backgroundColor: DS.colors.bg.primary }}>
+      {/* Background Effects */}
+      <View style={StyleSheet.absoluteFillObject}>
+        <View style={{
+          position: 'absolute',
+          top: -100,
+          right: -50,
+          width: 200,
+          height: 200,
+          backgroundColor: DS.colors.accent,
+          opacity: 0.02,
+          borderRadius: 100,
+        }} />
+      </View>
+
       <SafeAreaView style={{ flex: 1 }}>
         <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
         
@@ -892,31 +1066,57 @@ const UltraModernMainApp = () => {
         <GlassCard 
           intensity="strong" 
           style={{ 
-            margin: 16,
-            padding: 20,
+            margin: DS.space.md,
+            padding: DS.space.lg,
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
         >
-          <View>
-            <Text style={[DESIGN_SYSTEM.fonts.heading, { color: '#FFFFFF' }]}>
-              Hallo, {user?.username}!
+          <View style={{ flex: 1 }}>
+            <Text style={[DS.text.heading, { color: DS.colors.text.primary }]}>
+              Officer {user?.username}
             </Text>
-            <Text style={[DESIGN_SYSTEM.fonts.caption, { color: 'rgba(255, 255, 255, 0.7)' }]}>
-              {user?.role} - {user?.department}
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
+              <View style={{
+                width: 6,
+                height: 6,
+                borderRadius: 3,
+                backgroundColor: DS.colors.success,
+                marginRight: 6,
+              }} />
+              <Text style={[DS.text.caption, { color: DS.colors.text.secondary }]}>
+                {user?.department || 'Active Duty'} • ID: {user?.badge_number || '001'}
+              </Text>
+            </View>
           </View>
-          <TouchableOpacity
-            onPress={() => {/* Open notifications */}}
-            style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.1)',
-              padding: 12,
-              borderRadius: DESIGN_SYSTEM.radius.md,
-            }}
-          >
-            <Ionicons name="notifications" size={24} color={DESIGN_SYSTEM.colors.accent} />
-          </TouchableOpacity>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <TouchableOpacity
+              onPress={() => {/* Open notifications */}}
+              style={{
+                backgroundColor: DS.colors.bg.glassMedium,
+                padding: 12,
+                borderRadius: DS.radius.md,
+                marginRight: DS.space.sm,
+                borderWidth: 1,
+                borderColor: DS.colors.border.primary,
+              }}
+            >
+              <Ionicons name="notifications" size={20} color={DS.colors.accent} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {/* Open emergency */}}
+              style={{
+                backgroundColor: DS.colors.error + '20',
+                padding: 12,
+                borderRadius: DS.radius.md,
+                borderWidth: 1,
+                borderColor: DS.colors.error + '40',
+              }}
+            >
+              <Ionicons name="warning" size={20} color={DS.colors.error} />
+            </TouchableOpacity>
+          </View>
         </GlassCard>
 
         {/* Content */}
@@ -934,8 +1134,8 @@ const UltraModernMainApp = () => {
         <GlassCard 
           intensity="strong" 
           style={{ 
-            margin: 16,
-            paddingVertical: 12,
+            margin: DS.space.md,
+            paddingVertical: DS.space.md,
             flexDirection: 'row',
             justifyContent: 'space-around',
           }}
@@ -946,21 +1146,23 @@ const UltraModernMainApp = () => {
               onPress={() => setActiveTab(tab.id)}
               style={{
                 alignItems: 'center',
-                padding: 8,
-                borderRadius: DESIGN_SYSTEM.radius.sm,
-                backgroundColor: activeTab === tab.id ? 'rgba(0, 255, 136, 0.2)' : 'transparent',
+                padding: DS.space.sm,
+                borderRadius: DS.radius.md,
+                backgroundColor: activeTab === tab.id ? DS.colors.accent + '20' : 'transparent',
+                minWidth: 60,
               }}
             >
               <Ionicons 
                 name={tab.icon} 
-                size={24} 
-                color={activeTab === tab.id ? DESIGN_SYSTEM.colors.accent : 'rgba(255, 255, 255, 0.6)'} 
+                size={22} 
+                color={activeTab === tab.id ? DS.colors.accent : DS.colors.text.muted} 
               />
               <Text style={[
-                DESIGN_SYSTEM.fonts.small,
+                DS.text.small,
                 { 
-                  color: activeTab === tab.id ? DESIGN_SYSTEM.colors.accent : 'rgba(255, 255, 255, 0.6)',
+                  color: activeTab === tab.id ? DS.colors.accent : DS.colors.text.muted,
                   marginTop: 4,
+                  fontWeight: activeTab === tab.id ? '600' : '400',
                 }
               ]}>
                 {tab.label}
@@ -969,89 +1171,111 @@ const UltraModernMainApp = () => {
           ))}
         </GlassCard>
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 };
 
 // Dashboard Screen Component
-const DashboardScreen = ({ stats, incidents }) => {
+const DashboardScreen = ({ stats, incidents, user }) => {
   return (
-    <View style={{ padding: 16 }}>
+    <View style={{ padding: DS.space.md }}>
       {/* Stats Cards */}
-      <View style={{ flexDirection: 'row', marginBottom: 24 }}>
+      <View style={{ flexDirection: 'row', marginBottom: DS.space.lg }}>
         <StatsCard
-          title="Offene Vorfälle"
+          title="Active Incidents"
           value={stats.incidents}
           icon="warning"
-          color={DESIGN_SYSTEM.colors.warning}
+          color={DS.colors.warning}
           trend={5}
+          delay={0}
         />
         <StatsCard
-          title="Beamte im Dienst"
+          title="Officers On Duty"
           value={stats.officers}
           icon="people"
-          color={DESIGN_SYSTEM.colors.accent}
+          color={DS.colors.accent}
           trend={-2}
+          delay={200}
         />
       </View>
 
-      <View style={{ flexDirection: 'row', marginBottom: 32 }}>
+      <View style={{ flexDirection: 'row', marginBottom: DS.space.xl }}>
         <StatsCard
-          title="Nachrichten"
+          title="Messages"
           value={stats.messages}
           icon="chatbubbles"
-          color={DESIGN_SYSTEM.colors.primary}
+          color={DS.colors.primary}
           trend={12}
+          delay={400}
         />
         <StatsCard
-          title="Aktive Einsätze"
-          value="3"
+          title="Priority Alerts"
+          value={stats.alerts}
           icon="flash"
-          color={DESIGN_SYSTEM.colors.error}
+          color={DS.colors.error}
           trend={0}
+          delay={600}
         />
       </View>
 
       {/* Recent Incidents */}
-      <GlassCard intensity="strong" style={{ padding: 20 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-          <Ionicons name="time" size={20} color={DESIGN_SYSTEM.colors.accent} />
+      <GlassCard intensity="strong" style={{ padding: DS.space.lg, marginBottom: DS.space.lg }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: DS.space.md }}>
+          <Ionicons name="time" size={20} color={DS.colors.accent} />
           <Text style={[
-            DESIGN_SYSTEM.fonts.subheading,
-            { color: '#FFFFFF', marginLeft: 8 }
+            DS.text.subheading,
+            { color: DS.colors.text.primary, marginLeft: DS.space.sm }
           ]}>
-            Aktuelle Vorfälle
+            Live Incidents
           </Text>
         </View>
         
-        {incidents.slice(0, 3).map((incident, index) => (
-          <View key={incident.id} style={{ marginBottom: index < 2 ? 12 : 0 }}>
+        {incidents.slice(0, 4).map((incident, index) => (
+          <View 
+            key={incident.id} 
+            style={{ 
+              marginBottom: index < 3 ? DS.space.md : 0,
+              padding: DS.space.md,
+              backgroundColor: DS.colors.bg.glassMedium,
+              borderRadius: DS.radius.md,
+              borderWidth: 1,
+              borderColor: DS.colors.border.primary,
+            }}
+          >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <View style={{ flex: 1 }}>
-                <Text style={[DESIGN_SYSTEM.fonts.body, { color: '#FFFFFF' }]}>
+                <Text style={[DS.text.body, { color: DS.colors.text.primary, fontWeight: '600' }]}>
                   {incident.title}
                 </Text>
-                <Text style={[DESIGN_SYSTEM.fonts.caption, { color: 'rgba(255, 255, 255, 0.7)' }]}>
-                  {incident.address}
+                <Text style={[DS.text.caption, { color: DS.colors.text.muted, marginTop: 2 }]}>
+                  📍 {incident.address}
+                </Text>
+                <Text style={[DS.text.small, { color: DS.colors.text.secondary, marginTop: 2 }]}>
+                  🕐 {new Date(incident.created_at).toLocaleTimeString('de-DE')}
                 </Text>
               </View>
               <View style={{
-                backgroundColor: incident.priority === 'high' ? DESIGN_SYSTEM.colors.error + '20' : 
-                                incident.priority === 'medium' ? DESIGN_SYSTEM.colors.warning + '20' : 
-                                DESIGN_SYSTEM.colors.success + '20',
-                paddingHorizontal: 8,
-                paddingVertical: 4,
-                borderRadius: DESIGN_SYSTEM.radius.sm,
+                backgroundColor: incident.priority === 'high' ? DS.colors.error + '20' : 
+                                incident.priority === 'medium' ? DS.colors.warning + '20' : 
+                                DS.colors.success + '20',
+                paddingHorizontal: DS.space.sm,
+                paddingVertical: DS.space.xs,
+                borderRadius: DS.radius.sm,
+                borderWidth: 1,
+                borderColor: incident.priority === 'high' ? DS.colors.error + '40' : 
+                             incident.priority === 'medium' ? DS.colors.warning + '40' : 
+                             DS.colors.success + '40',
               }}>
                 <Text style={[
-                  DESIGN_SYSTEM.fonts.small,
+                  DS.text.small,
                   { 
-                    color: incident.priority === 'high' ? DESIGN_SYSTEM.colors.error : 
-                           incident.priority === 'medium' ? DESIGN_SYSTEM.colors.warning : 
-                           DESIGN_SYSTEM.colors.success 
+                    color: incident.priority === 'high' ? DS.colors.error : 
+                           incident.priority === 'medium' ? DS.colors.warning : 
+                           DS.colors.success,
+                    fontWeight: '700',
                   }
                 ]}>
-                  {incident.priority.toUpperCase()}
+                  {incident.priority?.toUpperCase()}
                 </Text>
               </View>
             </View>
@@ -1060,30 +1284,50 @@ const DashboardScreen = ({ stats, incidents }) => {
       </GlassCard>
 
       {/* Quick Actions */}
-      <View style={{ marginTop: 24 }}>
+      <View>
         <Text style={[
-          DESIGN_SYSTEM.fonts.subheading,
-          { color: '#FFFFFF', marginBottom: 16 }
+          DS.text.subheading,
+          { color: DS.colors.text.primary, marginBottom: DS.space.md }
         ]}>
-          Schnellaktionen
+          Emergency Actions
         </Text>
         
         <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-          <View style={{ width: '48%', marginRight: '2%', marginBottom: 12 }}>
-            <ModernButton
-              title="Vorfall melden"
+          <View style={{ width: '48%', marginRight: '2%', marginBottom: DS.space.md }}>
+            <FutureButton
+              title="Report Incident"
               icon="add-circle"
               variant="secondary"
+              size="md"
               onPress={() => {/* Handle incident creation */}}
             />
           </View>
-          <View style={{ width: '48%', marginLeft: '2%', marginBottom: 12 }}>
-            <ModernButton
-              title="SOS Alarm"
+          <View style={{ width: '48%', marginLeft: '2%', marginBottom: DS.space.md }}>
+            <FutureButton
+              title="SOS Emergency"
               icon="warning"
               variant="danger"
+              size="md"
               glow
               onPress={() => {/* Handle SOS */}}
+            />
+          </View>
+          <View style={{ width: '48%', marginRight: '2%', marginBottom: DS.space.md }}>
+            <FutureButton
+              title="Team Chat"
+              icon="chatbubbles"
+              variant="primary"
+              size="md"
+              onPress={() => {/* Handle chat */}}
+            />
+          </View>
+          <View style={{ width: '48%', marginLeft: '2%', marginBottom: DS.space.md }}>
+            <FutureButton
+              title="Live Map"
+              icon="location"
+              variant="success"
+              size="md"
+              onPress={() => {/* Handle map */}}
             />
           </View>
         </View>
@@ -1092,60 +1336,78 @@ const DashboardScreen = ({ stats, incidents }) => {
   );
 };
 
-// Placeholder screens (you can implement these based on your existing components)
+// Placeholder screens
 const IncidentsScreen = ({ incidents }) => (
-  <View style={{ padding: 16 }}>
-    <Text style={[DESIGN_SYSTEM.fonts.heading, { color: '#FFFFFF', marginBottom: 16 }]}>
-      Alle Vorfälle
-    </Text>
-    {/* Implement incidents list */}
+  <View style={{ padding: DS.space.md }}>
+    <GlassCard intensity="strong" style={{ padding: DS.space.lg }}>
+      <Text style={[DS.text.heading, { color: DS.colors.text.primary, marginBottom: DS.space.md }]}>
+        All Incidents ({incidents.length})
+      </Text>
+      <Text style={[DS.text.body, { color: DS.colors.text.secondary }]}>
+        Complete incident management system will be implemented here.
+      </Text>
+    </GlassCard>
   </View>
 );
 
 const TeamScreen = () => (
-  <View style={{ padding: 16 }}>
-    <Text style={[DESIGN_SYSTEM.fonts.heading, { color: '#FFFFFF', marginBottom: 16 }]}>
-      Team Übersicht
-    </Text>
-    {/* Implement team overview */}
+  <View style={{ padding: DS.space.md }}>
+    <GlassCard intensity="strong" style={{ padding: DS.space.lg }}>
+      <Text style={[DS.text.heading, { color: DS.colors.text.primary, marginBottom: DS.space.md }]}>
+        Officer Team Overview
+      </Text>
+      <Text style={[DS.text.body, { color: DS.colors.text.secondary }]}>
+        Team management and communication features will be available here.
+      </Text>
+    </GlassCard>
   </View>
 );
 
 const ReportsScreen = () => (
-  <View style={{ padding: 16 }}>
-    <Text style={[DESIGN_SYSTEM.fonts.heading, { color: '#FFFFFF', marginBottom: 16 }]}>
-      Berichte
-    </Text>
-    {/* Implement reports list */}
+  <View style={{ padding: DS.space.md }}>
+    <GlassCard intensity="strong" style={{ padding: DS.space.lg }}>
+      <Text style={[DS.text.heading, { color: DS.colors.text.primary, marginBottom: DS.space.md }]}>
+        Report Center
+      </Text>
+      <Text style={[DS.text.body, { color: DS.colors.text.secondary }]}>
+        Comprehensive reporting system for incident documentation.
+      </Text>
+    </GlassCard>
   </View>
 );
 
 const ProfileScreen = ({ user, onLogout }) => (
-  <View style={{ padding: 16 }}>
-    <GlassCard intensity="strong" style={{ padding: 20, alignItems: 'center' }}>
+  <View style={{ padding: DS.space.md }}>
+    <GlassCard intensity="strong" style={{ padding: DS.space.lg, alignItems: 'center' }}>
       <View style={{
-        width: 80,
-        height: 80,
-        borderRadius: 40,
-        backgroundColor: DESIGN_SYSTEM.colors.accent + '20',
+        width: 100,
+        height: 100,
+        borderRadius: 50,
+        backgroundColor: DS.colors.accent + '20',
         alignItems: 'center',
         justifyContent: 'center',
-        marginBottom: 16,
+        marginBottom: DS.space.lg,
+        borderWidth: 2,
+        borderColor: DS.colors.accent + '40',
       }}>
-        <Ionicons name="person" size={40} color={DESIGN_SYSTEM.colors.accent} />
+        <Ionicons name="person" size={48} color={DS.colors.accent} />
       </View>
       
-      <Text style={[DESIGN_SYSTEM.fonts.heading, { color: '#FFFFFF', marginBottom: 4 }]}>
-        {user?.username}
+      <Text style={[DS.text.heading, { color: DS.colors.text.primary, marginBottom: DS.space.xs }]}>
+        Officer {user?.username}
       </Text>
-      <Text style={[DESIGN_SYSTEM.fonts.body, { color: 'rgba(255, 255, 255, 0.7)', marginBottom: 24 }]}>
+      <Text style={[DS.text.body, { color: DS.colors.text.secondary, marginBottom: DS.space.sm }]}>
         {user?.email}
       </Text>
+      <Text style={[DS.text.caption, { color: DS.colors.text.muted, marginBottom: DS.space.xl }]}>
+        Badge #{user?.badge_number || '001'} • {user?.department || 'Police Department'}
+      </Text>
       
-      <ModernButton
-        title="Abmelden"
+      <FutureButton
+        title="Secure Logout"
         icon="log-out"
         variant="danger"
+        size="lg"
         onPress={onLogout}
         style={{ width: '100%' }}
       />
@@ -1157,13 +1419,14 @@ const ProfileScreen = ({ user, onLogout }) => (
 const UltraModernLoadingScreen = () => {
   const [spinAnim] = useState(new Animated.Value(0));
   const [pulseAnim] = useState(new Animated.Value(1));
+  const [progressAnim] = useState(new Animated.Value(0));
 
   useEffect(() => {
     // Spinning animation
     Animated.loop(
       Animated.timing(spinAnim, {
         toValue: 1,
-        duration: 2000,
+        duration: 3000,
         easing: Easing.linear,
         useNativeDriver: true,
       })
@@ -1173,19 +1436,27 @@ const UltraModernLoadingScreen = () => {
     Animated.loop(
       Animated.sequence([
         Animated.timing(pulseAnim, {
-          toValue: 1.2,
-          duration: 1000,
+          toValue: 1.3,
+          duration: 1500,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }),
         Animated.timing(pulseAnim, {
           toValue: 1,
-          duration: 1000,
+          duration: 1500,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }),
       ])
     ).start();
+
+    // Progress animation
+    Animated.timing(progressAnim, {
+      toValue: 1,
+      duration: 2000,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: false,
+    }).start();
   }, []);
 
   const spin = spinAnim.interpolate({
@@ -1193,54 +1464,110 @@ const UltraModernLoadingScreen = () => {
     outputRange: ['0deg', '360deg'],
   });
 
+  const progressWidth = progressAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0%', '100%'],
+  });
+
   return (
-    <LinearGradient
-      colors={['#000000', '#001234', '#00061A']}
-      style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
-    >
+    <View style={{ flex: 1, backgroundColor: DS.colors.bg.primary }}>
       <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
       
-      <Animated.View
-        style={{
-          transform: [{ scale: pulseAnim }],
-          marginBottom: 32,
-        }}
-      >
-        <GlassCard 
-          intensity="strong" 
-          style={{ 
-            padding: 32, 
-            borderRadius: DESIGN_SYSTEM.radius.full,
-            ...DESIGN_SYSTEM.shadows.glow,
+      {/* Background Effects */}
+      <View style={StyleSheet.absoluteFillObject}>
+        <View style={{
+          position: 'absolute',
+          top: height * 0.2,
+          left: -100,
+          width: 300,
+          height: 300,
+          backgroundColor: DS.colors.primary,
+          opacity: 0.03,
+          borderRadius: 150,
+        }} />
+        <View style={{
+          position: 'absolute',
+          bottom: height * 0.2,
+          right: -100,
+          width: 250,
+          height: 250,
+          backgroundColor: DS.colors.accent,
+          opacity: 0.02,
+          borderRadius: 125,
+        }} />
+      </View>
+      
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: DS.space.xl }}>
+        <Animated.View
+          style={{
+            transform: [{ scale: pulseAnim }],
+            marginBottom: DS.space.xxl,
           }}
         >
-          <Animated.View style={{ transform: [{ rotate: spin }] }}>
-            <Ionicons name="shield-checkmark" size={64} color={DESIGN_SYSTEM.colors.accent} />
-          </Animated.View>
-        </GlassCard>
-      </Animated.View>
-      
-      <Text style={[
-        DESIGN_SYSTEM.fonts.title,
-        { 
-          color: '#FFFFFF',
-          textAlign: 'center',
-          marginBottom: 8,
-        }
-      ]}>
-        STADTWACHE
-      </Text>
-      
-      <Text style={[
-        DESIGN_SYSTEM.fonts.body,
-        { 
-          color: 'rgba(255, 255, 255, 0.8)',
-          textAlign: 'center',
-        }
-      ]}>
-        Lädt das System...
-      </Text>
-    </LinearGradient>
+          <GlassCard 
+            intensity="strong" 
+            glow
+            style={{ 
+              padding: DS.space.xxl, 
+              borderRadius: DS.radius.full,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Animated.View style={{ transform: [{ rotate: spin }] }}>
+              <Ionicons name="shield-checkmark" size={80} color={DS.colors.accent} />
+            </Animated.View>
+          </GlassCard>
+        </Animated.View>
+        
+        <Text style={[
+          DS.text.hero,
+          { 
+            color: DS.colors.text.primary,
+            textAlign: 'center',
+            marginBottom: DS.space.sm,
+            textShadowColor: DS.colors.accent,
+            textShadowOffset: { width: 0, height: 0 },
+            textShadowRadius: 15,
+          }
+        ]}>
+          STADTWACHE
+        </Text>
+        
+        <Text style={[
+          DS.text.subheading,
+          { 
+            color: DS.colors.text.secondary,
+            textAlign: 'center',
+            marginBottom: DS.space.xl,
+            letterSpacing: 1,
+          }
+        ]}>
+          INITIALIZING SYSTEM...
+        </Text>
+
+        {/* Progress Bar */}
+        <View style={{
+          width: width * 0.6,
+          height: 4,
+          backgroundColor: DS.colors.bg.glassMedium,
+          borderRadius: 2,
+          overflow: 'hidden',
+          marginBottom: DS.space.lg,
+        }}>
+          <Animated.View style={{
+            height: '100%',
+            width: progressWidth,
+            backgroundColor: DS.colors.accent,
+            borderRadius: 2,
+          }} />
+        </View>
+
+        <Text style={[DS.text.caption, { color: DS.colors.text.muted }]}>
+          Securing Connection • Loading Protocols • Standby
+        </Text>
+      </View>
+    </View>
   );
 };
 
