@@ -375,8 +375,8 @@ const LoginScreen = ({ appConfig }) => {
       justifyContent: 'center',
       alignItems: 'center',
       borderWidth: 2,
-      borderColor: 'rgba(0, 255, 136, 0.4)', // Neon Green Border
-      shadowColor: '#00FF88',
+      borderColor: 'rgba(0, 168, 85, 0.4)', // Darker Green Border
+      shadowColor: '#00A855',
       shadowOffset: { width: 0, height: 0 },
       shadowOpacity: 0.5,
       shadowRadius: 20,
