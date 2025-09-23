@@ -11017,10 +11017,10 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   );
 
   return (
-    <SafeAreaView style={dynamicStyles.container}>
+    <SafeAreaView style={[dynamicStyles.container, { backgroundColor: '#000000' }]}>
       <StatusBar 
         barStyle="light-content" 
-        backgroundColor={colors.primary} 
+        backgroundColor="#000000" 
       />
       
       {/* MODERNER TOP HEADER */}
