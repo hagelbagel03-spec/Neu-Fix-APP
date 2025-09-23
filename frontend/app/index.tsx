@@ -413,7 +413,7 @@ const LoginScreen = ({ appConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
     },
     loginButton: {
       flexDirection: 'row',
@@ -487,7 +487,7 @@ const LoginScreen = ({ appConfig }) => {
 
   return (
     <SafeAreaView style={dynamicStyles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" backgroundColor={#00FF88} />
       <KeyboardAvoidingView 
         style={dynamicStyles.content}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -538,9 +538,9 @@ const LoginScreen = ({ appConfig }) => {
             disabled={!email.trim() || !password.trim() || loading}
           >
             {loading ? (
-              <ActivityIndicator color={colors.primary} size="small" />
+              <ActivityIndicator color={#00FF88} size="small" />
             ) : (
-              <Ionicons name="log-in" size={24} color={colors.primary} />
+              <Ionicons name="log-in" size={24} color={#00FF88} />
             )}
             <Text style={dynamicStyles.loginButtonText}>Anmelden</Text>
           </TouchableOpacity>
@@ -566,7 +566,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
   const dynamicStyles = StyleSheet.create({
     modalContainer: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
     header: {
       flexDirection: 'row',
@@ -574,7 +574,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
       justifyContent: 'space-between',
       paddingHorizontal: 20,
       paddingVertical: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -593,7 +593,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
       margin: 16,
       borderRadius: 16,
       overflow: 'hidden',
-      elevation: 4,
+      elevation: 8,
       shadowColor: colors.shadow,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -611,11 +611,11 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
       textAlign: 'center',
     },
     incidentInfo: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       margin: 16,
       padding: 20,
       borderRadius: 16,
-      elevation: 4,
+      elevation: 8,
       shadowColor: colors.shadow,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -673,7 +673,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
             flex: 1,
             justifyContent: 'center',
             alignItems: 'center',
-            backgroundColor: colors.background
+            backgroundColor: #000000
           }}>
             <Ionicons name="warning" size={64} color={colors.textMuted} />
             <Text style={{ color: colors.textMuted, marginTop: 16 }}>
@@ -727,7 +727,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   if (!user) {
     console.log('❌ MainApp: No user, should not happen after login');
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: #000000 }}>
         <Text style={{ color: colors.text }}>Benutzer wird geladen...</Text>
       </View>
     );
@@ -3582,7 +3582,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       case 'pending': return colors.warning;
       case 'Pause': return colors.warning;
       case 'Einsatz': return colors.error;
-      case 'Streife': return colors.primary;
+      case 'Streife': return #00FF88;
       case 'Nicht verfügbar': return colors.textMuted;
       case 'ok': return colors.success;
       case 'help_needed': return colors.warning;
@@ -3762,7 +3762,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const dynamicStyles = StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
     content: {
       flex: 1,
@@ -3770,7 +3770,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     
     // Modern Header
     homeHeader: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingHorizontal: 20,
       paddingTop: 16,
       paddingBottom: 24,
@@ -3879,7 +3879,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: isSmallScreen ? 18 : 20,
       justifyContent: 'center',
       alignItems: 'center',
-      elevation: 4,
+      elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -3916,7 +3916,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     userSelectionItem: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       paddingVertical: 12,
       paddingHorizontal: 16,
@@ -3925,15 +3925,15 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderColor: colors.border,
     },
     userSelectionItemSelected: {
-      backgroundColor: colors.primary + '20',
-      borderColor: colors.primary,
+      backgroundColor: #00FF88 + '20',
+      borderColor: #00FF88,
       borderWidth: 1,
     },
     userSelectionAvatar: {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 12,
@@ -4001,7 +4001,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: isSmallScreen ? 18 : 20,
       justifyContent: 'center',
       alignItems: 'center',
-      elevation: 4,
+      elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -4031,7 +4031,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     selectedMembersContainer: {
       marginTop: 16,
       padding: 16,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderRadius: 12,
       borderWidth: 1,
       borderColor: colors.border,
@@ -4048,7 +4048,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       gap: 8,
     },
     selectedMemberChip: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingHorizontal: 12,
       paddingVertical: 6,
       borderRadius: 16,
@@ -4064,7 +4064,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       color: colors.textSecondary,
       paddingHorizontal: 16,
       paddingVertical: 8,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
     recipientHeader: {
       flexDirection: 'row',
@@ -4107,7 +4107,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     // SOS Modal Styles
     sosAlarmCard: {
       flexDirection: 'row',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       padding: 20,
       marginBottom: 16,
@@ -4115,7 +4115,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
       borderWidth: 1,
       borderColor: colors.border + '30',
     },
@@ -4147,7 +4147,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
     },
     shiftModalContainer: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 20,
       padding: 24,
       width: '90%',
@@ -4165,7 +4165,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 48,
       height: 48,
       borderRadius: 24,
-      backgroundColor: colors.primary + '20',
+      backgroundColor: #00FF88 + '20',
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 16,
@@ -4208,7 +4208,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     shiftModernInputContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderWidth: 1,
       borderColor: colors.border,
       borderRadius: 12,
@@ -4270,7 +4270,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       gap: 12,
     },
     statCard: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderRadius: 12,
       padding: 16,
       alignItems: 'center',
@@ -4294,7 +4294,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     // User Cards
     userCard: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderRadius: 16,
       padding: 16,
       marginBottom: 12,
@@ -4310,7 +4310,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.primary + '20',
+      backgroundColor: #00FF88 + '20',
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 12,
@@ -4367,7 +4367,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 20,
       borderRadius: 16,
       gap: 8,
-      elevation: 4,
+      elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.25,
@@ -4387,7 +4387,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       gap: 12,
     },
     statusCard: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderRadius: 12,
       padding: 16,
       alignItems: 'center',
@@ -4419,7 +4419,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     attendanceCard: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderRadius: 12,
       padding: 16,
       marginBottom: 12,
@@ -4446,7 +4446,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     // Vacation Request Cards
     vacationRequestCard: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderRadius: 16,
       padding: 16,
       marginBottom: 12,
@@ -4670,7 +4670,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       padding: 16,
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       gap: 8,
     },
     teamGroupTitle: {
@@ -4707,7 +4707,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -4720,7 +4720,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -4758,15 +4758,15 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 8,
       marginHorizontal: 4,
       borderRadius: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
       borderColor: colors.border,
       alignItems: 'center',
       minWidth: 80,
     },
     mobileFilterTabActive: {
-      backgroundColor: colors.primary,
-      borderColor: colors.primary,
+      backgroundColor: #00FF88,
+      borderColor: #00FF88,
     },
     mobileFilterTabText: {
       fontSize: 12,
@@ -4781,7 +4781,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     mobileFilterTabCount: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.primary,
+      color: #00FF88,
       textAlign: 'center',
     },
     mobileFilterTabCountActive: {
@@ -4797,14 +4797,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     statCard: {
       flex: 1,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       borderLeftWidth: 4,
       shadowColor: colors.shadow,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
     },
     statContent: {
       padding: 16,
@@ -4845,7 +4845,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     // Modern Cards
     card: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       marginHorizontal: 20,
       marginTop: 24,
       borderRadius: 20,
@@ -4878,7 +4878,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 16,
       marginBottom: 12,
       borderLeftWidth: 4,
-      borderLeftColor: colors.primary,
+      borderLeftColor: #00FF88,
     },
     incidentIcon: {
       width: 48,
@@ -4913,7 +4913,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       gap: 8,
     },
     mapButton: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderRadius: 16,
       width: 32,
       height: 32,
@@ -4934,7 +4934,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       gap: 8,
     },
     editButton: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderRadius: 16,
       width: 32,
       height: 32,
@@ -4961,13 +4961,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     // Person Card Styles
     personCard: {
-      backgroundColor: colors.cardBackground,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       padding: 16,
       marginVertical: 6,
       marginHorizontal: 2,
       borderLeftWidth: 4,
-      borderLeftColor: colors.primary,
+      borderLeftColor: #00FF88,
       flexDirection: 'row',
       alignItems: 'center',
       shadowColor: '#000',
@@ -5015,7 +5015,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     dbStatCard: {
       flex: 1,
-      backgroundColor: colors.cardBackground,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       padding: 12,
       margin: 4,
@@ -5049,15 +5049,15 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 8,
       paddingHorizontal: 6,
       borderRadius: 12,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
       borderColor: colors.border,
       alignItems: 'center',
       justifyContent: 'center',
     },
     categoryTabActive: {
-      backgroundColor: colors.primary,
-      borderColor: colors.primary,
+      backgroundColor: #00FF88,
+      borderColor: #00FF88,
     },
     categoryTabText: {
       fontSize: 11,
@@ -5081,15 +5081,15 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 8,
       marginHorizontal: 4,
       borderRadius: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
       borderColor: colors.border,
       alignItems: 'center',
       minWidth: 80,
     },
     mobileFilterTabActive: {
-      backgroundColor: colors.primary,
-      borderColor: colors.primary,
+      backgroundColor: #00FF88,
+      borderColor: #00FF88,
     },
     mobileFilterTabText: {
       fontSize: 12,
@@ -5104,7 +5104,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     mobileFilterTabCount: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.primary,
+      color: #00FF88,
       textAlign: 'center',
     },
     mobileFilterTabCountActive: {
@@ -5121,14 +5121,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 16,
       paddingVertical: 8,
       borderRadius: 20,
-      backgroundColor: colors.cardBackground,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
       borderColor: colors.border,
       marginBottom: 8,
     },
     pickerButtonActive: {
-      backgroundColor: colors.primary,
-      borderColor: colors.primary,
+      backgroundColor: #00FF88,
+      borderColor: #00FF88,
     },
     pickerButtonText: {
       fontSize: 14,
@@ -5142,7 +5142,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     // Person Detail Modal Styles
     detailCard: {
-      backgroundColor: colors.cardBackground,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       padding: 16,
       marginBottom: 16,
@@ -5203,7 +5203,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     // Incident Detail Styles
     incidentDetailCard: {
-      backgroundColor: colors.cardBackground,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       padding: 16,
       marginVertical: 8,
@@ -5291,7 +5291,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     searchInputContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.cardBackground,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       borderWidth: 1,
       borderColor: colors.border,
@@ -5464,7 +5464,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'space-between',
       paddingHorizontal: 20,
       paddingVertical: 20,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -5483,18 +5483,18 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 48,
       height: 48,
       borderRadius: 24,
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       justifyContent: 'center',
       alignItems: 'center',
-      shadowColor: colors.primary,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.3,
       shadowRadius: 4,
-      elevation: 4,
+      elevation: 8,
     },
     addButton: {
       padding: 12,
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderRadius: 12,
     },
 
@@ -5519,7 +5519,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 16,
       paddingVertical: 14,
       fontSize: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       color: colors.text,
     },
     textArea: {
@@ -5530,7 +5530,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     photoUploadContainer: {
       alignItems: 'center',
       padding: 20,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       borderWidth: 2,
       borderColor: colors.border,
@@ -5589,7 +5589,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 80,
       height: 80,
       borderRadius: 40,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 2,
       borderColor: colors.border,
       alignItems: 'center',
@@ -5636,13 +5636,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 20,
       resizeMode: 'cover',
       borderWidth: 2,
-      borderColor: colors.primary,
+      borderColor: #00FF88,
     },
     profilePhotoPlaceholder: {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 2,
       borderColor: colors.border,
       alignItems: 'center',
@@ -5693,7 +5693,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     quickLinkButton: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       paddingHorizontal: 16,
       paddingVertical: 14,
       borderRadius: 12,
@@ -5760,7 +5760,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
       shadowRadius: 4,
-      elevation: 4,
+      elevation: 8,
     },
     modernButtonIcon: {
       width: 48,
@@ -5796,7 +5796,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
       borderWidth: 1,
       borderColor: colors.border,
     },
@@ -5809,7 +5809,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 56,
       height: 56,
       borderRadius: 28,
-      backgroundColor: colors.primary + '15',
+      backgroundColor: #00FF88 + '15',
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: 16,
@@ -5855,7 +5855,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
       borderWidth: 1,
       borderColor: colors.border,
     },
@@ -5868,7 +5868,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 56,
       height: 56,
       borderRadius: 28,
-      backgroundColor: colors.primary + '15',
+      backgroundColor: #00FF88 + '15',
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: 16,
@@ -5917,7 +5917,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     profileCloseButton: {
       padding: 8,
       borderRadius: 20,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
     },
     profileHeaderContent: {
       flexDirection: 'row',
@@ -5945,7 +5945,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     profileSaveButton: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingHorizontal: 16,
       paddingVertical: 8,
       borderRadius: 20,
@@ -5965,7 +5965,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     pickerOption: {
       paddingHorizontal: 12,
       paddingVertical: 8,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
       borderColor: colors.border,
       borderRadius: 8,
@@ -5973,8 +5973,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       minWidth: '45%',
     },
     pickerOptionActive: {
-      backgroundColor: colors.primary,
-      borderColor: colors.primary,
+      backgroundColor: #00FF88,
+      borderColor: #00FF88,
     },
     pickerOptionText: {
       textAlign: 'center',
@@ -5988,7 +5988,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     toggleButton: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       paddingHorizontal: 16,
       paddingVertical: 12,
       borderRadius: 8,
@@ -6016,7 +6016,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     quickLinkButton: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       paddingHorizontal: 16,
       paddingVertical: 14,
       borderRadius: 12,
@@ -6050,7 +6050,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     locationButton: {
       padding: 14,
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderRadius: 12,
     },
     priorityButtons: {
@@ -6065,11 +6065,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderWidth: 2,
       borderColor: colors.border,
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
     },
     priorityButtonActive: {
-      borderColor: colors.primary,
-      backgroundColor: colors.primary,
+      borderColor: #00FF88,
+      backgroundColor: #00FF88,
     },
     priorityButtonText: {
       fontSize: 14,
@@ -6083,7 +6083,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingVertical: 18,
       borderRadius: 16,
       marginTop: 24,
@@ -6115,7 +6115,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowRadius: 20,
       elevation: 8,
       borderLeftWidth: 4,
-      borderLeftColor: colors.primary,
+      borderLeftColor: #00FF88,
       position: 'relative',
       overflow: 'hidden',
     },
@@ -6173,7 +6173,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       left: 0,
       right: 0,
       bottom: 0,
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       opacity: 0.1,
     },
 
@@ -6249,7 +6249,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     warmLabel: {
       fontSize: 14,
       fontWeight: '600',
-      color: colors.primary,
+      color: #00FF88,
       letterSpacing: 0.5,
       marginBottom: 8,
     },
@@ -6262,18 +6262,18 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       // Gradient wird per LinearGradient Component implementiert
     },
     warmTextHighlight: {
-      backgroundColor: colors.primaryLight,
+      backgroundColor: #00FF88Light,
       paddingHorizontal: 8,
       paddingVertical: 4,
       borderRadius: 8,
       fontSize: 16,
       fontWeight: '600',
-      color: colors.primaryDark,
+      color: #00FF88Dark,
     },
 
     // Input Styles im warmen Design
     warmInput: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 2,
       borderColor: colors.border,
       borderRadius: 16,
@@ -6288,8 +6288,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       elevation: 3,
     },
     warmInputFocused: {
-      borderColor: colors.primary,
-      shadowColor: colors.primary,
+      borderColor: #00FF88,
+      shadowColor: #00FF88,
       shadowOpacity: 0.2,
     },
     submitNote: {
@@ -6311,7 +6311,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     statusHeader: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       padding: 18,
       borderRadius: 16,
       marginBottom: 12,
@@ -6319,7 +6319,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
     },
     statusTitle: {
       fontSize: 18,
@@ -6329,7 +6329,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flex: 1,
     },
     statusCount: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingHorizontal: 12,
       paddingVertical: 6,
       borderRadius: 16,
@@ -6340,7 +6340,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       color: '#FFFFFF',
     },
     officerCard: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       padding: 20,
       borderRadius: 16,
       marginBottom: 12,
@@ -6348,7 +6348,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
     },
     officerInfo: {
       flex: 1,
@@ -6376,7 +6376,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       paddingHorizontal: 20,
       paddingVertical: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -6388,7 +6388,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     saveButtonText: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.primary,
+      color: #00FF88,
     },
     modalContent: {
       flex: 1,
@@ -6413,7 +6413,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     profileActionCard: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       padding: 20,
       marginBottom: 12,
@@ -6421,7 +6421,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
       borderWidth: 1,
       borderColor: colors.border + '30',
     },
@@ -6459,8 +6459,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderColor: 'transparent',
     },
     statusOptionActive: {
-      backgroundColor: colors.primary + '20',
-      borderColor: colors.primary,
+      backgroundColor: #00FF88 + '20',
+      borderColor: #00FF88,
     },
     statusOptionText: {
       fontSize: 16,
@@ -6470,7 +6470,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontWeight: '500',
     },
     statusOptionTextActive: {
-      color: colors.primary,
+      color: #00FF88,
       fontWeight: '700',
     },
 
@@ -6536,7 +6536,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingVertical: isSmallScreen ? 16 : 14,
       paddingHorizontal: isSmallScreen ? 20 : 16,
       borderRadius: 12,
@@ -6657,7 +6657,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 20,
     },
     modalContent: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       width: '100%',
       maxWidth: 400,
@@ -6684,7 +6684,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     closeButton: {
       padding: 8,
       borderRadius: 20,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
     formContainer: {
       flex: 1,
@@ -6708,7 +6708,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingVertical: 16,
       borderRadius: 12,
       marginTop: 24,
@@ -6735,7 +6735,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginBottom: 20,
       paddingHorizontal: 20,
       paddingVertical: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       marginHorizontal: 16,
       marginTop: 16,
@@ -6743,7 +6743,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
       borderWidth: 1,
       borderColor: colors.border,
     },
@@ -6752,12 +6752,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 56,
       height: 56,
       borderRadius: 28,
-      backgroundColor: colors.primary + '15',
+      backgroundColor: #00FF88 + '15',
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 16,
       borderWidth: 2,
-      borderColor: colors.primary + '20',
+      borderColor: #00FF88 + '20',
     },
     
     headerTextContainer: {
@@ -6784,7 +6784,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       padding: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
       shadowColor: '#000',
@@ -6798,7 +6798,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.primary + '15',
+      backgroundColor: #00FF88 + '15',
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: 12,
@@ -6814,7 +6814,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 44,
       height: 44,
       borderRadius: 22,
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: 12,
@@ -6842,7 +6842,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
@@ -6852,7 +6852,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     messagesArea: {
       flex: 1,
       padding: 16,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
 
     modernMessageBubble: {
@@ -6869,13 +6869,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     myMessageBubble: {
       alignSelf: 'flex-end',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderBottomRightRadius: 4,
     },
 
     otherMessageBubble: {
       alignSelf: 'flex-start',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomLeftRadius: 4,
       borderWidth: 1,
       borderColor: colors.border,
@@ -6899,7 +6899,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontSize: 12,
       fontWeight: '600',
       marginBottom: 4,
-      color: colors.primary,
+      color: #00FF88,
     },
 
     modernMessageTime: {
@@ -6917,7 +6917,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     modernMessageInput: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderTopWidth: 1,
       borderTopColor: colors.border,
       padding: 16,
@@ -6927,7 +6927,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     inputContainer: {
       flexDirection: 'row',
       alignItems: 'flex-end',
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderRadius: 24,
       borderWidth: 1,
       borderColor: colors.border,
@@ -6961,8 +6961,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     sendButtonActive: {
-      backgroundColor: colors.primary,
-      shadowColor: colors.primary,
+      backgroundColor: #00FF88,
+      shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.3,
       shadowRadius: 4,
@@ -6998,7 +6998,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       position: 'absolute',
       top: 80,
       right: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       borderWidth: 1,
       borderColor: colors.border,
@@ -7039,7 +7039,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     editModalContent: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       padding: 24,
       minWidth: 300,
@@ -7060,12 +7060,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     editModalInput: {
       borderWidth: 2,
-      borderColor: colors.primary,
+      borderColor: #00FF88,
       borderRadius: 12,
       padding: 16,
       fontSize: 16,
       color: colors.text,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       marginBottom: 20,
     },
 
@@ -7095,7 +7095,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     saveButton: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
     },
 
     cancelButtonText: {
@@ -7110,7 +7110,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontWeight: '600',
     },
     fixedChannelsSection: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       padding: 16,
       marginBottom: 16,
@@ -7120,7 +7120,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     privateChatSection: {
       flex: 1,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       padding: 16,
       borderWidth: 1,
@@ -7151,7 +7151,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     fixedChannel: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
 
     emergencyChannel: {
@@ -7192,7 +7192,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     newChatButton: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingHorizontal: 12,
       paddingVertical: 8,
       borderRadius: 20,
@@ -7211,7 +7211,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 12,
       borderRadius: 8,
       marginBottom: 8,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderWidth: 1,
       borderColor: colors.border,
     },
@@ -7220,7 +7220,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 36,
       height: 36,
       borderRadius: 18,
-      backgroundColor: colors.primary + '20',
+      backgroundColor: #00FF88 + '20',
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: 12,
@@ -7254,7 +7254,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     unreadBadge: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderRadius: 8,
       minWidth: 16,
       height: 16,
@@ -7298,7 +7298,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       justifyContent: 'space-between',
       padding: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -7315,7 +7315,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       position: 'absolute',
       top: 70,
       right: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 8,
       borderWidth: 1,
       borderColor: colors.border,
@@ -7367,7 +7367,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 12,
       fontSize: 16,
       color: colors.text,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       minWidth: 250,
       marginBottom: 16,
     },
@@ -7385,7 +7385,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     newChatButton: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderRadius: 20,
       width: 40,
       height: 40,
@@ -7409,7 +7409,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 50,
       height: 50,
       borderRadius: 25,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: 12,
@@ -7442,7 +7442,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     unreadBadge: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderRadius: 10,
       minWidth: 20,
       height: 20,
@@ -7462,20 +7462,20 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       justifyContent: 'space-between',
       padding: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
     chatContainer: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
     chatHeader: {
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 16,
       paddingVertical: 12,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -7516,7 +7516,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     
     myMessageBubble: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderBottomRightRadius: 4,
     },
     
@@ -7548,11 +7548,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     senderName: {
       fontSize: 12,
       fontWeight: '600',
-      color: colors.primary,
+      color: #00FF88,
       marginBottom: 4,
     },
     messageInputContainer: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderTopWidth: 1,
       borderTopColor: colors.border,
       position: 'absolute',
@@ -7578,13 +7578,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginRight: 8,
       fontSize: 16,
       color: colors.text,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
     sendButton: {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -7606,7 +7606,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 48,
       height: 48,
       borderRadius: 24,
-      backgroundColor: colors.primary + '20',
+      backgroundColor: #00FF88 + '20',
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 12,
@@ -7651,7 +7651,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     // Channel Tabs
     channelTabs: {
       flexDirection: 'row',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       paddingHorizontal: 8,
       paddingVertical: 8,
       borderBottomWidth: 1,
@@ -7665,11 +7665,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 8,
       borderRadius: 20,
       marginHorizontal: 4,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
     
     activeChannelTab: {
-      backgroundColor: colors.primary + '20',
+      backgroundColor: #00FF88 + '20',
     },
     
     channelTabText: {
@@ -7679,7 +7679,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     
     activeChannelTabText: {
-      color: colors.primary,
+      color: #00FF88,
       fontWeight: '600',
     },
 
@@ -7698,7 +7698,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     header: {
       paddingHorizontal: 20,
       paddingVertical: 16,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -7743,7 +7743,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     gpsButton: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingHorizontal: 12,
       paddingVertical: 8,
       borderRadius: 8,
@@ -7763,14 +7763,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     mapThumbnail: {
       borderRadius: 12,
       overflow: 'hidden',
-      elevation: 4,
+      elevation: 8,
       shadowColor: colors.shadow,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
       shadowRadius: 8,
     },
     mapPreview: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       padding: 20,
       alignItems: 'center',
       justifyContent: 'center',
@@ -7804,7 +7804,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     mapOpenButton: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingHorizontal: 16,
       paddingVertical: 8,
       borderRadius: 20,
@@ -7822,7 +7822,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     // Admin Settings Modal Styles
     adminSettingsContainer: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: isSmallScreen ? 16 : 20,
       width: isSmallScreen ? '98%' : '95%',
       maxWidth: isSmallScreen ? '100%' : 600,
@@ -7840,7 +7840,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: isSmallScreen ? 16 : 20,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
-      backgroundColor: colors.primary + '10',
+      backgroundColor: #00FF88 + '10',
       borderTopLeftRadius: isSmallScreen ? 16 : 20,
       borderTopRightRadius: isSmallScreen ? 16 : 20,
     },
@@ -7854,7 +7854,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: isSmallScreen ? 44 : 60,
       height: isSmallScreen ? 44 : 60,
       borderRadius: isSmallScreen ? 22 : 30,
-      backgroundColor: colors.primary + '15',
+      backgroundColor: #00FF88 + '15',
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: isSmallScreen ? 12 : 16,
@@ -7884,7 +7884,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.2,
       shadowRadius: 4,
-      elevation: 4,
+      elevation: 8,
     },
     adminSaveButtonText: {
       color: '#FFFFFF',
@@ -7893,7 +7893,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginLeft: 6,
     },
     currentConfigContainer: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       padding: 16,
       borderRadius: 12,
       borderWidth: 1,
@@ -7908,7 +7908,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     
     // Neue Admin-Styles
     vacationCard: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       padding: isSmallScreen ? 12 : 16,
       borderRadius: 12,
       marginBottom: 16,
@@ -7974,7 +7974,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginTop: 12,
     },
     attendanceCard: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       padding: isSmallScreen ? 12 : 16,
       borderRadius: 12,
       marginBottom: 12,
@@ -8009,7 +8009,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontStyle: 'italic',
     },
     teamCard: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       padding: isSmallScreen ? 12 : 16,
       borderRadius: 12,
       marginBottom: 16,
@@ -8056,7 +8056,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 8,
       paddingVertical: 6,
       borderRadius: 8,
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
       borderColor: colors.border,
     },
@@ -8068,7 +8068,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     
     // Benutzerübersicht Styles
     userOverviewCard: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       padding: isSmallScreen ? 16 : 20,
       borderRadius: 16,
       marginBottom: 16,
@@ -8079,7 +8079,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
     },
     userOverviewHeader: {
       flexDirection: 'row',
@@ -8146,24 +8146,24 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
       shadowRadius: 4,
-      elevation: 4,
+      elevation: 8,
     },
     
     // Modern Screen Styles
     modernScreen: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
     },
     modernScreenHeader: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       marginHorizontal: 16,
       marginTop: 16,
       marginBottom: 8,
       padding: 20,
       borderRadius: 20,
-      elevation: 4,
+      elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
@@ -8175,7 +8175,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 56,
       height: 56,
       borderRadius: 28,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 16,
@@ -8204,7 +8204,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 24,
       justifyContent: 'center',
       alignItems: 'center',
-      elevation: 4,
+      elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -8219,11 +8219,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     
     // Modern Form Styles
     modernFormCard: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 20,
       padding: 24,
       marginBottom: 20,
-      elevation: 4,
+      elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
@@ -8240,7 +8240,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 56,
       height: 56,
       borderRadius: 28,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 16,
@@ -8270,7 +8270,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernInputContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderWidth: 2,
       borderColor: colors.border,
       borderRadius: 16,
@@ -8345,12 +8345,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingVertical: 16,
       paddingHorizontal: 20,
       borderRadius: 12,
       marginTop: 20,
-      elevation: 4,
+      elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -8366,11 +8366,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       paddingVertical: 20,
       borderRadius: 16,
       marginBottom: 16,
-      elevation: 4,
+      elevation: 8,
       shadowColor: '#000000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -8420,7 +8420,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       padding: 20,
     },
     premiumModalContainer: {
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderRadius: 24,
       width: '100%',
       maxWidth: isSmallScreen ? '100%' : 600,
@@ -8432,7 +8432,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       elevation: 25,
     },
     premiumModalHeader: {
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
       paddingVertical: 20,
@@ -8481,7 +8481,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     // Premium Vacation Card Styles
     premiumVacationCard: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 16,
       marginBottom: 16,
       marginHorizontal: 16,
@@ -8496,7 +8496,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       padding: 16,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -8504,7 +8504,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 44,
       height: 44,
       borderRadius: 22,
-      backgroundColor: colors.primary + '15',
+      backgroundColor: #00FF88 + '15',
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 12,
@@ -8557,7 +8557,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       padding: 16,
       gap: 12,
-      backgroundColor: colors.background + '80',
+      backgroundColor: #000000 + '80',
     },
     premiumActionButton: {
       flex: 1,
@@ -8582,7 +8582,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 100,
       height: 100,
       borderRadius: 50,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       justifyContent: 'center',
       alignItems: 'center',
       marginBottom: 20,
@@ -8607,16 +8607,16 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       paddingVertical: 12,
       paddingHorizontal: 16,
-      backgroundColor: colors.primary + '10',
+      backgroundColor: #00FF88 + '10',
       borderWidth: 2,
-      borderColor: colors.primary + '30',
+      borderColor: #00FF88 + '30',
       borderStyle: 'dashed',
       borderRadius: 12,
       marginBottom: 8,
     },
     addMemberText: {
       fontSize: 14,
-      color: colors.primary,
+      color: #00FF88,
       fontWeight: '600',
       marginLeft: 8,
     },
@@ -8631,7 +8631,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernSectionHeader: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       paddingVertical: 16,
       paddingHorizontal: 20,
       borderRadius: 16,
@@ -8640,13 +8640,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
-      elevation: 4,
+      elevation: 8,
     },
     sectionIconContainer: {
       width: 48,
       height: 48,
       borderRadius: 24,
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 16,
@@ -8669,7 +8669,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.primary + '15',
+      backgroundColor: #00FF88 + '15',
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -8678,7 +8678,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     confirmButton: {
       paddingHorizontal: 16,
       paddingVertical: 8,
-      backgroundColor: colors.primary,
+      backgroundColor: #00FF88,
       borderRadius: 20,
     },
     confirmButtonText: {
@@ -8687,7 +8687,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       fontWeight: '600',
     },
     userSelectionCard: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       borderRadius: 12,
       marginBottom: 12,
       marginHorizontal: 16,
@@ -8740,7 +8740,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginHorizontal: 16,
     },
     teamCard: {
-      backgroundColor: colors.surface,
+      backgroundColor: rgba(255, 255, 255, 0.08),
       marginHorizontal: 16,
       marginBottom: 16,
       borderRadius: 12,
@@ -8825,7 +8825,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       width: 80,
       height: 80,
       borderRadius: 16,
-      backgroundColor: colors.background,
+      backgroundColor: #000000,
       borderWidth: 2,
       borderColor: colors.border,
       borderStyle: 'dashed',
@@ -8872,14 +8872,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         </TouchableOpacity>
         
         <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.primary }]}
+          style={[dynamicStyles.statCard, { borderLeftColor: #00FF88 }]}
           onPress={() => setActiveTab('team')}
           activeOpacity={0.7}
         >
           <View style={dynamicStyles.statContent}>
             <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.primary + '15' }]}>
-                <Ionicons name="people" size={24} color={colors.primary} />
+              <View style={[dynamicStyles.statIconContainer, { backgroundColor: #00FF88 + '15' }]}>
+                <Ionicons name="people" size={24} color={#00FF88} />
               </View>
               <View style={dynamicStyles.statTrend}>
                 <Ionicons name="checkmark-circle" size={16} color={colors.success} />
@@ -8920,11 +8920,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           onPress={openAllIncidentsModal}
           activeOpacity={0.7}
         >
-          <Ionicons name="time" size={24} color={colors.primary} />
+          <Ionicons name="time" size={24} color={#00FF88} />
           <Text style={dynamicStyles.cardTitle}>Aktuelle Vorfälle</Text>
           <View style={dynamicStyles.cardHeaderRight}>
             {recentIncidents.length > 0 && (
-              <View style={[dynamicStyles.statusCount, { backgroundColor: colors.primary }]}>
+              <View style={[dynamicStyles.statusCount, { backgroundColor: #00FF88 }]}>
                 <Text style={dynamicStyles.statusCountText}>{recentIncidents.length}</Text>
               </View>
             )}
@@ -8934,7 +8934,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         
         {recentIncidents.length === 0 ? (
           <View style={dynamicStyles.emptyState}>
-            <Ionicons name="shield-checkmark" size={64} color={colors.primary} style={dynamicStyles.emptyIcon} />
+            <Ionicons name="shield-checkmark" size={64} color={#00FF88} style={dynamicStyles.emptyIcon} />
             <Text style={dynamicStyles.emptyText}>Keine aktuellen Vorfälle</Text>
             <Text style={dynamicStyles.emptySubtext}>
               Derzeit sind keine Vorfälle gemeldet 🛡️
@@ -9068,7 +9068,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               <Text style={dynamicStyles.summaryLabel}>Mitglieder</Text>
             </View>
             <View style={dynamicStyles.summaryItem}>
-              <Text style={[dynamicStyles.summaryNumber, { color: colors.primary }]}>
+              <Text style={[dynamicStyles.summaryNumber, { color: #00FF88 }]}>
                 {chatMessages.length}
               </Text>
               <Text style={dynamicStyles.summaryLabel}>Nachrichten</Text>
@@ -9225,7 +9225,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       {/* MODERNER ADMIN HEADER */}
       <View style={dynamicStyles.modernScreenHeader}>
         <View style={dynamicStyles.modernScreenHeaderIcon}>
-          <Ionicons name="shield-checkmark" size={32} color={colors.primary} />
+          <Ionicons name="shield-checkmark" size={32} color={#00FF88} />
         </View>
         <View style={dynamicStyles.modernScreenHeaderText}>
           <Text style={dynamicStyles.modernScreenTitle}>Admin-Dashboard</Text>
@@ -9255,8 +9255,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           activeOpacity={0.8}
         >
           <View style={dynamicStyles.modernFormHeader}>
-            <View style={[dynamicStyles.modernFormIcon, { backgroundColor: colors.primary + '15' }]}>
-              <Ionicons name="settings" size={28} color={colors.primary} />
+            <View style={[dynamicStyles.modernFormIcon, { backgroundColor: #00FF88 + '15' }]}>
+              <Ionicons name="settings" size={28} color={#00FF88} />
             </View>
             <View>
               <Text style={dynamicStyles.modernFormTitle}>App-Konfiguration</Text>
@@ -9327,7 +9327,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         </TouchableOpacity>
 
           <TouchableOpacity 
-            style={[dynamicStyles.modernAdminButton, { backgroundColor: colors.primary }]}
+            style={[dynamicStyles.modernAdminButton, { backgroundColor: #00FF88 }]}
             onPress={() => {
               setShowVacationManagementModal(true);
               loadPendingVacations();
@@ -9485,7 +9485,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             loadUsersByStatus();
             loadTeamStatus();
           }}>
-            <Ionicons name="refresh" size={24} color={colors.primary} />
+            <Ionicons name="refresh" size={24} color={#00FF88} />
           </TouchableOpacity>
         </View>
       </View>
@@ -9709,7 +9709,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             <Ionicons name="add" size={20} color="#FFFFFF" />
           </TouchableOpacity>
           <TouchableOpacity onPress={() => loadReports()}>
-            <Ionicons name="refresh" size={24} color={colors.primary} />
+            <Ionicons name="refresh" size={24} color={#00FF88} />
           </TouchableOpacity>
         </View>
       </View>
@@ -9723,7 +9723,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         <View style={[dynamicStyles.card, dynamicStyles.professionalCard]}>
           <View style={dynamicStyles.professionalHeader}>
             <View style={dynamicStyles.professionalIconContainer}>
-              <Ionicons name="document" size={32} color={colors.primary} />
+              <Ionicons name="document" size={32} color={#00FF88} />
             </View>
             <View style={dynamicStyles.professionalTitleContainer}>
               <Text style={dynamicStyles.professionalTitle}>📝 Neuen Bericht erstellen</Text>
@@ -9732,7 +9732,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           </View>
           
           <TouchableOpacity 
-            style={[dynamicStyles.professionalActionButton, { backgroundColor: colors.primary }]}
+            style={[dynamicStyles.professionalActionButton, { backgroundColor: #00FF88 }]}
             onPress={createNewReport}
             activeOpacity={0.8}
           >
@@ -9745,7 +9745,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         {/* Berichte Statistiken */}
         <View style={dynamicStyles.card}>
           <View style={dynamicStyles.cardHeader}>
-            <Ionicons name="bar-chart" size={24} color={colors.primary} />
+            <Ionicons name="bar-chart" size={24} color={#00FF88} />
             <Text style={dynamicStyles.cardTitle}>Übersicht</Text>
           </View>
           
@@ -9783,16 +9783,16 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         {/* Alle Berichte */}
         <View style={dynamicStyles.card}>
           <View style={dynamicStyles.cardHeader}>
-            <Ionicons name="folder-open" size={24} color={colors.primary} />
+            <Ionicons name="folder-open" size={24} color={#00FF88} />
             <Text style={dynamicStyles.cardTitle}>Alle Berichte</Text>
             <TouchableOpacity onPress={createNewReport}>
-              <Ionicons name="add-circle" size={20} color={colors.primary} />
+              <Ionicons name="add-circle" size={20} color={#00FF88} />
             </TouchableOpacity>
           </View>
           
           {loading ? (
             <View style={dynamicStyles.emptyState}>
-              <ActivityIndicator size="large" color={colors.primary} />
+              <ActivityIndicator size="large" color={#00FF88} />
               <Text style={dynamicStyles.emptyText}>Lade Berichte...</Text>
             </View>
           ) : reports.length === 0 ? (
@@ -9822,19 +9822,19 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   style={[dynamicStyles.incidentCard, 
                     { 
                       borderLeftColor: report.status === 'draft' ? colors.warning : 
-                                      report.status === 'submitted' ? colors.success : colors.primary,
-                      backgroundColor: report.status === 'draft' ? colors.warning + '10' : colors.surface
+                                      report.status === 'submitted' ? colors.success : #00FF88,
+                      backgroundColor: report.status === 'draft' ? colors.warning + '10' : rgba(255, 255, 255, 0.08)
                     }
                   ]}
                   onPress={() => editReport(report)}
                 >
                   <View style={[dynamicStyles.incidentIcon, 
-                    { backgroundColor: (report.status === 'draft' ? colors.warning : colors.primary) + '20' }
+                    { backgroundColor: (report.status === 'draft' ? colors.warning : #00FF88) + '20' }
                   ]}>
                     <Ionicons 
                       name={report.status === 'draft' ? 'create' : 'document-text'} 
                       size={24} 
-                      color={report.status === 'draft' ? colors.warning : colors.primary} 
+                      color={report.status === 'draft' ? colors.warning : #00FF88} 
                     />
                   </View>
                   <View style={dynamicStyles.incidentContent}>
@@ -9860,7 +9860,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                       dynamicStyles.incidentStatus,
                       { 
                         color: report.status === 'draft' ? colors.warning : 
-                               report.status === 'submitted' ? colors.success : colors.primary 
+                               report.status === 'submitted' ? colors.success : #00FF88 
                       }
                     ]}>
                       📊 Status: {report.status === 'draft' ? '📝 Entwurf' : 
@@ -9876,7 +9876,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   </View>
                   <View style={dynamicStyles.reportActions}>
                     <TouchableOpacity 
-                      style={[dynamicStyles.editButton, { backgroundColor: colors.primary, marginRight: 4 }]}
+                      style={[dynamicStyles.editButton, { backgroundColor: #00FF88, marginRight: 4 }]}
                       onPress={(e) => {
                         e.stopPropagation();
                         viewReportDetails(report);
@@ -9933,7 +9933,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         <Text style={dynamicStyles.screenTitle}>⏰ Schichtverwaltung</Text>
         <View style={dynamicStyles.headerActions}>
           <TouchableOpacity onPress={() => loadData()}>
-            <Ionicons name="refresh" size={24} color={colors.primary} />
+            <Ionicons name="refresh" size={24} color={#00FF88} />
           </TouchableOpacity>
         </View>
       </View>
@@ -9944,7 +9944,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <TouchableOpacity 
             style={[dynamicStyles.card, {
               minHeight: 100,
-              backgroundColor: (profileData.assigned_district || user?.assigned_district) ? colors.surface : colors.warning + '10',
+              backgroundColor: (profileData.assigned_district || user?.assigned_district) ? rgba(255, 255, 255, 0.08) : colors.warning + '10',
               marginBottom: 16
             }]}
             onPress={() => {
@@ -9959,7 +9959,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             activeOpacity={0.8}
           >
             <View style={dynamicStyles.cardHeader}>
-              <Ionicons name="location" size={24} color={colors.primary} />
+              <Ionicons name="location" size={24} color={#00FF88} />
               <Text style={dynamicStyles.cardTitle}>🗺️ Mein Arbeitsbezirk</Text>
               <View style={dynamicStyles.cardHeaderRight}>
                 <View style={[dynamicStyles.statusBadge, { 
@@ -9983,7 +9983,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             <View style={dynamicStyles.summaryRow}>
               <View style={dynamicStyles.summaryItem}>
                 <Text style={[dynamicStyles.summaryNumber, { 
-                  color: (profileData.assigned_district || user?.assigned_district) ? colors.primary : colors.warning, 
+                  color: (profileData.assigned_district || user?.assigned_district) ? #00FF88 : colors.warning, 
                   fontSize: 14 
                 }]}>
                   {/* ✅ Nur anzeigen wenn zugewiesen */}
@@ -10001,7 +10001,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <Text style={dynamicStyles.summaryLabel}>Arbeitsgebiet</Text>
               </View>
               <View style={dynamicStyles.summaryItem}>
-                <Text style={[dynamicStyles.summaryNumber, { color: colors.primary, fontSize: 12 }]}>
+                <Text style={[dynamicStyles.summaryNumber, { color: #00FF88, fontSize: 12 }]}>
                   Antippen für Details
                 </Text>
                 <Text style={dynamicStyles.summaryLabel}>Info</Text>
@@ -10043,7 +10043,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <TouchableOpacity 
             style={[dynamicStyles.card, {
               minHeight: 100,
-              backgroundColor: (profileData.patrol_team || user?.patrol_team) ? colors.surface : colors.warning + '10',
+              backgroundColor: (profileData.patrol_team || user?.patrol_team) ? rgba(255, 255, 255, 0.08) : colors.warning + '10',
               marginBottom: 16
             }]}
             onPress={() => {
@@ -10057,7 +10057,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             activeOpacity={0.8}
           >
             <View style={dynamicStyles.cardHeader}>
-              <Ionicons name="people" size={24} color={colors.primary} />
+              <Ionicons name="people" size={24} color={#00FF88} />
               <Text style={dynamicStyles.cardTitle}>👥 Mein Team</Text>
               <View style={dynamicStyles.cardHeaderRight}>
                 <View style={[dynamicStyles.statusBadge, { 
@@ -10080,7 +10080,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             <View style={dynamicStyles.summaryRow}>
               <View style={dynamicStyles.summaryItem}>
                 <Text style={[dynamicStyles.summaryNumber, { 
-                  color: (profileData.patrol_team || user?.patrol_team) ? colors.primary : colors.warning, 
+                  color: (profileData.patrol_team || user?.patrol_team) ? #00FF88 : colors.warning, 
                   fontSize: 14 
                 }]}>
                   {(profileData.patrol_team || user?.patrol_team || user?.team) ? 
@@ -10097,7 +10097,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <Text style={dynamicStyles.summaryLabel}>Rolle</Text>
               </View>
               <View style={dynamicStyles.summaryItem}>
-                <Text style={[dynamicStyles.summaryNumber, { color: colors.primary, fontSize: 12 }]}>
+                <Text style={[dynamicStyles.summaryNumber, { color: #00FF88, fontSize: 12 }]}>
                   Antippen für Details
                 </Text>
                 <Text style={dynamicStyles.summaryLabel}>Info</Text>
@@ -10160,7 +10160,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       <View style={dynamicStyles.header}>
         <View style={dynamicStyles.modernHeaderContainer}>
           <View style={dynamicStyles.headerIconContainer}>
-            <Ionicons name="people-circle" size={32} color={colors.primary} />
+            <Ionicons name="people-circle" size={32} color={#00FF88} />
           </View>
           <View style={dynamicStyles.headerTextContainer}>
             <Text style={dynamicStyles.modernTitle}>Personendatenbank</Text>
@@ -10169,7 +10169,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             </Text>
           </View>
           <TouchableOpacity
-            style={[dynamicStyles.headerActionButton, { backgroundColor: colors.primary }]}
+            style={[dynamicStyles.headerActionButton, { backgroundColor: #00FF88 }]}
             onPress={createNewPerson}
           >
             <Ionicons name="add" size={24} color="#FFFFFF" />
@@ -10187,8 +10187,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <Text style={[dynamicStyles.dbStatNumber, { color: colors.error }]}>{personStats.wanted_persons}</Text>
           <Text style={dynamicStyles.dbStatLabel}>Gesucht</Text>
         </View>
-        <View style={[dynamicStyles.dbStatCard, { backgroundColor: colors.primary + '20', borderColor: colors.primary }]}>
-          <Text style={[dynamicStyles.dbStatNumber, { color: colors.primary }]}>{personStats.total_persons}</Text>
+        <View style={[dynamicStyles.dbStatCard, { backgroundColor: #00FF88 + '20', borderColor: #00FF88 }]}>
+          <Text style={[dynamicStyles.dbStatNumber, { color: #00FF88 }]}>{personStats.total_persons}</Text>
           <Text style={dynamicStyles.dbStatLabel}>Gesamt</Text>
         </View>
       </View>
@@ -10283,7 +10283,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       <ScrollView showsVerticalScrollIndicator={false}>
         {databaseLoading ? (
           <View style={dynamicStyles.loadingContainer}>
-            <ActivityIndicator size="large" color={colors.primary} />
+            <ActivityIndicator size="large" color={#00FF88} />
             <Text style={dynamicStyles.loadingText}>Lade Personen...</Text>
           </View>
         ) : (
@@ -10349,7 +10349,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     {
                       borderLeftColor: person.status === 'vermisst' ? colors.warning :
                                      person.status === 'gesucht' ? colors.error :
-                                    colors.primary
+                                    #00FF88
                     }
                   ]}
                   onPress={() => {
@@ -10370,7 +10370,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                       {
                         color: person.status === 'vermisst' ? colors.warning :
                                person.status === 'gesucht' ? colors.error :
-                               person.status === 'gefunden' ? colors.success : colors.primary
+                               person.status === 'gefunden' ? colors.success : #00FF88
                       }
                     ]}>
                       📊 Status: {person.status === 'vermisst' ? '⚠️ Vermisst' :
@@ -10438,14 +10438,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         <TouchableOpacity onPress={() => {
           loadAllIncidents();
         }}>
-          <Ionicons name="refresh" size={24} color={colors.primary} />
+          <Ionicons name="refresh" size={24} color={#00FF88} />
         </TouchableOpacity>
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false}>
         {incidentsLoading ? (
           <View style={dynamicStyles.loadingContainer}>
-            <ActivityIndicator size="large" color={colors.primary} />
+            <ActivityIndicator size="large" color={#00FF88} />
             <Text style={dynamicStyles.loadingText}>Lade alle Vorfälle...</Text>
           </View>
         ) : (
@@ -10618,7 +10618,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               </Text>
             </View>
             <TouchableOpacity 
-              style={[dynamicStyles.modernScreenAction, { backgroundColor: colors.primary }]}
+              style={[dynamicStyles.modernScreenAction, { backgroundColor: #00FF88 }]}
               onPress={() => {
                 Alert.alert('ℹ️ Hilfe', 'Füllen Sie alle Felder aus und senden Sie den Vorfall ab. Ihr GPS-Standort wird automatisch erfasst.');
               }}
@@ -10650,7 +10650,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   Vorfall-Titel *
                 </Text>
                 <View style={dynamicStyles.modernInputContainer}>
-                  <Ionicons name="document-text" size={20} color={colors.primary} style={dynamicStyles.modernInputIcon} />
+                  <Ionicons name="document-text" size={20} color={#00FF88} style={dynamicStyles.modernInputIcon} />
                   <TextInput
                     style={dynamicStyles.modernInput}
                     value={incidentFormData.title}
@@ -10670,7 +10670,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   Beschreibung *
                 </Text>
                 <View style={[dynamicStyles.modernInputContainer, dynamicStyles.modernTextAreaContainer]}>
-                  <Ionicons name="chatbubble-ellipses" size={20} color={colors.primary} style={dynamicStyles.modernInputIcon} />
+                  <Ionicons name="chatbubble-ellipses" size={20} color={#00FF88} style={dynamicStyles.modernInputIcon} />
                   <TextInput
                     style={[dynamicStyles.modernInput, dynamicStyles.modernTextArea]}
                     value={incidentFormData.description}
@@ -10705,7 +10705,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 </Text>
                 <View style={dynamicStyles.modernLocationContainer}>
                   <View style={[dynamicStyles.modernInputContainer, { flex: 1, marginRight: 12 }]}>
-                    <Ionicons name="location" size={20} color={colors.primary} style={dynamicStyles.modernInputIcon} />
+                    <Ionicons name="location" size={20} color={#00FF88} style={dynamicStyles.modernInputIcon} />
                     <TextInput
                       style={dynamicStyles.modernInput}
                       value={incidentFormData.location}
@@ -10792,7 +10792,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   ) : (
                     <View style={dynamicStyles.photoUploadButtons}>
                       <TouchableOpacity 
-                        style={[dynamicStyles.photoButton, { backgroundColor: colors.primary }]}
+                        style={[dynamicStyles.photoButton, { backgroundColor: #00FF88 }]}
                         onPress={pickImageForIncident}
                       >
                         <Ionicons name="images" size={20} color="#FFFFFF" />
@@ -10858,8 +10858,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <View style={[dynamicStyles.shiftModalContainer, { maxHeight: '80%' }]}>
             {/* Header */}
             <View style={dynamicStyles.shiftModernModalHeader}>
-              <View style={[dynamicStyles.shiftModernModalIconContainer, { backgroundColor: colors.primary + '20' }]}>
-                <Ionicons name="calendar" size={28} color={colors.primary} />
+              <View style={[dynamicStyles.shiftModernModalIconContainer, { backgroundColor: #00FF88 + '20' }]}>
+                <Ionicons name="calendar" size={28} color={#00FF88} />
               </View>
               <View style={dynamicStyles.shiftModernModalTitleContainer}>
                 <Text style={dynamicStyles.shiftModernModalTitle}>📅 Meine Urlaubsanträge</Text>
@@ -10884,7 +10884,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <View style={dynamicStyles.shiftFormGroup}>
                   <Text style={dynamicStyles.shiftModernInputLabel}>Von (Datum) *</Text>
                   <View style={dynamicStyles.shiftModernInputContainer}>
-                    <Ionicons name="calendar-outline" size={20} color={colors.primary} />
+                    <Ionicons name="calendar-outline" size={20} color={#00FF88} />
                     <TextInput
                       style={dynamicStyles.shiftModernInput}
                       placeholder="DD.MM.YYYY"
@@ -10898,7 +10898,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <View style={dynamicStyles.shiftFormGroup}>
                   <Text style={dynamicStyles.shiftModernInputLabel}>Bis (Datum) *</Text>
                   <View style={dynamicStyles.shiftModernInputContainer}>
-                    <Ionicons name="calendar-outline" size={20} color={colors.primary} />
+                    <Ionicons name="calendar-outline" size={20} color={#00FF88} />
                     <TextInput
                       style={dynamicStyles.shiftModernInput}
                       placeholder="DD.MM.YYYY"
@@ -10912,7 +10912,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <View style={dynamicStyles.shiftFormGroup}>
                   <Text style={dynamicStyles.shiftModernInputLabel}>Grund/Anlass *</Text>
                   <View style={dynamicStyles.shiftModernInputContainer}>
-                    <Ionicons name="document-text-outline" size={20} color={colors.primary} />
+                    <Ionicons name="document-text-outline" size={20} color={#00FF88} />
                     <TextInput
                       style={dynamicStyles.shiftModernInput}
                       placeholder="Erholungsurlaub, Familienereignis..."
@@ -10925,7 +10925,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 </View>
 
                 <TouchableOpacity
-                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: colors.primary }]}
+                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: #00FF88 }]}
                   onPress={async () => {
                     try {
                       const response = await fetch(`${API_URL}/api/vacations`, {
@@ -10978,7 +10978,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     <View key={vacation.id} style={dynamicStyles.shiftModernVacationCard}>
                       <View>
                         <View style={dynamicStyles.shiftModernInputContainer}>
-                          <Ionicons name="calendar-outline" size={20} color={colors.primary} />
+                          <Ionicons name="calendar-outline" size={20} color={#00FF88} />
                           <Text style={dynamicStyles.shiftModernInput}>
                             {vacation.start_date} bis {vacation.end_date}
                           </Text>
@@ -11059,7 +11059,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             
             {/* Theme Toggle */}
             <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : colors.surface }]}
+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : rgba(255, 255, 255, 0.08) }]}
               onPress={toggleTheme}
             >
               <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
@@ -11217,7 +11217,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             
             <View style={dynamicStyles.profileHeaderContent}>
               <View style={dynamicStyles.profileIconContainer}>
-                <Ionicons name="person-circle" size={48} color={colors.primary} />
+                <Ionicons name="person-circle" size={48} color={#00FF88} />
               </View>
               <View style={dynamicStyles.profileTitleContainer}>
                 <Text style={dynamicStyles.profileModalTitle}>Profil bearbeiten</Text>
@@ -11273,7 +11273,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 ) : (
                   <View style={dynamicStyles.photoUploadButtons}>
                     <TouchableOpacity 
-                      style={[dynamicStyles.photoButton, { backgroundColor: colors.primary }]}
+                      style={[dynamicStyles.photoButton, { backgroundColor: #00FF88 }]}
                       onPress={async () => {
                         const photo = await pickImageForUser();
                         if (photo) setProfileData({...profileData, photo});
@@ -11371,7 +11371,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   {status}
                 </Text>
                 {userStatus === status && (
-                  <Ionicons name="checkmark-circle" size={24} color={colors.primary} />
+                  <Ionicons name="checkmark-circle" size={24} color={#00FF88} />
                 )}
               </TouchableOpacity>
             ))}
@@ -11496,7 +11496,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>Vorfall Details</Text>
             <TouchableOpacity onPress={() => openIncidentMap(selectedIncident)}>
-              <Ionicons name="map" size={24} color={colors.primary} />
+              <Ionicons name="map" size={24} color={#00FF88} />
             </TouchableOpacity>
           </View>
 
@@ -11610,7 +11610,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             
             <View style={dynamicStyles.profileHeaderContent}>
               <View style={dynamicStyles.profileIconContainer}>
-                <Ionicons name="document-text" size={32} color={colors.primary} />
+                <Ionicons name="document-text" size={32} color={#00FF88} />
               </View>
               <Text style={dynamicStyles.profileTitle}>📝 Bericht erstellen</Text>
               <Text style={dynamicStyles.profileSubtitle}>
@@ -11706,7 +11706,7 @@ Beispielinhalt:
                   ) : (
                     <View style={dynamicStyles.photoUploadButtons}>
                       <TouchableOpacity 
-                        style={[dynamicStyles.photoButton, { backgroundColor: colors.primary }]}
+                        style={[dynamicStyles.photoButton, { backgroundColor: #00FF88 }]}
                         onPress={async () => {
                           const photo = await pickImageForIncident();
                           if (photo) setReportFormData(prev => ({ ...prev, images: [photo] }));
@@ -11792,7 +11792,7 @@ Beispielinhalt:
                 
                 <View style={dynamicStyles.adminHeaderContent}>
                   <View style={dynamicStyles.adminIconContainer}>
-                    <Ionicons name="settings" size={isSmallScreen ? 32 : 48} color={colors.primary} />
+                    <Ionicons name="settings" size={isSmallScreen ? 32 : 48} color={#00FF88} />
                   </View>
                   <View style={dynamicStyles.adminTitleContainer}>
                     <Text style={dynamicStyles.adminModalTitle}>Admin Einstellungen</Text>
@@ -11947,7 +11947,7 @@ Beispielinhalt:
                   </View>
 
                   <TouchableOpacity 
-                    style={[dynamicStyles.colorApplyButton, { backgroundColor: appConfig.primary_color || colors.primary }]}
+                    style={[dynamicStyles.colorApplyButton, { backgroundColor: appConfig.primary_color || #00FF88 }]}
                     onPress={() => {
                       Alert.alert(
                         '🎨 Farben anwenden',
@@ -11997,7 +11997,7 @@ Beispielinhalt:
                         style={dynamicStyles.iconUploadButton}
                         onPress={pickIconForApp}
                       >
-                        <Ionicons name="image" size={32} color={colors.primary} />
+                        <Ionicons name="image" size={32} color={#00FF88} />
                         <Text style={dynamicStyles.iconUploadText}>App-Icon auswählen</Text>
                       </TouchableOpacity>
                     )}
@@ -12067,7 +12067,7 @@ Beispielinhalt:
               disabled={savingPerson}
             >
               {savingPerson ? (
-                <ActivityIndicator color={colors.primary} size="small" />
+                <ActivityIndicator color={#00FF88} size="small" />
               ) : (
                 <Text style={dynamicStyles.saveButtonText}>Speichern</Text>
               )}
@@ -12114,7 +12114,7 @@ Beispielinhalt:
                   ) : (
                     <View style={dynamicStyles.photoUploadButtons}>
                       <TouchableOpacity 
-                        style={[dynamicStyles.photoButton, { backgroundColor: colors.primary }]}
+                        style={[dynamicStyles.photoButton, { backgroundColor: #00FF88 }]}
                         onPress={pickImageForPerson}
                       >
                         <Ionicons name="images" size={20} color="#FFFFFF" />
@@ -12378,7 +12378,7 @@ Beispielinhalt:
                 >
                   <View style={dynamicStyles.userSelectionHeader}>
                     <View style={dynamicStyles.userAvatarContainer}>
-                      <Ionicons name="person" size={20} color={colors.primary} />
+                      <Ionicons name="person" size={20} color={#00FF88} />
                     </View>
                     <View style={dynamicStyles.userSelectionInfo}>
                       <Text style={dynamicStyles.userSelectionName}>{user.username}</Text>
@@ -12437,8 +12437,8 @@ Beispielinhalt:
               }}
               style={dynamicStyles.editHeaderButton}
             >
-              <Ionicons name="create" size={20} color={colors.primary} />
-              <Text style={[dynamicStyles.saveButtonText, { color: colors.primary }]}>Bearbeiten</Text>
+              <Ionicons name="create" size={20} color={#00FF88} />
+              <Text style={[dynamicStyles.saveButtonText, { color: #00FF88 }]}>Bearbeiten</Text>
             </TouchableOpacity>
           </View>
 
@@ -12512,10 +12512,10 @@ Beispielinhalt:
                       {
                         backgroundColor: selectedPerson.status === 'vermisst' ? colors.warning + '20' :
                                        selectedPerson.status === 'gesucht' ? colors.error + '20' :
-                                       colors.primary + '20',
+                                       #00FF88 + '20',
                         borderColor: selectedPerson.status === 'vermisst' ? colors.warning :
                                    selectedPerson.status === 'gesucht' ? colors.error :
-                                    colors.primary
+                                    #00FF88
                       }
                     ]}>
                       <Text style={[
@@ -12523,7 +12523,7 @@ Beispielinhalt:
                         {
                           color: selectedPerson.status === 'vermisst' ? colors.warning :
                                  selectedPerson.status === 'gesucht' ? colors.error :
-                                  colors.primary
+                                  #00FF88
                         }
                       ]}>
                         {selectedPerson.status === 'vermisst' ? '⚠️ Vermisst' :
@@ -12814,7 +12814,7 @@ Beispielinhalt:
                   {/* Annehmen Button - falls Vorfall noch nicht zugewiesen ist */}
                   {!selectedIncident.assigned_to && (
                     <TouchableOpacity
-                      style={[dynamicStyles.actionButton, { backgroundColor: colors.primary, marginBottom: 12 }]}
+                      style={[dynamicStyles.actionButton, { backgroundColor: #00FF88, marginBottom: 12 }]}
                       onPress={() => {
                         Alert.alert(
                           '👤 Vorfall annehmen',
@@ -12975,7 +12975,7 @@ Beispielinhalt:
             
             <TouchableOpacity 
               style={{
-                backgroundColor: colors.primary,
+                backgroundColor: #00FF88,
                 padding: 16,
                 borderRadius: 12,
                 alignItems: 'center',
@@ -13011,7 +13011,7 @@ Beispielinhalt:
               disabled={!privateMessage.trim() || sendingPrivateMessage}
             >
               {sendingPrivateMessage ? (
-                <ActivityIndicator size="small" color={colors.primary} />
+                <ActivityIndicator size="small" color={#00FF88} />
               ) : (
                 <Text style={[
                   dynamicStyles.saveButtonText,
@@ -13040,7 +13040,7 @@ Beispielinhalt:
                           style={dynamicStyles.userSelectionItem}
                           onPress={() => setSelectedRecipient(user)}
                         >
-                          <Ionicons name="person-circle" size={40} color={colors.primary} />
+                          <Ionicons name="person-circle" size={40} color={#00FF88} />
                           <View style={{ flex: 1, marginLeft: 12 }}>
                             <Text style={dynamicStyles.userSelectionName}>
                               {user.username}
@@ -13065,7 +13065,7 @@ Beispielinhalt:
                   style={dynamicStyles.recipientHeader}
                   onPress={() => setSelectedRecipient(null)}
                 >
-                  <Ionicons name="arrow-back" size={20} color={colors.primary} />
+                  <Ionicons name="arrow-back" size={20} color={#00FF88} />
                   <Text style={dynamicStyles.formLabel}>
                     📩 Nachricht an {selectedRecipient?.username}
                   </Text>
@@ -13136,7 +13136,7 @@ Beispielinhalt:
               disabled={!chatReply.trim() || sendingPrivateMessage}
             >
               {sendingPrivateMessage ? (
-                <ActivityIndicator size="small" color={colors.primary} />
+                <ActivityIndicator size="small" color={#00FF88} />
               ) : (
                 <Text style={[
                   dynamicStyles.saveButtonText,
@@ -13226,7 +13226,7 @@ Beispielinhalt:
               💬 Alle Nachrichten ({allMessages.length})
             </Text>
             <TouchableOpacity onPress={() => loadAllMessages()}>
-              <Ionicons name="refresh" size={20} color={colors.primary} />
+              <Ionicons name="refresh" size={20} color={#00FF88} />
             </TouchableOpacity>
           </View>
 
@@ -13331,14 +13331,14 @@ Beispielinhalt:
               🚨 Alle Vorfälle ({recentIncidents.length})
             </Text>
             <TouchableOpacity onPress={() => loadData()}>
-              <Ionicons name="refresh" size={20} color={colors.primary} />
+              <Ionicons name="refresh" size={20} color={#00FF88} />
             </TouchableOpacity>
           </View>
 
           <ScrollView style={dynamicStyles.modalContent}>
             {recentIncidents.length === 0 ? (
               <View style={dynamicStyles.emptyState}>
-                <Ionicons name="shield-checkmark" size={64} color={colors.primary} style={dynamicStyles.emptyIcon} />
+                <Ionicons name="shield-checkmark" size={64} color={#00FF88} style={dynamicStyles.emptyIcon} />
                 <Text style={dynamicStyles.emptyText}>Keine aktuellen Vorfälle</Text>
                 <Text style={dynamicStyles.emptySubtext}>
                   Derzeit sind keine Vorfälle gemeldet 🛡️
@@ -13480,7 +13480,7 @@ Beispielinhalt:
                       dynamicStyles.detailValue,
                       {
                         color: selectedReport.status === 'draft' ? colors.warning :
-                               selectedReport.status === 'in_progress' ? colors.primary :
+                               selectedReport.status === 'in_progress' ? #00FF88 :
                                selectedReport.status === 'completed' ? colors.success :
                                selectedReport.status === 'archived' ? colors.textMuted : 
                                colors.text
@@ -13508,7 +13508,7 @@ Beispielinhalt:
                   
                   {selectedReport.status !== 'in_progress' && (
                     <TouchableOpacity
-                      style={[dynamicStyles.actionButton, { backgroundColor: colors.primary, marginBottom: 12 }]}
+                      style={[dynamicStyles.actionButton, { backgroundColor: #00FF88, marginBottom: 12 }]}
                       onPress={() => {
                         Alert.alert(
                           '⚙️ Status ändern',
@@ -13731,8 +13731,8 @@ Beispielinhalt:
                 );
               }}
             >
-              <View style={[dynamicStyles.profileActionIcon, { backgroundColor: colors.primary + '20' }]}>
-                <Ionicons name="people" size={24} color={colors.primary} />
+              <View style={[dynamicStyles.profileActionIcon, { backgroundColor: #00FF88 + '20' }]}>
+                <Ionicons name="people" size={24} color={#00FF88} />
               </View>
               <View style={dynamicStyles.profileActionContent}>
                 <Text style={dynamicStyles.profileActionTitle}>Benutzerübersicht</Text>
@@ -13837,8 +13837,8 @@ Beispielinhalt:
               }}
               activeOpacity={0.7}
             >
-              <View style={[dynamicStyles.profileActionIcon, { backgroundColor: colors.primary + '20' }]}>
-                <Ionicons name="people" size={24} color={colors.primary} />
+              <View style={[dynamicStyles.profileActionIcon, { backgroundColor: #00FF88 + '20' }]}>
+                <Ionicons name="people" size={24} color={#00FF88} />
               </View>
               <View style={dynamicStyles.profileActionContent}>
                 <Text style={dynamicStyles.profileActionTitle}>👥 Team zuordnen</Text>
@@ -13931,7 +13931,7 @@ Beispielinhalt:
               {/* Modern Header */}
               <View style={dynamicStyles.shiftModernModalHeader}>
                 <View style={dynamicStyles.shiftModernModalIconContainer}>
-                  <Ionicons name="people" size={28} color={colors.primary} />
+                  <Ionicons name="people" size={28} color={#00FF88} />
                 </View>
                 <View style={dynamicStyles.shiftModernModalTitleContainer}>
                   <Text style={dynamicStyles.shiftModernModalTitle}>👥 Benutzerübersicht</Text>
@@ -13956,7 +13956,7 @@ Beispielinhalt:
                   <View>
                     <Text style={dynamicStyles.shiftModernInputLabel}>Gesamt Benutzer</Text>
                     <View style={dynamicStyles.shiftModernInputContainer}>
-                      <Ionicons name="people" size={20} color={colors.primary} />
+                      <Ionicons name="people" size={20} color={#00FF88} />
                       <Text style={dynamicStyles.shiftModernInput}>{userOverviewList.length} Benutzer registriert</Text>
                     </View>
                   </View>
@@ -13997,7 +13997,7 @@ Beispielinhalt:
                     userOverviewList.map((user, index) => (
                       <View key={user.id || index}>
                         <View style={dynamicStyles.shiftModernInputContainer}>
-                          <Ionicons name={user.role === 'admin' ? 'shield' : 'person'} size={20} color={colors.primary} />
+                          <Ionicons name={user.role === 'admin' ? 'shield' : 'person'} size={20} color={#00FF88} />
                           <Text style={dynamicStyles.shiftModernInput}>{user.username}</Text>
                         </View>
                         <Text style={dynamicStyles.shiftInputHint}>
@@ -14024,7 +14024,7 @@ Beispielinhalt:
                 </TouchableOpacity>
                 
                 <TouchableOpacity
-                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: colors.primary }]}
+                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: #00FF88 }]}
                   onPress={() => {
                     setShowUserOverviewModal(false);
                     setTimeout(() => setShowAddUserModal(true), 100);
@@ -14105,7 +14105,7 @@ Beispielinhalt:
                         <View>
                           <Text style={dynamicStyles.shiftModernInputLabel}>{vacation.user_name}</Text>
                           <View style={dynamicStyles.shiftModernInputContainer}>
-                            <Ionicons name="calendar-outline" size={20} color={colors.primary} />
+                            <Ionicons name="calendar-outline" size={20} color={#00FF88} />
                             <Text style={dynamicStyles.shiftModernInput}>
                               {vacation.start_date} bis {vacation.end_date}
                             </Text>
@@ -14166,7 +14166,7 @@ Beispielinhalt:
                 </TouchableOpacity>
                 
                 <TouchableOpacity
-                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: colors.primary }]}
+                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: #00FF88 }]}
                   onPress={() => loadPendingVacations()}
                 >
                   <Ionicons name="refresh" size={18} color="#FFFFFF" />
@@ -14198,7 +14198,7 @@ Beispielinhalt:
             alignItems: 'center' 
           }}>
             <View style={{
-              backgroundColor: colors.surface,
+              backgroundColor: rgba(255, 255, 255, 0.08),
               borderRadius: 16,
               padding: 24,
               margin: 20,
@@ -14255,7 +14255,7 @@ Beispielinhalt:
                 <View style={{ 
                   height: 120, 
                   marginBottom: 20,
-                  backgroundColor: colors.background,
+                  backgroundColor: #000000,
                   borderRadius: 16,
                   padding: 4,
                   borderWidth: 1,
@@ -14291,18 +14291,18 @@ Beispielinhalt:
                         }}
                         style={{
                           // ✅ MODERNES CARD-DESIGN
-                          backgroundColor: selectedUser?.id === user.id ? colors.primary : colors.surface,
+                          backgroundColor: selectedUser?.id === user.id ? #00FF88 : rgba(255, 255, 255, 0.08),
                           padding: 16,
                           marginHorizontal: 8,
                           borderRadius: 16,
                           width: 120,
                           alignItems: 'center',
                           borderWidth: selectedUser?.id === user.id ? 3 : 1,
-                          borderColor: selectedUser?.id === user.id ? colors.primary : colors.border + '40',
+                          borderColor: selectedUser?.id === user.id ? #00FF88 : colors.border + '40',
                           minHeight: 100,
                           justifyContent: 'center',
                           // Moderner Schatten und Elevation
-                          shadowColor: selectedUser?.id === user.id ? colors.primary : colors.shadow,
+                          shadowColor: selectedUser?.id === user.id ? #00FF88 : colors.shadow,
                           shadowOffset: { width: 0, height: selectedUser?.id === user.id ? 6 : 2 },
                           shadowOpacity: selectedUser?.id === user.id ? 0.3 : 0.1,
                           shadowRadius: selectedUser?.id === user.id ? 8 : 4,
@@ -14327,7 +14327,7 @@ Beispielinhalt:
                             alignItems: 'center',
                             justifyContent: 'center',
                             borderWidth: 2,
-                            borderColor: colors.surface,
+                            borderColor: rgba(255, 255, 255, 0.08),
                             zIndex: 10
                           }}>
                             <Ionicons name="checkmark" size={12} color="#FFFFFF" />
@@ -14368,7 +14368,7 @@ Beispielinhalt:
                           top: 0,
                           bottom: 0,
                           width: 20,
-                          backgroundColor: `linear-gradient(90deg, ${colors.background} 0%, transparent 100%)`,
+                          backgroundColor: `linear-gradient(90deg, ${#000000} 0%, transparent 100%)`,
                           zIndex: 5,
                           borderTopLeftRadius: 16,
                           borderBottomLeftRadius: 16
@@ -14379,7 +14379,7 @@ Beispielinhalt:
                           top: 0,
                           bottom: 0,
                           width: 20,
-                          backgroundColor: `linear-gradient(270deg, ${colors.background} 0%, transparent 100%)`,
+                          backgroundColor: `linear-gradient(270deg, ${#000000} 0%, transparent 100%)`,
                           zIndex: 5,
                           borderTopRightRadius: 16,
                           borderBottomRightRadius: 16
@@ -14403,7 +14403,7 @@ Beispielinhalt:
                           width: selectedUser && availableUsers.findIndex(u => u.id === selectedUser.id) === index ? 12 : 4,
                           height: 4,
                           borderRadius: 2,
-                          backgroundColor: selectedUser && availableUsers.findIndex(u => u.id === selectedUser.id) === index ? colors.primary : colors.border,
+                          backgroundColor: selectedUser && availableUsers.findIndex(u => u.id === selectedUser.id) === index ? #00FF88 : colors.border,
                           marginHorizontal: 2
                         }}
                       />
@@ -14435,12 +14435,12 @@ Beispielinhalt:
                     key={district.id}
                     onPress={() => setSelectedDistrict(district.id)}
                     style={{
-                      backgroundColor: selectedDistrict === district.id ? colors.primary + '20' : colors.card,
+                      backgroundColor: selectedDistrict === district.id ? #00FF88 + '20' : colors.card,
                       padding: 16,
                       marginVertical: 4,
                       borderRadius: 12,
                       borderWidth: 2,
-                      borderColor: selectedDistrict === district.id ? colors.primary : colors.border,
+                      borderColor: selectedDistrict === district.id ? #00FF88 : colors.border,
                       flexDirection: 'row',
                       alignItems: 'center'
                     }}
@@ -14448,7 +14448,7 @@ Beispielinhalt:
                     <Ionicons 
                       name={selectedDistrict === district.id ? "radio-button-on" : "radio-button-off"} 
                       size={20} 
-                      color={selectedDistrict === district.id ? colors.primary : colors.textMuted} 
+                      color={selectedDistrict === district.id ? #00FF88 : colors.textMuted} 
                     />
                     <View style={{ marginLeft: 12, flex: 1 }}>
                       <Text style={{
@@ -14532,7 +14532,7 @@ Beispielinhalt:
                 <TouchableOpacity
                   style={{
                     flex: 1,
-                    backgroundColor: selectedUser && selectedDistrict ? colors.primary : colors.textMuted + '40',
+                    backgroundColor: selectedUser && selectedDistrict ? #00FF88 : colors.textMuted + '40',
                     paddingVertical: 16,
                     paddingHorizontal: 20,
                     borderRadius: 12,
@@ -14666,7 +14666,7 @@ Beispielinhalt:
             alignItems: 'center' 
           }}>
             <View style={{
-              backgroundColor: colors.surface,
+              backgroundColor: rgba(255, 255, 255, 0.08),
               borderRadius: 20,
               padding: 24,
               margin: 16,
@@ -14770,7 +14770,7 @@ Beispielinhalt:
                       borderColor: colors.border
                     }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                        <Ionicons name="location" size={24} color={colors.primary} />
+                        <Ionicons name="location" size={24} color={#00FF88} />
                         <Text style={{
                           fontSize: 18,
                           fontWeight: 'bold',
@@ -14815,7 +14815,7 @@ Beispielinhalt:
                     borderColor: colors.border
                   }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                      <Ionicons name="person" size={24} color={colors.primary} />
+                      <Ionicons name="person" size={24} color={#00FF88} />
                       <Text style={{
                         fontSize: 18,
                         fontWeight: 'bold',
@@ -14866,7 +14866,7 @@ Beispielinhalt:
                     borderColor: colors.border
                   }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                      <Ionicons name="call" size={24} color={colors.primary} />
+                      <Ionicons name="call" size={24} color={#00FF88} />
                       <Text style={{
                         fontSize: 18,
                         fontWeight: 'bold',
@@ -14909,7 +14909,7 @@ Beispielinhalt:
                   marginBottom: 16
                 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                    <Ionicons name="settings" size={24} color={colors.primary} />
+                    <Ionicons name="settings" size={24} color={#00FF88} />
                     <Text style={{
                       fontSize: 18,
                       fontWeight: 'bold',
@@ -15047,7 +15047,7 @@ Beispielinhalt:
               {/* Action Button */}
               <TouchableOpacity
                 style={{
-                  backgroundColor: colors.primary,
+                  backgroundColor: #00FF88,
                   paddingVertical: 16,
                   paddingHorizontal: 24,
                   borderRadius: 16,
@@ -15095,7 +15095,7 @@ Beispielinhalt:
             alignItems: 'center' 
           }}>
             <View style={{
-              backgroundColor: colors.surface,
+              backgroundColor: rgba(255, 255, 255, 0.08),
               borderRadius: 20,
               padding: 24,
               margin: 16,
@@ -15196,7 +15196,7 @@ Beispielinhalt:
                     marginBottom: 16
                   }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                      <Ionicons name="people" size={24} color={colors.primary} />
+                      <Ionicons name="people" size={24} color={#00FF88} />
                       <Text style={{
                         fontSize: 18,
                         fontWeight: 'bold',
@@ -15217,16 +15217,16 @@ Beispielinhalt:
                               flexDirection: 'row',
                               alignItems: 'center',
                               padding: 12,
-                              backgroundColor: teamMember.id === user?.id ? colors.primary + '20' : colors.surface,
+                              backgroundColor: teamMember.id === user?.id ? #00FF88 + '20' : rgba(255, 255, 255, 0.08),
                               borderRadius: 12,
                               borderWidth: 1,
-                              borderColor: teamMember.id === user?.id ? colors.primary : colors.border + '40'
+                              borderColor: teamMember.id === user?.id ? #00FF88 : colors.border + '40'
                             }}>
                               <View style={{
                                 width: 40,
                                 height: 40,
                                 borderRadius: 20,
-                                backgroundColor: colors.primary,
+                                backgroundColor: #00FF88,
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 marginRight: 12
@@ -15311,7 +15311,7 @@ Beispielinhalt:
                   borderColor: colors.border
                 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                    <Ionicons name="information-circle" size={24} color={colors.primary} />
+                    <Ionicons name="information-circle" size={24} color={#00FF88} />
                     <Text style={{
                       fontSize: 18,
                       fontWeight: 'bold',
@@ -15358,7 +15358,7 @@ Beispielinhalt:
               {/* Action Button */}
               <TouchableOpacity
                 style={{
-                  backgroundColor: colors.primary,
+                  backgroundColor: #00FF88,
                   paddingVertical: 16,
                   paddingHorizontal: 24,
                   borderRadius: 16,
@@ -15494,7 +15494,7 @@ Beispielinhalt:
                 </TouchableOpacity>
                 
                 <TouchableOpacity
-                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: colors.primary }]}
+                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: #00FF88 }]}
                   onPress={() => loadUsersByStatus()}
                 >
                   <Ionicons name="refresh" size={18} color="#FFFFFF" />
@@ -15549,7 +15549,7 @@ Beispielinhalt:
                   <View>
                     <Text style={dynamicStyles.shiftModernInputLabel}>Team-Name *</Text>
                     <View style={dynamicStyles.shiftModernInputContainer}>
-                      <Ionicons name="people" size={20} color={colors.primary} />
+                      <Ionicons name="people" size={20} color={#00FF88} />
                       <TextInput
                         style={dynamicStyles.shiftModernInput}
                         value={newTeamData.name}
@@ -15563,7 +15563,7 @@ Beispielinhalt:
                   <View>
                     <Text style={dynamicStyles.shiftModernInputLabel}>Beschreibung</Text>
                     <View style={[dynamicStyles.shiftModernInputContainer, { alignItems: 'flex-start' }]}>
-                      <Ionicons name="document-text-outline" size={20} color={colors.primary} style={{ marginTop: 12 }} />
+                      <Ionicons name="document-text-outline" size={20} color={#00FF88} style={{ marginTop: 12 }} />
                       <TextInput
                         style={[dynamicStyles.shiftModernInput, { 
                           height: 100, 
@@ -15586,7 +15586,7 @@ Beispielinhalt:
                   <View>
                     <Text style={dynamicStyles.shiftModernInputLabel}>Zugewiesener Bezirk</Text>
                     <View style={dynamicStyles.shiftModernInputContainer}>
-                      <Ionicons name="map" size={20} color={colors.primary} />
+                      <Ionicons name="map" size={20} color={#00FF88} />
                       <TextInput
                         style={dynamicStyles.shiftModernInput}
                         value={newTeamData.district}
@@ -15600,7 +15600,7 @@ Beispielinhalt:
                   <View>
                     <Text style={dynamicStyles.shiftModernInputLabel}>Maximale Mitglieder</Text>
                     <View style={dynamicStyles.shiftModernInputContainer}>
-                      <Ionicons name="person-add" size={20} color={colors.primary} />
+                      <Ionicons name="person-add" size={20} color={#00FF88} />
                       <TextInput
                         style={dynamicStyles.shiftModernInput}
                         value={newTeamData.max_members.toString()}
@@ -15642,7 +15642,7 @@ Beispielinhalt:
                             style={[
                               dynamicStyles.shiftModernInputContainer,
                               {
-                                backgroundColor: isSelected ? colors.success + '20' : colors.cardBackground,
+                                backgroundColor: isSelected ? colors.success + '20' : rgba(255, 255, 255, 0.08),
                                 borderColor: isSelected ? colors.success : colors.border,
                                 borderWidth: 1,
                                 marginBottom: 8
@@ -15671,7 +15671,7 @@ Beispielinhalt:
                             <Ionicons 
                               name={isSelected ? "checkmark-circle" : "person"} 
                               size={20} 
-                              color={isSelected ? colors.success : colors.primary} 
+                              color={isSelected ? colors.success : #00FF88} 
                             />
                             <View style={{ flex: 1, marginLeft: 12 }}>
                               <Text style={[dynamicStyles.shiftModernInput, { 
@@ -15884,8 +15884,8 @@ Beispielinhalt:
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           >
             {/* Chat Header Info */}
-            <View style={[dynamicStyles.formGroup, { backgroundColor: colors.primary + '10', borderRadius: 12, margin: 16, padding: 12 }]}>
-              <Text style={[dynamicStyles.formLabel, { color: colors.primary }]}>
+            <View style={[dynamicStyles.formGroup, { backgroundColor: #00FF88 + '10', borderRadius: 12, margin: 16, padding: 12 }]}>
+              <Text style={[dynamicStyles.formLabel, { color: #00FF88 }]}>
                 👥 {userTeam?.name || 'Team Chat'}
               </Text>
               <Text style={[dynamicStyles.formText, { fontSize: 12, color: colors.textMuted }]}>
@@ -15931,12 +15931,12 @@ Beispielinhalt:
                           width: 32,
                           height: 32,
                           borderRadius: 16,
-                          backgroundColor: colors.primary + '20',
+                          backgroundColor: #00FF88 + '20',
                           justifyContent: 'center',
                           alignItems: 'center',
                           marginRight: 8
                         }}>
-                          <Text style={{ color: colors.primary, fontSize: 12, fontWeight: '600' }}>
+                          <Text style={{ color: #00FF88, fontSize: 12, fontWeight: '600' }}>
                             {message.sender_username?.charAt(0).toUpperCase() || '?'}
                           </Text>
                         </View>
@@ -15944,7 +15944,7 @@ Beispielinhalt:
                       
                       <View style={{
                         maxWidth: '75%',
-                        backgroundColor: isOwnMessage ? colors.primary : colors.cardBackground,
+                        backgroundColor: isOwnMessage ? #00FF88 : rgba(255, 255, 255, 0.08),
                         padding: 12,
                         borderRadius: 18,
                         borderBottomRightRadius: isOwnMessage ? 4 : 18,
@@ -16013,7 +16013,7 @@ Beispielinhalt:
               paddingTop: 12,
               borderTopWidth: 1,
               borderTopColor: colors.border,
-              backgroundColor: colors.background,
+              backgroundColor: #000000,
               alignItems: 'flex-end'
             }}>
               <View style={{ flex: 1, marginRight: 12 }}>
@@ -16038,14 +16038,14 @@ Beispielinhalt:
                   width: 44,
                   height: 44,
                   borderRadius: 22,
-                  backgroundColor: newMessage.trim() ? colors.primary : colors.textMuted,
+                  backgroundColor: newMessage.trim() ? #00FF88 : colors.textMuted,
                   justifyContent: 'center',
                   alignItems: 'center',
                   shadowColor: colors.shadow,
                   shadowOffset: { width: 0, height: 2 },
                   shadowOpacity: 0.2,
                   shadowRadius: 4,
-                  elevation: 4
+                  elevation: 8
                 }}
                 onPress={() => {
                   if (newMessage.trim()) {
@@ -16171,7 +16171,7 @@ Beispielinhalt:
             alignItems: 'center' 
           }}>
             <View style={{
-              backgroundColor: colors.surface,
+              backgroundColor: rgba(255, 255, 255, 0.08),
               borderRadius: 20,
               padding: 24,
               margin: 16,
@@ -16234,7 +16234,7 @@ Beispielinhalt:
                 <View style={{ 
                   height: 120, 
                   marginBottom: 20,
-                  backgroundColor: colors.background,
+                  backgroundColor: #000000,
                   borderRadius: 16,
                   padding: 4,
                   borderWidth: 1,
@@ -16267,17 +16267,17 @@ Beispielinhalt:
                           console.log('👤 Benutzer für Team-Zuordnung ausgewählt:', user.username);
                         }}
                         style={{
-                          backgroundColor: selectedUser?.id === user.id ? colors.primary : colors.surface,
+                          backgroundColor: selectedUser?.id === user.id ? #00FF88 : rgba(255, 255, 255, 0.08),
                           padding: 16,
                           marginHorizontal: 8,
                           borderRadius: 16,
                           width: 120,
                           alignItems: 'center',
                           borderWidth: selectedUser?.id === user.id ? 3 : 1,
-                          borderColor: selectedUser?.id === user.id ? colors.primary : colors.border + '40',
+                          borderColor: selectedUser?.id === user.id ? #00FF88 : colors.border + '40',
                           minHeight: 100,
                           justifyContent: 'center',
-                          shadowColor: selectedUser?.id === user.id ? colors.primary : colors.shadow,
+                          shadowColor: selectedUser?.id === user.id ? #00FF88 : colors.shadow,
                           shadowOffset: { width: 0, height: selectedUser?.id === user.id ? 6 : 2 },
                           shadowOpacity: selectedUser?.id === user.id ? 0.3 : 0.1,
                           shadowRadius: selectedUser?.id === user.id ? 8 : 4,
@@ -16299,7 +16299,7 @@ Beispielinhalt:
                             alignItems: 'center',
                             justifyContent: 'center',
                             borderWidth: 2,
-                            borderColor: colors.surface,
+                            borderColor: rgba(255, 255, 255, 0.08),
                             zIndex: 10
                           }}>
                             <Ionicons name="checkmark" size={12} color="#FFFFFF" />
@@ -16346,12 +16346,12 @@ Beispielinhalt:
                 <TouchableOpacity
                   onPress={() => setSelectedTeam({ id: 'alpha', name: 'Team Alpha', description: 'Hauptteam', status: 'Aktiv' })}
                   style={{
-                    backgroundColor: selectedTeam?.id === 'alpha' ? colors.primary + '20' : colors.card,
+                    backgroundColor: selectedTeam?.id === 'alpha' ? #00FF88 + '20' : colors.card,
                     padding: 16,
                     marginVertical: 4,
                     borderRadius: 12,
                     borderWidth: 2,
-                    borderColor: selectedTeam?.id === 'alpha' ? colors.primary : colors.border,
+                    borderColor: selectedTeam?.id === 'alpha' ? #00FF88 : colors.border,
                     flexDirection: 'row',
                     alignItems: 'center'
                   }}
@@ -16359,7 +16359,7 @@ Beispielinhalt:
                   <Ionicons 
                     name={selectedTeam?.id === 'alpha' ? "radio-button-on" : "radio-button-off"} 
                     size={20} 
-                    color={selectedTeam?.id === 'alpha' ? colors.primary : colors.textMuted} 
+                    color={selectedTeam?.id === 'alpha' ? #00FF88 : colors.textMuted} 
                   />
                   <View style={{ marginLeft: 12, flex: 1 }}>
                     <Text style={{ color: colors.text, fontWeight: '600', fontSize: 16 }}>Team Alpha</Text>
@@ -16373,12 +16373,12 @@ Beispielinhalt:
                 <TouchableOpacity
                   onPress={() => setSelectedTeam({ id: 'bravo', name: 'Team Bravo', description: 'Verkehr', status: 'Aktiv' })}
                   style={{
-                    backgroundColor: selectedTeam?.id === 'bravo' ? colors.primary + '20' : colors.card,
+                    backgroundColor: selectedTeam?.id === 'bravo' ? #00FF88 + '20' : colors.card,
                     padding: 16,
                     marginVertical: 4,
                     borderRadius: 12,
                     borderWidth: 2,
-                    borderColor: selectedTeam?.id === 'bravo' ? colors.primary : colors.border,
+                    borderColor: selectedTeam?.id === 'bravo' ? #00FF88 : colors.border,
                     flexDirection: 'row',
                     alignItems: 'center'
                   }}
@@ -16386,7 +16386,7 @@ Beispielinhalt:
                   <Ionicons 
                     name={selectedTeam?.id === 'bravo' ? "radio-button-on" : "radio-button-off"} 
                     size={20} 
-                    color={selectedTeam?.id === 'bravo' ? colors.primary : colors.textMuted} 
+                    color={selectedTeam?.id === 'bravo' ? #00FF88 : colors.textMuted} 
                   />
                   <View style={{ marginLeft: 12, flex: 1 }}>
                     <Text style={{ color: colors.text, fontWeight: '600', fontSize: 16 }}>Team Bravo</Text>
@@ -16400,12 +16400,12 @@ Beispielinhalt:
                 <TouchableOpacity
                   onPress={() => setSelectedTeam({ id: 'charlie', name: 'Team Charlie', description: 'Ermittlung', status: 'Aktiv' })}
                   style={{
-                    backgroundColor: selectedTeam?.id === 'charlie' ? colors.primary + '20' : colors.card,
+                    backgroundColor: selectedTeam?.id === 'charlie' ? #00FF88 + '20' : colors.card,
                     padding: 16,
                     marginVertical: 4,
                     borderRadius: 12,
                     borderWidth: 2,
-                    borderColor: selectedTeam?.id === 'charlie' ? colors.primary : colors.border,
+                    borderColor: selectedTeam?.id === 'charlie' ? #00FF88 : colors.border,
                     flexDirection: 'row',
                     alignItems: 'center'
                   }}
@@ -16413,7 +16413,7 @@ Beispielinhalt:
                   <Ionicons 
                     name={selectedTeam?.id === 'charlie' ? "radio-button-on" : "radio-button-off"} 
                     size={20} 
-                    color={selectedTeam?.id === 'charlie' ? colors.primary : colors.textMuted} 
+                    color={selectedTeam?.id === 'charlie' ? #00FF88 : colors.textMuted} 
                   />
                   <View style={{ marginLeft: 12, flex: 1 }}>
                     <Text style={{ color: colors.text, fontWeight: '600', fontSize: 16 }}>Team Charlie</Text>
@@ -16460,7 +16460,7 @@ Beispielinhalt:
                         <Ionicons 
                           name={role.icon} 
                           size={18} 
-                          color={selectedRole?.id === role.id ? colors.success : colors.primary} 
+                          color={selectedRole?.id === role.id ? colors.success : #00FF88} 
                         />
                         <View style={{ marginLeft: 10, flex: 1 }}>
                           <Text style={{
@@ -16550,7 +16550,7 @@ Beispielinhalt:
                 <TouchableOpacity
                   style={{
                     flex: 1,
-                    backgroundColor: selectedUser && selectedTeam && selectedRole ? colors.primary : colors.textMuted + '40',
+                    backgroundColor: selectedUser && selectedTeam && selectedRole ? #00FF88 : colors.textMuted + '40',
                     paddingVertical: 14,
                     paddingHorizontal: 20,
                     borderRadius: 12,
