@@ -34,9 +34,52 @@ const { width, height } = Dimensions.get('window');
 // API Configuration - Use environment variable
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || "http://212.227.57.238:8001";
 
-// MOBILE RESPONSIVE - NUR DIE WICHTIGSTEN FIXES
+// 📱 XIAOMI REDMI A5 OPTIMIERUNG - 6.52" HD+ Display
+// Typische Auflösung: 720 x 1600 (20:9 Aspect Ratio)
+const isXiaomiRedmiA5 = width <= 720 && height <= 1600;
 const isSmallScreen = width < 400;
 const isMediumScreen = width >= 400 && width < 600;
+const isLargeScreen = width >= 600;
+
+// OPTIMIERTE DIMENSIONEN für Xiaomi Redmi A5
+const DEVICE_OPTIMIZED = {
+  // Touch Targets - Mindestens 48px für Android
+  minTouchTarget: 48,
+  
+  // Padding und Margins
+  padding: {
+    xs: isSmallScreen ? 8 : 12,
+    sm: isSmallScreen ? 12 : 16,
+    md: isSmallScreen ? 16 : 20,
+    lg: isSmallScreen ? 20 : 24,
+    xl: isSmallScreen ? 24 : 32,
+  },
+  
+  // Font Sizes - Optimiert für HD+ Display
+  fonts: {
+    small: isSmallScreen ? 12 : 14,
+    body: isSmallScreen ? 14 : 16,
+    subheading: isSmallScreen ? 16 : 18,
+    heading: isSmallScreen ? 20 : 24,
+    title: isSmallScreen ? 24 : 28,
+    hero: isSmallScreen ? 28 : 36,
+  },
+  
+  // Icon Sizes
+  icons: {
+    small: isSmallScreen ? 16 : 20,
+    medium: isSmallScreen ? 20 : 24,
+    large: isSmallScreen ? 28 : 32,
+  },
+  
+  // Border Radius
+  radius: {
+    sm: 8,
+    md: 12,
+    lg: isSmallScreen ? 14 : 16,
+    xl: isSmallScreen ? 18 : 20,
+  }
+};
 
 // Theme Context für Dark/Light Mode
 const ThemeContext = createContext();
