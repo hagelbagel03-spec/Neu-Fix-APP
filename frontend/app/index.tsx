@@ -15730,7 +15730,7 @@ Beispielinhalt:
                         </Text>
                       </View>
                     ) : (
-                      availableUsers.map((user, index) => {
+                      (availableUsers || []).map((user, index) => {
                         const isSelected = newTeamData.selectedMembers.some(member => member.id === user.id);
                         return (
                           <TouchableOpacity
