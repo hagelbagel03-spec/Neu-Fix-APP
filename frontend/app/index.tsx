@@ -34,52 +34,9 @@ const { width, height } = Dimensions.get('window');
 // API Configuration - Use environment variable
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || "http://212.227.57.238:8001";
 
-// 📱 XIAOMI REDMI A5 OPTIMIERUNG - 6.52" HD+ Display
-// Typische Auflösung: 720 x 1600 (20:9 Aspect Ratio)
-const isXiaomiRedmiA5 = width <= 720 && height <= 1600;
+// MOBILE RESPONSIVE - NUR DIE WICHTIGSTEN FIXES
 const isSmallScreen = width < 400;
 const isMediumScreen = width >= 400 && width < 600;
-const isLargeScreen = width >= 600;
-
-// OPTIMIERTE DIMENSIONEN für Xiaomi Redmi A5
-const DEVICE_OPTIMIZED = {
-  // Touch Targets - Mindestens 48px für Android
-  minTouchTarget: 48,
-  
-  // Padding und Margins
-  padding: {
-    xs: isSmallScreen ? 8 : 12,
-    sm: isSmallScreen ? 12 : 16,
-    md: isSmallScreen ? 16 : 20,
-    lg: isSmallScreen ? 20 : 24,
-    xl: isSmallScreen ? 24 : 32,
-  },
-  
-  // Font Sizes - Optimiert für HD+ Display
-  fonts: {
-    small: isSmallScreen ? 12 : 14,
-    body: isSmallScreen ? 14 : 16,
-    subheading: isSmallScreen ? 16 : 18,
-    heading: isSmallScreen ? 20 : 24,
-    title: isSmallScreen ? 24 : 28,
-    hero: isSmallScreen ? 28 : 36,
-  },
-  
-  // Icon Sizes
-  icons: {
-    small: isSmallScreen ? 16 : 20,
-    medium: isSmallScreen ? 20 : 24,
-    large: isSmallScreen ? 28 : 32,
-  },
-  
-  // Border Radius
-  radius: {
-    sm: 8,
-    md: 12,
-    lg: isSmallScreen ? 14 : 16,
-    xl: isSmallScreen ? 18 : 20,
-  }
-};
 
 // Theme Context für Dark/Light Mode
 const ThemeContext = createContext();
@@ -93,7 +50,7 @@ const useTheme = () => {
 };
 
 const ThemeProvider = ({ children, appConfig }) => {
-  const [isDarkMode, setIsDarkMode] = useState(true); // Default: Ultra-Modern Dark Mode
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     loadTheme();
@@ -121,30 +78,22 @@ const ThemeProvider = ({ children, appConfig }) => {
   };
 
   const getColors = (isDarkMode) => ({
-    // 🚀 ULTRA-MODERNE FARBEN - Dunkleres Grün
-    primary: '#00A855',           // Darker Green - Professioneller
-    primaryLight: '#00A855',      
-    secondary: '#0052FF',         // Electric Blue  
-    accent: '#00A855',            // Darker Green
-    success: '#00A855',           // Darker Green
-    warning: '#FFD700',           // Gold Warning
-    error: '#FF1744',            // Danger Red
-    
-    // 🌙 ULTRA-DARK BACKGROUNDS
-    background: '#000000',        // Pure Black
-    surface: 'rgba(255, 255, 255, 0.08)',      // Glass Surface
-    card: 'rgba(255, 255, 255, 0.1)',         // Glass Cards
-    cardBackground: 'rgba(255, 255, 255, 0.08)',
-    
-    // 📝 ULTRA-MODERN TEXT
-    text: '#FFFFFF',              // Pure White Text
-    textSecondary: 'rgba(255, 255, 255, 0.8)',   // Secondary Text
-    textMuted: 'rgba(255, 255, 255, 0.6)',       // Muted Text
-    
-    // 🎯 ULTRA-MODERN BORDERS & EFFECTS - Dunkleres Grün
-    border: 'rgba(0, 168, 85, 0.3)',       // Darker Green Borders
-    shadow: '#00A855',            // Darker Green Shadows
-    overlay: 'rgba(0, 0, 0, 0.8)',
+    // 🎨 DYNAMISCHE FARBEN aus Admin-Konfiguration
+    primary: appConfig?.primary_color || '#1E40AF',
+    primaryLight: appConfig?.primary_color || '#3B82F6', 
+    secondary: appConfig?.success_color || '#059669',
+    accent: appConfig?.warning_color || '#F59E0B',
+    success: appConfig?.success_color || '#10B981',
+    warning: appConfig?.warning_color || '#F59E0B',
+    error: appConfig?.error_color || '#EF4444',
+    background: isDarkMode ? '#0F172A' : '#F8FAFC',
+    surface: isDarkMode ? '#1E293B' : '#FFFFFF',
+    card: isDarkMode ? '#334155' : '#FFFFFF',
+    text: isDarkMode ? '#F8FAFC' : '#1E293B',
+    textSecondary: isDarkMode ? '#CBD5E1' : '#475569',
+    textMuted: isDarkMode ? '#94A3B8' : '#64748B',
+    border: isDarkMode ? '#475569' : '#E2E8F0',
+    overlay: 'rgba(0, 0, 0, 0.5)',
   });
 
   const theme = {
@@ -393,37 +342,31 @@ const LoginScreen = ({ appConfig }) => {
   // Schnell-Login entfernt auf Benutzerwunsch
 
   const dynamicStyles = StyleSheet.create({
-    // 📱 XIAOMI REDMI A5 OPTIMIERT - 6.52" HD+ Display
     container: {
       flex: 1,
-      backgroundColor: '#000000', // Ultra-Black Background
+      backgroundColor: colors.primary,
     },
     content: {
       flex: 1,
-      padding: DEVICE_OPTIMIZED.padding.lg, // Responsive padding
+      padding: 32,
       justifyContent: 'center',
     },
     header: {
       alignItems: 'center',
-      marginBottom: DEVICE_OPTIMIZED.padding.xl,
+      marginBottom: 64,
     },
     logoContainer: {
-      marginBottom: DEVICE_OPTIMIZED.padding.lg,
+      marginBottom: 32,
     },
     logoCircle: {
-      width: isSmallScreen ? 100 : 120,  // Kleiner für dein Handy
-      height: isSmallScreen ? 100 : 120,
-      borderRadius: isSmallScreen ? 50 : 60,
-      backgroundColor: 'rgba(255, 255, 255, 0.1)', // Glassmorphismus
+      width: 120,
+      height: 120,
+      borderRadius: 60,
+      backgroundColor: 'rgba(255, 255, 255, 0.15)',
       justifyContent: 'center',
       alignItems: 'center',
-      borderWidth: 2,
-      borderColor: 'rgba(0, 168, 85, 0.4)', // Darker Green Border
-      shadowColor: '#00A855',
-      shadowOffset: { width: 0, height: 0 },
-      shadowOpacity: 0.5,
-      shadowRadius: isSmallScreen ? 15 : 20, // Angepasste Shadow
-      elevation: 10,
+      borderWidth: 3,
+      borderColor: 'rgba(255, 255, 255, 0.3)',
     },
     title: {
       fontSize: 42,
@@ -451,46 +394,38 @@ const LoginScreen = ({ appConfig }) => {
       color: 'rgba(255, 255, 255, 0.95)',
       marginBottom: 12,
     },
-    // XIAOMI REDMI A5 OPTIMIERTE INPUT FIELDS
     input: {
-      backgroundColor: 'rgba(255, 255, 255, 0.08)', // Ultra-moderne Transparenz
-      borderWidth: 1,
-      borderColor: 'rgba(0, 168, 85, 0.3)', // Darker Green Border
-      borderRadius: DEVICE_OPTIMIZED.radius.lg,
-      paddingHorizontal: DEVICE_OPTIMIZED.padding.lg,
-      paddingVertical: isSmallScreen ? 16 : 18, // Mehr Padding für Touch
-      fontSize: DEVICE_OPTIMIZED.fonts.body, // Responsive Font Size
-      color: '#FFFFFF', // White Text
+      backgroundColor: 'rgba(255, 255, 255, 0.12)',
+      borderWidth: 2,
+      borderColor: 'rgba(255, 255, 255, 0.25)',
+      borderRadius: 16,
+      paddingHorizontal: 24,
+      paddingVertical: 18,
+      fontSize: 16,
+      color: '#FFFFFF',
       fontWeight: '500',
-      shadowColor: '#00A855',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
-      elevation: 4,
-      minHeight: DEVICE_OPTIMIZED.minTouchTarget, // Mindest-Touch-Target
     },
     loginButton: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: '#00A855', // Darker Green Button
-      paddingVertical: isSmallScreen ? 18 : 20, // Mehr Touch-Bereich
-      paddingHorizontal: DEVICE_OPTIMIZED.padding.xl,
-      borderRadius: DEVICE_OPTIMIZED.radius.lg,
-      marginTop: DEVICE_OPTIMIZED.padding.lg,
-      shadowColor: '#00A855',
-      shadowOffset: { width: 0, height: 8 },
-      shadowOpacity: 0.4,
-      shadowRadius: 20,
+      backgroundColor: '#FFFFFF',
+      paddingVertical: 20,
+      paddingHorizontal: 32,
+      borderRadius: 16,
+      marginTop: 24,
+      shadowColor: '#000000',
+      shadowOffset: { width: 0, height: 6 },
+      shadowOpacity: 0.25,
+      shadowRadius: 12,
       elevation: 12,
-      minHeight: DEVICE_OPTIMIZED.minTouchTarget + 8, // Extra Touch-Target für Buttons
     },
     loginButtonDisabled: {
       backgroundColor: 'rgba(255, 255, 255, 0.7)',
     },
     loginButtonText: {
-      color: '#000000', // Black text on darker green
-      fontSize: DEVICE_OPTIMIZED.fonts.subheading, // Größere Schrift für Buttons
+      color: colors.primary,
+      fontSize: 18,
       fontWeight: '700',
       marginLeft: 12,
     },
@@ -535,8 +470,8 @@ const LoginScreen = ({ appConfig }) => {
     },
     statusText: {
       fontSize: 16,
-      color: '#00A855', // Darker green status
-      fontWeight: '600',
+      color: 'rgba(255, 255, 255, 0.8)',
+      fontWeight: '500',
     },
   });
 
@@ -2521,7 +2456,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         district: newTeamData.district.trim(),
         max_members: newTeamData.max_members,
         status: 'Einsatzbereit',
-        members: (newTeamData.selectedMembers || []).map(member => ({
+        members: newTeamData.selectedMembers.map(member => ({
           id: member.id,
           username: member.username,
           role: member.role,
@@ -2568,8 +2503,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         const users = await response.json();
         console.log('🔍 Raw users data:', users);
         
-        // KRITISCHER FIX: Null-Check für users Array
-        const enhancedUsers = (users || []).map((user) => {
+        // Zeige Benutzerdaten direkt an - ohne zusätzliche API-Calls
+        const enhancedUsers = users.map((user) => {
           return {
             ...user,
             teamName: user.patrol_team || 'Nicht zugewiesen',
@@ -8993,8 +8928,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               🚨 Neuester Vorfall
             </Text>
             
-            {/* Show only the most recent incident - KRITISCHER FIX */}
-            {(recentIncidents || []).slice(0, 1).map((incident, index) => (
+            {/* Show only the most recent incident */}
+            {recentIncidents.slice(0, 1).map((incident, index) => (
               <TouchableOpacity 
                 key={incident.id || index} 
                 style={[dynamicStyles.incidentCard, 
@@ -9549,7 +9484,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         {teamStatusList.length > 0 ? (
           <>
             <Text style={dynamicStyles.sectionTitle}>🚔 Teams nach Bezirken</Text>
-            {(teamStatusList || []).map((team) => (
+            {teamStatusList.map((team) => (
               <View key={team.id} style={dynamicStyles.teamCard}>
                 <View style={dynamicStyles.teamHeader}>
                   <View style={dynamicStyles.teamNameSection}>
@@ -10506,7 +10441,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 </Text>
               </View>
             ) : (
-              (incidents || []).map((incident) => (
+              incidents.map((incident) => (
                 <TouchableOpacity 
                   key={incident.id}
                   style={[
@@ -11070,86 +11005,59 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         backgroundColor={colors.primary} 
       />
       
-      {/* ULTRA-MODERNER TOP HEADER mit besserer Struktur */}
-      <View style={[dynamicStyles.modernTopHeader, { backgroundColor: '#000000' }]}>
+      {/* MODERNER TOP HEADER */}
+      <View style={dynamicStyles.modernTopHeader}>
         <View style={dynamicStyles.modernHeaderContent}>
           <View style={dynamicStyles.modernUserSection}>
-            <View style={[dynamicStyles.modernUserAvatar, { 
-              backgroundColor: 'rgba(0, 168, 85, 0.2)', 
-              borderColor: 'rgba(0, 168, 85, 0.4)' 
-            }]}>
-              <Ionicons name="shield-checkmark" size={28} color="#00A855" />
+            <View style={dynamicStyles.modernUserAvatar}>
+              <Ionicons name="shield-checkmark" size={28} color="#FFFFFF" />
             </View>
             <View style={dynamicStyles.modernUserInfo}>
-              <Text style={[dynamicStyles.modernUserName, { color: '#FFFFFF' }]}>
-                {user?.username || 'Officer'}
+              <Text style={dynamicStyles.modernUserName}>
+                {user?.username || 'Benutzer'}
               </Text>
-              <Text style={[dynamicStyles.modernUserRole, { color: 'rgba(255, 255, 255, 0.8)' }]}>
-                {user?.role === 'admin' ? '👑 Administrator' : 
-                 user?.role === 'police' ? '🛡️ Polizeibeamter' : 
-                 user?.role === 'community' ? '👥 Community' : '👤 Benutzer'}
-              </Text>
-              <Text style={[dynamicStyles.modernUserRole, { 
-                color: '#00A855', 
-                fontSize: 12, 
-                fontWeight: '600' 
-              }]}>
-                📍 {activeTab === 'home' ? 'Command Center' : 
-                   activeTab === 'report' ? 'Incident Reports' : 
-                   activeTab === 'berichte' ? 'Case Files' : 
-                   activeTab === 'schichten' ? 'Shift Management' : 
-                   activeTab === 'team' ? 'Team Operations' : 
-                   activeTab === 'database' ? 'Police Database' : 'Profile Center'}
+              <Text style={dynamicStyles.modernUserRole}>
+                {user?.role === 'admin' ? 'Administrator' : 
+                 user?.role === 'police' ? 'Polizeibeamter' : 
+                 user?.role === 'community' ? 'Community' : 'Benutzer'} • 
+                {activeTab === 'home' ? ' Dashboard' : 
+                 activeTab === 'report' ? ' Meldungen' : 
+                 activeTab === 'berichte' ? ' Berichte' : 
+                 activeTab === 'schichten' ? ' Schichten' : 
+                 activeTab === 'team' ? ' Team' : 
+                 activeTab === 'database' ? ' Datenbank' : ' Profil'}
               </Text>
             </View>
           </View>
           
           <View style={dynamicStyles.modernHeaderActions}>
-            {/* Emergency SOS Button */}
+            {/* SOS Button */}
             <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { 
-                backgroundColor: '#FF1744',
-                shadowColor: '#FF1744',
-                shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: 0.4,
-                shadowRadius: 8,
-                elevation: 6,
-              }]}
+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
               onPress={() => setShowSOSModal(true)}
             >
-              <Ionicons name="warning" size={20} color="#FFFFFF" />
+              <Ionicons name="warning" size={24} color="#FFFFFF" />
             </TouchableOpacity>
             
-            {/* Quick Actions Menu */}
+            {/* Theme Toggle */}
             <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { 
-                backgroundColor: 'rgba(0, 168, 85, 0.2)',
-                borderWidth: 1,
-                borderColor: 'rgba(0, 168, 85, 0.4)',
-              }]}
-              onPress={() => {/* Quick Actions */}}
+              style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : colors.surface }]}
+              onPress={toggleTheme}
             >
-              <Ionicons name="apps" size={20} color="#00A855" />
+              <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
             </TouchableOpacity>
             
-            {/* Admin Dashboard - Nur für Admins */}
+            {/* Admin Settings - Nur für Admins */}
             {user?.role === 'admin' && (
               <TouchableOpacity 
-                style={[dynamicStyles.modernHeaderButton, { 
-                  backgroundColor: '#0052FF',
-                  shadowColor: '#0052FF',
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.3,
-                  shadowRadius: 8,
-                  elevation: 4,
-                }]}
+                style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.accent }]}
                 onPress={() => setShowAdminDashboardModal(true)}
               >
-                <Ionicons name="shield-checkmark-outline" size={20} color="#FFFFFF" />
+                <Ionicons name="settings" size={22} color="#FFFFFF" />
               </TouchableOpacity>
             )}
             
-            {/* Profile Menu */}
+            {/* Profil */}
             <TouchableOpacity 
               style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.secondary }]}
               onPress={() => setShowProfileModal(true)}
@@ -11183,114 +11091,92 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       
       {renderContent()}
 
-      {/* ULTRA-MODERNE TAB NAVIGATION mit besserer Struktur */}
-      <View style={[dynamicStyles.tabBar, { 
-        backgroundColor: 'rgba(0, 0, 0, 0.95)',
-        borderTopColor: 'rgba(0, 168, 85, 0.3)',
-      }]}>
-        {/* Command Center */}
+      {/* Modern Tab Navigation */}
+      <View style={dynamicStyles.tabBar}>
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'home' && { 
-            backgroundColor: 'rgba(0, 168, 85, 0.2)',
-            borderColor: 'rgba(0, 168, 85, 0.4)',
-            shadowColor: '#00A855',
-          }]}
+          style={[dynamicStyles.tabItem, activeTab === 'home' && dynamicStyles.tabItemActive]}
           onPress={() => setActiveTab('home')}
         >
           <Ionicons 
-            name={activeTab === 'home' ? 'speedometer' : 'speedometer-outline'} 
-            size={22} 
-            color={activeTab === 'home' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
+            name={activeTab === 'home' ? 'home' : 'home-outline'} 
+            size={24} 
+            color={activeTab === 'home' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, { 
-            color: activeTab === 'home' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
-            fontWeight: activeTab === 'home' ? '700' : '500'
-          }]}>
-            Command
+          <Text style={[dynamicStyles.tabLabel, activeTab === 'home' && dynamicStyles.tabLabelActive]}>
+            Übersicht
           </Text>
         </TouchableOpacity>
         
-        {/* Incident Reports */}
+        {/* Nachrichten Tab komplett entfernt */}
+        
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'report' && { 
-            backgroundColor: 'rgba(0, 168, 85, 0.2)',
-            borderColor: 'rgba(0, 168, 85, 0.4)',
-          }]}
+          style={[dynamicStyles.tabItem, activeTab === 'report' && dynamicStyles.tabItemActive]}
           onPress={() => setActiveTab('report')}
         >
           <Ionicons 
-            name={activeTab === 'report' ? 'warning' : 'warning-outline'} 
-            size={22} 
-            color={activeTab === 'report' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
+            name={activeTab === 'report' ? 'alert-circle' : 'alert-circle-outline'} 
+            size={24} 
+            color={activeTab === 'report' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, { 
-            color: activeTab === 'report' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
-            fontWeight: activeTab === 'report' ? '700' : '500'
-          }]}>
-            Reports
+          <Text style={[dynamicStyles.tabLabel, activeTab === 'report' && dynamicStyles.tabLabelActive]}>
+            Melden
           </Text>
         </TouchableOpacity>
         
-        {/* Case Files */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'berichte' && { 
-            backgroundColor: 'rgba(0, 168, 85, 0.2)',
-            borderColor: 'rgba(0, 168, 85, 0.4)',
-          }]}
+          style={[dynamicStyles.tabItem, activeTab === 'berichte' && dynamicStyles.tabItemActive]}
           onPress={() => setActiveTab('berichte')}
         >
           <Ionicons 
             name={activeTab === 'berichte' ? 'document-text' : 'document-text-outline'} 
-            size={22} 
-            color={activeTab === 'berichte' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
+            size={24} 
+            color={activeTab === 'berichte' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, { 
-            color: activeTab === 'berichte' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
-            fontWeight: activeTab === 'berichte' ? '700' : '500'
-          }]}>
-            Cases
+          <Text style={[dynamicStyles.tabLabel, activeTab === 'berichte' && dynamicStyles.tabLabelActive]}>
+            Berichte
           </Text>
         </TouchableOpacity>
         
-        {/* Team Operations */}
+        {/* Schichtverwaltung Tab */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'team' && { 
-            backgroundColor: 'rgba(0, 168, 85, 0.2)',
-            borderColor: 'rgba(0, 168, 85, 0.4)',
-          }]}
-          onPress={() => setActiveTab('team')}
+          style={[dynamicStyles.tabItem, activeTab === 'schichten' && dynamicStyles.tabItemActive]}
+          onPress={() => setActiveTab('schichten')}
         >
           <Ionicons 
-            name={activeTab === 'team' ? 'people' : 'people-outline'} 
-            size={22} 
-            color={activeTab === 'team' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
+            name={activeTab === 'schichten' ? 'time' : 'time-outline'} 
+            size={24} 
+            color={activeTab === 'schichten' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, { 
-            color: activeTab === 'team' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
-            fontWeight: activeTab === 'team' ? '700' : '500'
-          }]}>
-            Team
+          <Text style={[dynamicStyles.tabLabel, activeTab === 'schichten' && dynamicStyles.tabLabelActive]}>
+            Schichten
           </Text>
         </TouchableOpacity>
         
-        {/* Database */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'database' && { 
-            backgroundColor: 'rgba(0, 168, 85, 0.2)',
-            borderColor: 'rgba(0, 168, 85, 0.4)',
-          }]}
+          style={[dynamicStyles.tabItem, activeTab === 'database' && dynamicStyles.tabItemActive]}
           onPress={() => setActiveTab('database')}
         >
           <Ionicons 
             name={activeTab === 'database' ? 'library' : 'library-outline'} 
-            size={22} 
-            color={activeTab === 'database' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
+            size={24} 
+            color={activeTab === 'database' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, { 
-            color: activeTab === 'database' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
-            fontWeight: activeTab === 'database' ? '700' : '500'
-          }]}>
-            Database
+          <Text style={[dynamicStyles.tabLabel, activeTab === 'database' && dynamicStyles.tabLabelActive]}>
+            Datenbank
+          </Text>
+        </TouchableOpacity>
+        
+        <TouchableOpacity 
+          style={[dynamicStyles.tabItem, activeTab === 'team' && dynamicStyles.tabItemActive]}
+          onPress={() => setActiveTab('team')}
+        >
+          <Ionicons 
+            name={activeTab === 'team' ? 'people' : 'people-outline'} 
+            size={24} 
+            color={activeTab === 'team' ? '#FFFFFF' : colors.textMuted} 
+          />
+          <Text style={[dynamicStyles.tabLabel, activeTab === 'team' && dynamicStyles.tabLabelActive]}>
+            Team
           </Text>
         </TouchableOpacity>
       </View>
@@ -13441,7 +13327,7 @@ Beispielinhalt:
                 </Text>
               </View>
             ) : (
-              (recentIncidents || []).map((incident, index) => (
+              recentIncidents.map((incident, index) => (
                 <TouchableOpacity 
                   key={incident.id || index} 
                   style={[dynamicStyles.incidentCard, 
@@ -14378,7 +14264,7 @@ Beispielinhalt:
                     pagingEnabled={false}
                     style={{ flex: 1 }}
                   >
-                    {(availableUsers || []).map((user, index) => (
+                    {availableUsers.map((user, index) => (
                       <TouchableOpacity
                         key={user.id}
                         onPress={() => {
@@ -15730,7 +15616,7 @@ Beispielinhalt:
                         </Text>
                       </View>
                     ) : (
-                      (availableUsers || []).map((user, index) => {
+                      availableUsers.map((user, index) => {
                         const isSelected = newTeamData.selectedMembers.some(member => member.id === user.id);
                         return (
                           <TouchableOpacity
@@ -15805,7 +15691,7 @@ Beispielinhalt:
                         paddingVertical: 12
                       }]}>
                         <Ionicons name="people" size={20} color={colors.success} style={{ marginRight: 8 }} />
-                        {(newTeamData.selectedMembers || []).map((member, index) => (
+                        {newTeamData.selectedMembers.map((member, index) => (
                           <View key={member.id || index} style={{
                             backgroundColor: colors.success + '20',
                             paddingHorizontal: 8,
@@ -16355,7 +16241,7 @@ Beispielinhalt:
                     bounces={true}
                     style={{ flex: 1 }}
                   >
-                    {(availableUsers || []).map((user, index) => (
+                    {availableUsers.map((user, index) => (
                       <TouchableOpacity
                         key={user.id}
                         onPress={() => {
