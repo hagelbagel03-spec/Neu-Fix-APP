@@ -11137,92 +11137,114 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       
       {renderContent()}
 
-      {/* Modern Tab Navigation */}
-      <View style={dynamicStyles.tabBar}>
+      {/* ULTRA-MODERNE TAB NAVIGATION mit besserer Struktur */}
+      <View style={[dynamicStyles.tabBar, { 
+        backgroundColor: 'rgba(0, 0, 0, 0.95)',
+        borderTopColor: 'rgba(0, 168, 85, 0.3)',
+      }]}>
+        {/* Command Center */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'home' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.tabItem, activeTab === 'home' && { 
+            backgroundColor: 'rgba(0, 168, 85, 0.2)',
+            borderColor: 'rgba(0, 168, 85, 0.4)',
+            shadowColor: '#00A855',
+          }]}
           onPress={() => setActiveTab('home')}
         >
           <Ionicons 
-            name={activeTab === 'home' ? 'home' : 'home-outline'} 
-            size={24} 
-            color={activeTab === 'home' ? '#FFFFFF' : colors.textMuted} 
+            name={activeTab === 'home' ? 'speedometer' : 'speedometer-outline'} 
+            size={22} 
+            color={activeTab === 'home' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'home' && dynamicStyles.tabLabelActive]}>
-            Übersicht
+          <Text style={[dynamicStyles.tabLabel, { 
+            color: activeTab === 'home' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
+            fontWeight: activeTab === 'home' ? '700' : '500'
+          }]}>
+            Command
           </Text>
         </TouchableOpacity>
         
-        {/* Nachrichten Tab komplett entfernt */}
-        
+        {/* Incident Reports */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'report' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.tabItem, activeTab === 'report' && { 
+            backgroundColor: 'rgba(0, 168, 85, 0.2)',
+            borderColor: 'rgba(0, 168, 85, 0.4)',
+          }]}
           onPress={() => setActiveTab('report')}
         >
           <Ionicons 
-            name={activeTab === 'report' ? 'alert-circle' : 'alert-circle-outline'} 
-            size={24} 
-            color={activeTab === 'report' ? '#FFFFFF' : colors.textMuted} 
+            name={activeTab === 'report' ? 'warning' : 'warning-outline'} 
+            size={22} 
+            color={activeTab === 'report' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'report' && dynamicStyles.tabLabelActive]}>
-            Melden
+          <Text style={[dynamicStyles.tabLabel, { 
+            color: activeTab === 'report' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
+            fontWeight: activeTab === 'report' ? '700' : '500'
+          }]}>
+            Reports
           </Text>
         </TouchableOpacity>
         
+        {/* Case Files */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'berichte' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.tabItem, activeTab === 'berichte' && { 
+            backgroundColor: 'rgba(0, 168, 85, 0.2)',
+            borderColor: 'rgba(0, 168, 85, 0.4)',
+          }]}
           onPress={() => setActiveTab('berichte')}
         >
           <Ionicons 
             name={activeTab === 'berichte' ? 'document-text' : 'document-text-outline'} 
-            size={24} 
-            color={activeTab === 'berichte' ? '#FFFFFF' : colors.textMuted} 
+            size={22} 
+            color={activeTab === 'berichte' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'berichte' && dynamicStyles.tabLabelActive]}>
-            Berichte
+          <Text style={[dynamicStyles.tabLabel, { 
+            color: activeTab === 'berichte' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
+            fontWeight: activeTab === 'berichte' ? '700' : '500'
+          }]}>
+            Cases
           </Text>
         </TouchableOpacity>
         
-        {/* Schichtverwaltung Tab */}
+        {/* Team Operations */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'schichten' && dynamicStyles.tabItemActive]}
-          onPress={() => setActiveTab('schichten')}
-        >
-          <Ionicons 
-            name={activeTab === 'schichten' ? 'time' : 'time-outline'} 
-            size={24} 
-            color={activeTab === 'schichten' ? '#FFFFFF' : colors.textMuted} 
-          />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'schichten' && dynamicStyles.tabLabelActive]}>
-            Schichten
-          </Text>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'database' && dynamicStyles.tabItemActive]}
-          onPress={() => setActiveTab('database')}
-        >
-          <Ionicons 
-            name={activeTab === 'database' ? 'library' : 'library-outline'} 
-            size={24} 
-            color={activeTab === 'database' ? '#FFFFFF' : colors.textMuted} 
-          />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'database' && dynamicStyles.tabLabelActive]}>
-            Datenbank
-          </Text>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'team' && dynamicStyles.tabItemActive]}
+          style={[dynamicStyles.tabItem, activeTab === 'team' && { 
+            backgroundColor: 'rgba(0, 168, 85, 0.2)',
+            borderColor: 'rgba(0, 168, 85, 0.4)',
+          }]}
           onPress={() => setActiveTab('team')}
         >
           <Ionicons 
             name={activeTab === 'team' ? 'people' : 'people-outline'} 
-            size={24} 
-            color={activeTab === 'team' ? '#FFFFFF' : colors.textMuted} 
+            size={22} 
+            color={activeTab === 'team' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'team' && dynamicStyles.tabLabelActive]}>
+          <Text style={[dynamicStyles.tabLabel, { 
+            color: activeTab === 'team' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
+            fontWeight: activeTab === 'team' ? '700' : '500'
+          }]}>
             Team
+          </Text>
+        </TouchableOpacity>
+        
+        {/* Database */}
+        <TouchableOpacity 
+          style={[dynamicStyles.tabItem, activeTab === 'database' && { 
+            backgroundColor: 'rgba(0, 168, 85, 0.2)',
+            borderColor: 'rgba(0, 168, 85, 0.4)',
+          }]}
+          onPress={() => setActiveTab('database')}
+        >
+          <Ionicons 
+            name={activeTab === 'database' ? 'library' : 'library-outline'} 
+            size={22} 
+            color={activeTab === 'database' ? '#00A855' : 'rgba(255, 255, 255, 0.6)'} 
+          />
+          <Text style={[dynamicStyles.tabLabel, { 
+            color: activeTab === 'database' ? '#00A855' : 'rgba(255, 255, 255, 0.6)',
+            fontWeight: activeTab === 'database' ? '700' : '500'
+          }]}>
+            Database
           </Text>
         </TouchableOpacity>
       </View>
