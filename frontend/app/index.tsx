@@ -445,7 +445,7 @@ const LoginScreen = ({ appConfig }) => {
       paddingVertical: 12,
     },
     registerLinkText: {
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       fontSize: 16,
       textDecorationLine: 'underline',
     },
@@ -581,7 +581,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
     headerTitle: {
       fontSize: 18,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
     },
     closeButton: {
       padding: 8,
@@ -607,7 +607,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
     },
     mapPlaceholder: {
       fontSize: 16,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
     },
     incidentInfo: {
@@ -624,12 +624,12 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
     incidentTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     incidentDetail: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 4,
     },
     priorityBadge: {
@@ -651,7 +651,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
       case 'high': return '#EF4444';
       case 'medium': return '#F59E0B';
       case 'low': return '#10B981';
-      default: return colors.textMuted;
+      default: return #FFFFFFMuted;
     }
   };
 
@@ -660,7 +660,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
       <SafeAreaView style={dynamicStyles.modalContainer}>
         <View style={dynamicStyles.header}>
           <TouchableOpacity style={dynamicStyles.closeButton} onPress={onClose}>
-            <Ionicons name="close" size={24} color={colors.text} />
+            <Ionicons name="close" size={24} color={#FFFFFF} />
           </TouchableOpacity>
           <Text style={dynamicStyles.headerTitle}>Vorfall auf Karte</Text>
           <View style={{ width: 40 }} />
@@ -675,8 +675,8 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
             alignItems: 'center',
             backgroundColor: #000000
           }}>
-            <Ionicons name="warning" size={64} color={colors.textMuted} />
-            <Text style={{ color: colors.textMuted, marginTop: 16 }}>
+            <Ionicons name="warning" size={64} color={#FFFFFFMuted} />
+            <Text style={{ color: #FFFFFFMuted, marginTop: 16 }}>
               Keine Vorfall-Daten verfügbar
             </Text>
           </View>
@@ -728,7 +728,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     console.log('❌ MainApp: No user, should not happen after login');
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: #000000 }}>
-        <Text style={{ color: colors.text }}>Benutzer wird geladen...</Text>
+        <Text style={{ color: #FFFFFF }}>Benutzer wird geladen...</Text>
       </View>
     );
   }
@@ -2439,7 +2439,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       case 'Im Einsatz': return colors.warning;
       case 'Pause': return colors.info;
       case 'Nicht verfügbar': return colors.error;
-      default: return colors.textMuted;
+      default: return #FFFFFFMuted;
     }
   };
 
@@ -3569,7 +3569,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       case 'high': return '#EF4444';
       case 'medium': return '#F59E0B';
       case 'low': return '#10B981';
-      default: return colors.textMuted;
+      default: return #FFFFFFMuted;
     }
   };
 
@@ -3583,11 +3583,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       case 'Pause': return colors.warning;
       case 'Einsatz': return colors.error;
       case 'Streife': return #00FF88;
-      case 'Nicht verfügbar': return colors.textMuted;
+      case 'Nicht verfügbar': return #FFFFFFMuted;
       case 'ok': return colors.success;
       case 'help_needed': return colors.warning;
       case 'emergency': return colors.error;
-      default: return colors.textMuted;
+      default: return #FFFFFFMuted;
     }
   };
 
@@ -3903,12 +3903,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     userSelectionName: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     userSelectionDetails: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
     userSelectionContainer: {
       marginTop: 8,
@@ -4018,12 +4018,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     userSelectionName: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     userSelectionBadge: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
     userSelectionCheckbox: {
       marginLeft: 8,
@@ -4039,7 +4039,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     selectedMembersTitle: {
       fontSize: 14,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     selectedMembersList: {
@@ -4061,7 +4061,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     statusHeaderText: {
       fontSize: 14,
       fontWeight: '700',
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       paddingHorizontal: 16,
       paddingVertical: 8,
       backgroundColor: #000000,
@@ -4130,12 +4130,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     sosAlarmTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     sosAlarmDescription: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       lineHeight: 20,
     },
 
@@ -4176,19 +4176,19 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     shiftModernModalTitle: {
       fontSize: 20,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 2,
     },
     shiftModernModalSubtitle: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
     shiftModernModalCloseButton: {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: colors.textMuted + '15',
+      backgroundColor: #FFFFFFMuted + '15',
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -4202,7 +4202,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     shiftModernSectionLabel: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 16,
     },
     shiftModernInputContainer: {
@@ -4220,18 +4220,18 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     shiftModernInput: {
       flex: 1,
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       padding: 0,
     },
     shiftModernInputLabel: {
       fontSize: 14,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     shiftInputHint: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 8,
       fontStyle: 'italic',
     },
@@ -4282,12 +4282,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     statNumber: {
       fontSize: 24,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginTop: 8,
     },
     statLabel: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 4,
       textAlign: 'center',
     },
@@ -4321,11 +4321,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     userName: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
     },
     userEmail: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 2,
     },
     statusBadge: {
@@ -4350,7 +4350,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     userDetailText: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginLeft: 8,
     },
     adminActions: {
@@ -4407,12 +4407,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     statusTitle: {
       fontSize: 14,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     statusCount: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
 
     // Attendance Cards
@@ -4433,7 +4433,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     attendanceName: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     attendanceDetails: {
@@ -4441,7 +4441,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     attendanceDetail: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
 
     // Vacation Request Cards
@@ -4467,11 +4467,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     requestUserName: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
     },
     requestDate: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 2,
     },
     requestDetails: {
@@ -4484,7 +4484,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     detailText: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       marginLeft: 8,
       flex: 1,
     },
@@ -4500,7 +4500,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     emptyStateText: {
       fontSize: 16,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 16,
       textAlign: 'center',
     },
@@ -4527,13 +4527,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     rejectionWarningText: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       textAlign: 'center',
       lineHeight: 20,
     },
     rejectionHint: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 8,
       fontStyle: 'italic',
     },
@@ -4547,7 +4547,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderTopColor: rgba(0, 255, 136, 0.2),
     },
     rejectionCancelButton: {
-      backgroundColor: colors.textMuted + '20',
+      backgroundColor: #FFFFFFMuted + '20',
       paddingVertical: 16,
       paddingHorizontal: 24,
       borderRadius: 16,
@@ -4556,7 +4556,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
     },
     rejectionCancelButtonText: {
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontSize: 16,
       fontWeight: '600',
     },
@@ -4596,7 +4596,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     sosModalSubtitle: {
       fontSize: 16,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       textAlign: 'center',
     },
     sosWarningBox: {
@@ -4629,12 +4629,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     sosLocationTitle: {
       fontSize: 18,
       fontWeight: 'bold',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     sosLocationText: {
       fontSize: 16,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       lineHeight: 22,
     },
     sosSendButton: {
@@ -4730,12 +4730,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     memberName: {
       fontSize: 16,
       fontWeight: 'bold',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 2,
     },
     memberRank: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
     },
     statusIndicator: {
       alignItems: 'center',
@@ -4743,7 +4743,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     statusText: {
       fontSize: 12,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       textAlign: 'center',
     },
     // Mobile-Responsive Filter Tabs
@@ -4771,7 +4771,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     mobileFilterTabText: {
       fontSize: 12,
       fontWeight: '600',
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       textAlign: 'center',
       marginBottom: 2,
     },
@@ -4828,18 +4828,18 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     statNumber: {
       fontSize: 32,
       fontWeight: '800',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     statLabel: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       fontWeight: '600',
       marginBottom: 4,
     },
     statSubtext: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
 
@@ -4864,7 +4864,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     cardTitle: {
       fontSize: 20,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginLeft: 12,
       flex: 1,
     },
@@ -4894,12 +4894,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     incidentTitle: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     incidentTime: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 4,
     },
     incidentStatus: {
@@ -4983,12 +4983,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     personName: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     personDetails: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 2,
     },
     personStatus: {
@@ -4998,7 +4998,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     personCase: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontStyle: 'italic',
     },
     personActions: {
@@ -5030,7 +5030,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     dbStatLabel: {
       fontSize: 11,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       fontWeight: '600',
     },
@@ -5062,7 +5062,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     categoryTabText: {
       fontSize: 11,
       fontWeight: '600',
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       textAlign: 'center',
     },
     categoryTabTextActive: {
@@ -5094,7 +5094,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     mobileFilterTabText: {
       fontSize: 12,
       fontWeight: '600',
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       textAlign: 'center',
       marginBottom: 2,
     },
@@ -5132,7 +5132,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     pickerButtonText: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       fontWeight: '500',
     },
     pickerButtonTextActive: {
@@ -5152,7 +5152,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     detailSectionTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 12,
       borderBottomWidth: 1,
       borderBottomColor: rgba(0, 255, 136, 0.2),
@@ -5168,19 +5168,19 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     detailLabel: {
       fontSize: 14,
       fontWeight: '600',
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       minWidth: 100,
       flex: 1,
     },
     detailValue: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       flex: 2,
       textAlign: 'right',
     },
     detailDescription: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       lineHeight: 20,
       textAlign: 'left',
     },
@@ -5219,18 +5219,18 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     incidentDetailTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     incidentDescription: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
       lineHeight: 20,
     },
     incidentLocation: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 4,
     },
     incidentStatusRow: {
@@ -5309,7 +5309,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     searchInput: {
       flex: 1,
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       fontWeight: '500',
     },
     clearSearchButton: {
@@ -5362,7 +5362,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     summaryLabel: {
       fontSize: 10,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '600',
       textAlign: 'center',
     },
@@ -5396,13 +5396,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     emptyText: {
       fontSize: 18,
       fontWeight: '600',
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       marginBottom: 8,
     },
     emptySubtext: {
       fontSize: 15,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       opacity: 0.8,
     },
@@ -5471,7 +5471,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     screenTitle: {
       fontSize: 24,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginLeft: 12,
     },
     headerActions: {
@@ -5509,7 +5509,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     formLabel: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     formInput: {
@@ -5520,7 +5520,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 14,
       fontSize: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
-      color: colors.text,
+      color: #FFFFFF,
     },
     textArea: {
       height: 120,
@@ -5597,13 +5597,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     noPhotoText: {
       fontSize: 10,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       marginTop: 4,
     },
     formHint: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 12,
       fontStyle: 'italic',
     },
@@ -5676,7 +5676,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     statSubtext: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
     // Profile Photo Preview Style
@@ -5709,7 +5709,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     quickLinkText: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       flex: 1,
     },
     // Admin Screen Styles
@@ -5723,12 +5723,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     configLabel: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
     configValue: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       fontWeight: '600',
       flex: 1,
       textAlign: 'right',
@@ -5820,12 +5820,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     professionalTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     professionalSubtitle: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
     professionalActionButton: {
@@ -5879,12 +5879,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     professionalTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     professionalSubtitle: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
     professionalActionButton: {
@@ -5934,12 +5934,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     profileModalTitle: {
       fontSize: 20,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 2,
     },
     profileModalSubtitle: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
     profileSaveButton: {
@@ -5979,7 +5979,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     pickerOptionText: {
       textAlign: 'center',
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
     },
     pickerOptionTextActive: {
       color: '#FFFFFF',
@@ -6002,7 +6002,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     toggleButtonText: {
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       flex: 1,
     },
     toggleButtonTextActive: {
@@ -6032,7 +6032,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     quickLinkText: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       flex: 1,
     },
     incidentDetailPhoto: {
@@ -6074,7 +6074,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     priorityButtonText: {
       fontSize: 14,
       fontWeight: '600',
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
     },
     priorityButtonTextActive: {
       color: '#FFFFFF',
@@ -6094,7 +6094,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       elevation: 8,
     },
     submitButtonDisabled: {
-      backgroundColor: colors.textMuted,
+      backgroundColor: #FFFFFFMuted,
     },
     submitButtonText: {
       color: '#FFFFFF',
@@ -6130,13 +6130,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     warmCardTitle: {
       fontSize: 20,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       letterSpacing: -0.3,
       flex: 1,
     },
     warmCardSubtitle: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginTop: 4,
       letterSpacing: 0.2,
       fontStyle: 'italic',
@@ -6196,7 +6196,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     warmHeading1: {
       fontSize: 36,
       fontWeight: '800',
-      color: colors.text,
+      color: #FFFFFF,
       letterSpacing: -1.2,
       lineHeight: 42,
       textShadowColor: #00FF88,
@@ -6206,42 +6206,42 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     warmHeading2: {
       fontSize: 28,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       letterSpacing: -0.8,
       lineHeight: 34,
     },
     warmHeading3: {
       fontSize: 22,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       letterSpacing: -0.4,
       lineHeight: 28,
     },
     warmBodyLarge: {
       fontSize: 18,
       fontWeight: '400',
-      color: colors.text,
+      color: #FFFFFF,
       letterSpacing: 0.3,
       lineHeight: 28,
     },
     warmBody: {
       fontSize: 16,
       fontWeight: '400',
-      color: colors.text,
+      color: #FFFFFF,
       letterSpacing: 0.2,
       lineHeight: 24,
     },
     warmBodySmall: {
       fontSize: 14,
       fontWeight: '400',
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       letterSpacing: 0.2,
       lineHeight: 20,
     },
     warmCaption: {
       fontSize: 12,
       fontWeight: '500',
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       letterSpacing: 1,
       lineHeight: 16,
       textTransform: 'uppercase',
@@ -6280,7 +6280,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingHorizontal: 16,
       paddingVertical: 14,
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -6294,7 +6294,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     submitNote: {
       fontSize: 15,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       marginTop: 16,
       fontStyle: 'italic',
@@ -6324,7 +6324,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     statusTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginLeft: 12,
       flex: 1,
     },
@@ -6356,17 +6356,17 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     officerName: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 6,
     },
     officerDetails: {
       fontSize: 15,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 4,
     },
     officerBadge: {
       fontSize: 13,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
 
     // Modals
@@ -6383,7 +6383,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modalTitle: {
       fontSize: 20,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
     },
     saveButtonText: {
       fontSize: 16,
@@ -6397,14 +6397,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     sectionTitle: {
       fontSize: 20,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 16,
       marginTop: 24,
     },
     profileSectionTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 16,
       marginTop: 24,
     },
@@ -6440,12 +6440,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     profileActionTitle: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     profileActionSubtitle: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       lineHeight: 18,
     },
     statusOption: {
@@ -6464,7 +6464,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     statusOptionText: {
       fontSize: 16,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginLeft: 12,
       flex: 1,
       fontWeight: '500',
@@ -6487,7 +6487,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     themeToggleText: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
     },
 
     // Incident Details
@@ -6500,7 +6500,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     incidentDetailTitle: {
       fontSize: 24,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       flex: 1,
       marginRight: 16,
     },
@@ -6520,12 +6520,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     detailLabel: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 6,
     },
     detailText: {
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       lineHeight: 24,
     },
     actionButtons: {
@@ -6610,17 +6610,17 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     previewTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     previewMeta: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 4,
     },
     previewContent: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       lineHeight: 20,
       marginTop: 8,
     },
@@ -6679,7 +6679,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modalTitle: {
       fontSize: 20,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
     },
     closeButton: {
       padding: 8,
@@ -6719,7 +6719,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       elevation: 8,
     },
     registerButtonDisabled: {
-      backgroundColor: colors.textMuted,
+      backgroundColor: #FFFFFFMuted,
     },
     registerButtonText: {
       color: '#FFFFFF',
@@ -6767,14 +6767,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernTitle: {
       fontSize: 26,
       fontWeight: '800',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 6,
       letterSpacing: -0.5,
     },
     
     modernSubtitle: {
       fontSize: 15,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       lineHeight: 22,
       fontWeight: '500',
     },
@@ -6828,13 +6828,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     chatHeaderName: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 2,
     },
 
     chatHeaderStatus: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
 
@@ -6892,7 +6892,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     otherMessageText: {
-      color: colors.text,
+      color: #FFFFFF,
     },
 
     messageSenderName: {
@@ -6913,7 +6913,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     otherMessageTime: {
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
 
     modernMessageInput: {
@@ -6943,7 +6943,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     textInput: {
       flex: 1,
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       maxHeight: 100,
       minHeight: 40,
       paddingVertical: 8,
@@ -6970,7 +6970,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     sendButtonInactive: {
-      backgroundColor: colors.textMuted + '30',
+      backgroundColor: #FFFFFFMuted + '30',
     },
 
     emptyChat: {
@@ -6983,13 +6983,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     emptyChatText: {
       fontSize: 18,
       fontWeight: '600',
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 8,
     },
 
     emptyChatSubtext: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       paddingHorizontal: 40,
     },
@@ -7021,7 +7021,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     dropdownText: {
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       marginLeft: 12,
       fontWeight: '500',
     },
@@ -7053,7 +7053,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     editModalTitle: {
       fontSize: 20,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 16,
       textAlign: 'center',
     },
@@ -7064,7 +7064,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 16,
       padding: 16,
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       backgroundColor: #000000,
       marginBottom: 20,
     },
@@ -7089,9 +7089,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     cancelButton: {
-      backgroundColor: colors.textMuted + '20',
+      backgroundColor: #FFFFFFMuted + '20',
       borderWidth: 1,
-      borderColor: colors.textMuted + '50',
+      borderColor: #FFFFFFMuted + '50',
     },
 
     saveButton: {
@@ -7099,7 +7099,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
 
     cancelButtonText: {
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontSize: 16,
       fontWeight: '600',
     },
@@ -7137,7 +7137,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     sectionTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
     },
 
     channelItem: {
@@ -7175,13 +7175,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     channelName: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 2,
     },
 
     channelDescription: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       lineHeight: 16,
     },
 
@@ -7233,19 +7233,19 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     chatName: {
       fontSize: 14,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 2,
     },
 
     chatLastMessage: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 2,
     },
 
     chatTime: {
       fontSize: 10,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 4,
     },
 
@@ -7278,14 +7278,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     emptyText: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 12,
       marginBottom: 4,
     },
 
     emptySubtext: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       paddingHorizontal: 20,
     },
@@ -7306,7 +7306,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     chatHeaderTitle: {
       fontSize: 18,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       flex: 1,
       textAlign: 'center',
     },
@@ -7337,7 +7337,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     chatOptionText: {
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       marginLeft: 12,
     },
 
@@ -7356,7 +7356,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     editNameTitle: {
       fontSize: 18,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 16,
     },
 
@@ -7366,7 +7366,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderRadius: 12,
       padding: 12,
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       backgroundColor: #000000,
       minWidth: 250,
       marginBottom: 16,
@@ -7422,19 +7422,19 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     chatName: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
 
     chatLastMessage: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 2,
     },
 
     chatTime: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
 
     chatActions: {
@@ -7489,7 +7489,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     chatHeaderName: {
       fontSize: 18,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
     },
     chatHeaderStatus: {
       fontSize: 14,
@@ -7532,7 +7532,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       color: '#FFFFFF',
     },
     theirMessageText: {
-      color: colors.text,
+      color: #FFFFFF,
     },
     messageTime: {
       fontSize: 12,
@@ -7542,7 +7542,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       color: 'rgba(255, 255, 255, 0.7)',
     },
     theirMessageTime: {
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
     
     senderName: {
@@ -7577,7 +7577,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       paddingVertical: 10,
       marginRight: 8,
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       backgroundColor: #000000,
     },
     sendButton: {
@@ -7589,7 +7589,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
     },
     sendButtonDisabled: {
-      backgroundColor: colors.textMuted,
+      backgroundColor: #FFFFFFMuted,
     },
     chatListContainer: {
       flex: 1,
@@ -7617,19 +7617,19 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     chatName: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     chatLastMessage: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
     chatMeta: {
       alignItems: 'flex-end',
     },
     chatTime: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 4,
     },
     unreadBadge: {
@@ -7674,7 +7674,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     
     channelTabText: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginLeft: 6,
     },
     
@@ -7705,12 +7705,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     title: {
       fontSize: 24,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     subtitle: {
       fontSize: 16,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
     emptyState: {
       flex: 1,
@@ -7724,12 +7724,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     emptyText: {
       fontSize: 18,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     emptySubtext: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       lineHeight: 20,
     },
@@ -7783,20 +7783,20 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     mapPreviewTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginTop: 12,
       textAlign: 'center',
     },
     mapPreviewAddress: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginTop: 8,
       textAlign: 'center',
       paddingHorizontal: 16,
     },
     mapPreviewCoords: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 4,
       textAlign: 'center',
       fontFamily: 'monospace',
@@ -7865,12 +7865,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     adminModalTitle: {
       fontSize: isSmallScreen ? 16 : isMediumScreen ? 18 : 20,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     adminModalSubtitle: {
       fontSize: isSmallScreen ? 12 : 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       lineHeight: isSmallScreen ? 16 : 20,
     },
     adminSaveButton: {
@@ -7901,7 +7901,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     configText: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 8,
       lineHeight: 20,
     },
@@ -7924,7 +7924,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     vacationUser: {
       fontSize: isSmallScreen ? 14 : 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
     },
     statusBadge: {
       paddingHorizontal: 8,
@@ -7938,12 +7938,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     vacationDates: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 4,
     },
     vacationReason: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 12,
     },
     vacationActions: {
@@ -7970,7 +7970,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     emptyStateText: {
       fontSize: 16,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 12,
     },
     attendanceCard: {
@@ -7990,7 +7990,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     attendanceUser: {
       fontSize: isSmallScreen ? 14 : 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
     },
     statusIndicator: {
       width: 12,
@@ -7999,12 +7999,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     attendanceDetails: {
       fontSize: 13,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 2,
     },
     attendanceTime: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 4,
       fontStyle: 'italic',
     },
@@ -8025,7 +8025,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     teamName: {
       fontSize: isSmallScreen ? 14 : 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
     },
     teamStatusBadge: {
       paddingHorizontal: 8,
@@ -8039,12 +8039,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     teamDistrict: {
       fontSize: 13,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 2,
     },
     teamMembers: {
       fontSize: 13,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 12,
     },
     statusActions: {
@@ -8062,7 +8062,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     statusButtonText: {
       fontSize: 11,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       fontWeight: '500',
     },
     
@@ -8093,12 +8093,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     userOverviewName: {
       fontSize: isSmallScreen ? 16 : 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     userOverviewEmail: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
     },
     userRoleBadge: {
       paddingHorizontal: 12,
@@ -8123,14 +8123,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     assignmentLabel: {
       fontSize: 14,
       fontWeight: '500',
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginLeft: 8,
       marginRight: 8,
       minWidth: 70,
     },
     assignmentValue: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       flex: 1,
     },
 
@@ -8188,13 +8188,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernScreenTitle: {
       fontSize: 24,
       fontWeight: '800',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
       letterSpacing: -0.5,
     },
     modernScreenSubtitle: {
       fontSize: 15,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
       lineHeight: 22,
     },
@@ -8250,12 +8250,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernFormTitle: {
       fontSize: 20,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     modernFormSubtitle: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
     modernInputGroup: {
@@ -8264,7 +8264,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernInputLabel: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 12,
     },
     modernInputContainer: {
@@ -8283,7 +8283,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernInput: {
       flex: 1,
       fontSize: 16,
-      color: colors.text,
+      color: #FFFFFF,
       paddingVertical: 16,
       fontWeight: '500',
     },
@@ -8297,7 +8297,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     modernInputHint: {
       fontSize: 13,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginTop: 8,
       fontWeight: '500',
     },
@@ -8309,7 +8309,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     // Farb-Management Styles
     formSubLabel: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 16,
       fontStyle: 'italic',
     },
@@ -8319,7 +8319,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     colorLabel: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
     },
     colorGrid: {
@@ -8383,7 +8383,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     modernSubmitNote: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       fontWeight: '500',
     },
@@ -8515,12 +8515,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     premiumVacationUser: {
       fontSize: 16,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 2,
     },
     vacationDepartment: {
       fontSize: 13,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
     premiumStatusBadge: {
       paddingHorizontal: 10,
@@ -8543,14 +8543,14 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     vacationInfoLabel: {
       fontSize: 14,
       fontWeight: '500',
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginLeft: 8,
       marginRight: 8,
       minWidth: 80,
     },
     vacationInfoValue: {
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       flex: 1,
     },
     premiumVacationActions: {
@@ -8590,13 +8590,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     emptyTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 8,
       textAlign: 'center',
     },
     emptySubtitle: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       lineHeight: 20,
     },
@@ -8622,7 +8622,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     memberHint: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontStyle: 'italic',
       lineHeight: 16,
     },
@@ -8657,12 +8657,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     modernSectionTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 2,
     },
     modernSectionSubtitle: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       fontWeight: '500',
     },
     modernQuickButton: {
@@ -8710,12 +8710,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     userSelectionName: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 2,
     },
     userSelectionEmail: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
     selectionIndicator: {
       marginLeft: 12,
@@ -8727,7 +8727,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     userSelectionDetail: {
       fontSize: 13,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
       marginBottom: 2,
     },
     
@@ -8735,7 +8735,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     sectionTitle: {
       fontSize: isSmallScreen ? 16 : 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginVertical: 16,
       marginHorizontal: 16,
     },
@@ -8760,16 +8760,16 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     teamName: {
       fontSize: isSmallScreen ? 16 : 18,
       fontWeight: '700',
-      color: colors.text,
+      color: #FFFFFF,
       marginBottom: 4,
     },
     teamDistrict: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: #FFFFFFSecondary,
     },
     teamMemberCount: {
       fontSize: 14,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       marginBottom: 12,
     },
     teamMembersContainer: {
@@ -8791,12 +8791,12 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     memberName: {
       flex: 1,
       fontSize: 14,
-      color: colors.text,
+      color: #FFFFFF,
       fontWeight: '500',
     },
     memberStatus: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
     },
     iconPreview: {
       width: 80,
@@ -8834,7 +8834,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     iconUploadText: {
       fontSize: 12,
-      color: colors.textMuted,
+      color: #FFFFFFMuted,
       textAlign: 'center',
       marginTop: 4,
       maxWidth: 70,
@@ -8862,7 +8862,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <Ionicons name="alert-circle" size={24} color={colors.error} />
               </View>
               <View style={dynamicStyles.statTrend}>
-                <Ionicons name="trending-up" size={16} color={colors.textMuted} />
+                <Ionicons name="trending-up" size={16} color={#FFFFFFMuted} />
               </View>
             </View>
             <Text style={dynamicStyles.statNumber}>{recentIncidents.length}</Text>
@@ -8902,7 +8902,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <Ionicons name="document-text" size={24} color={colors.success} />
               </View>
               <View style={dynamicStyles.statTrend}>
-                <Ionicons name="time" size={16} color={colors.textMuted} />
+                <Ionicons name="time" size={16} color={#FFFFFFMuted} />
               </View>
             </View>
             <Text style={dynamicStyles.statNumber}>{reports.length}</Text>
@@ -8928,7 +8928,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <Text style={dynamicStyles.statusCountText}>{recentIncidents.length}</Text>
               </View>
             )}
-            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+            <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
           </View>
         </TouchableOpacity>
         
@@ -8976,7 +8976,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                       'Unbekannte Zeit'
                     }
                   </Text>
-                  <Text style={[dynamicStyles.incidentTime, { color: colors.textMuted }]}>
+                  <Text style={[dynamicStyles.incidentTime, { color: #FFFFFFMuted }]}>
                     📍 {incident.address || incident.location || 'Unbekannter Ort'}
                   </Text>
                 </View>
@@ -9008,13 +9008,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 {personStats.missing_persons}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+            <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
           </View>
         </View>
         
         <View style={dynamicStyles.summaryRow}>
           <View style={dynamicStyles.summaryItem}>
-            <Text style={[dynamicStyles.summaryNumber, { color: colors.text }]}>
+            <Text style={[dynamicStyles.summaryNumber, { color: #FFFFFF }]}>
               {personStats.total_persons}
             </Text>
             <Text style={dynamicStyles.summaryLabel}>Gesamt</Text>
@@ -9056,7 +9056,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   {userTeam.name}
                 </Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </View>
           </View>
           
@@ -9120,7 +9120,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             <TextInput
               style={dynamicStyles.formInput}
               placeholder="z.B. Verkehrsunfall, Diebstahl, Ruhestörung"
-              placeholderTextColor={colors.textMuted}
+              placeholderTextColor={#FFFFFFMuted}
               value={incidentFormData.title}
               onChangeText={(value) => setIncidentFormData(prev => ({ ...prev, title: value }))}
             />
@@ -9131,7 +9131,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             <TextInput
               style={[dynamicStyles.formInput, dynamicStyles.textArea]}
               placeholder="Detaillierte Beschreibung des Vorfalls"
-              placeholderTextColor={colors.textMuted}
+              placeholderTextColor={#FFFFFFMuted}
               value={incidentFormData.description}
               onChangeText={(value) => setIncidentFormData(prev => ({ ...prev, description: value }))}
               multiline
@@ -9145,7 +9145,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               <TextInput
                 style={[dynamicStyles.formInput, { flex: 1 }]}
                 placeholder="Koordinaten (automatisch)"
-                placeholderTextColor={colors.textMuted}
+                placeholderTextColor={#FFFFFFMuted}
                 value={incidentFormData.location}
                 editable={false}
               />
@@ -9160,7 +9160,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             <TextInput
               style={dynamicStyles.formInput}
               placeholder="Straße, Hausnummer, PLZ Ort"
-              placeholderTextColor={colors.textMuted}
+              placeholderTextColor={#FFFFFFMuted}
               value={incidentFormData.address}
               onChangeText={(value) => setIncidentFormData(prev => ({ ...prev, address: value }))}
             />
@@ -9439,7 +9439,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     <Image source={{ uri: member.photo }} style={dynamicStyles.memberPhoto} />
                   ) : (
                     <View style={dynamicStyles.memberPhotoPlaceholder}>
-                      <Ionicons name="person" size={20} color={colors.textMuted} />
+                      <Ionicons name="person" size={20} color={#FFFFFFMuted} />
                     </View>
                   )}
                 </View>
@@ -9578,7 +9578,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                         />
                       ) : (
                         <View style={dynamicStyles.profilePhotoPlaceholder}>
-                          <Ionicons name="person" size={20} color={colors.textMuted} />
+                          <Ionicons name="person" size={20} color={#FFFFFFMuted} />
                         </View>
                       )}
                     </View>
@@ -9686,7 +9686,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         
         {Object.keys(usersByStatus).length === 0 && !teamLoading && (
           <View style={dynamicStyles.emptyState}>
-            <Ionicons name="people-outline" size={64} color={colors.textMuted} style={dynamicStyles.emptyIcon} />
+            <Ionicons name="people-outline" size={64} color={#FFFFFFMuted} style={dynamicStyles.emptyIcon} />
             <Text style={dynamicStyles.emptyText}>Keine Teammitglieder gefunden</Text>
             <Text style={dynamicStyles.emptySubtext}>Team wird geladen oder Server nicht erreichbar</Text>
           </View>
@@ -9797,7 +9797,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             </View>
           ) : reports.length === 0 ? (
             <View style={dynamicStyles.emptyState}>
-              <Ionicons name="document-outline" size={64} color={colors.textMuted} style={dynamicStyles.emptyIcon} />
+              <Ionicons name="document-outline" size={64} color={#FFFFFFMuted} style={dynamicStyles.emptyIcon} />
               <Text style={dynamicStyles.emptyText}>Noch keine Berichte vorhanden</Text>
               <Text style={dynamicStyles.emptySubtext}>
                 Schreiben Sie Ihren ersten Bericht
@@ -9869,7 +9869,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                                   '❓ ' + (report.status || 'Unbekannt')}
                     </Text>
                     {report.last_edited_by_name && (
-                      <Text style={[dynamicStyles.incidentTime, { color: colors.textMuted, fontSize: 12 }]}>
+                      <Text style={[dynamicStyles.incidentTime, { color: #FFFFFFMuted, fontSize: 12 }]}>
                         ✏️ Zuletzt bearbeitet von: {report.last_edited_by_name}
                       </Text>
                     )}
@@ -9976,7 +9976,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     }
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+                <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
               </View>
             </View>
             
@@ -9995,7 +9995,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <Text style={dynamicStyles.summaryLabel}>Bezirk</Text>
               </View>
               <View style={dynamicStyles.summaryItem}>
-                <Text style={[dynamicStyles.summaryNumber, { color: colors.textSecondary, fontSize: 14 }]}>
+                <Text style={[dynamicStyles.summaryNumber, { color: #FFFFFFSecondary, fontSize: 14 }]}>
                   {user?.district_area || user?.department || 'Standard-Bereich'}
                 </Text>
                 <Text style={dynamicStyles.summaryLabel}>Arbeitsgebiet</Text>
@@ -10025,7 +10025,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               />
               <Text style={{
                 fontSize: 12,
-                color: colors.textMuted,
+                color: #FFFFFFMuted,
                 marginLeft: 6,
                 fontWeight: '500'
               }}>
@@ -10073,7 +10073,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     }
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+                <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
               </View>
             </View>
             
@@ -10091,7 +10091,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 <Text style={dynamicStyles.summaryLabel}>Team</Text>
               </View>
               <View style={dynamicStyles.summaryItem}>
-                <Text style={[dynamicStyles.summaryNumber, { color: colors.textSecondary, fontSize: 14 }]}>
+                <Text style={[dynamicStyles.summaryNumber, { color: #FFFFFFSecondary, fontSize: 14 }]}>
                   {user?.team_role || 'Teammitglied'}
                 </Text>
                 <Text style={dynamicStyles.summaryLabel}>Rolle</Text>
@@ -10121,7 +10121,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               />
               <Text style={{
                 fontSize: 12,
-                color: colors.textMuted,
+                color: #FFFFFFMuted,
                 marginLeft: 6,
                 fontWeight: '500'
               }}>
@@ -10260,11 +10260,11 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       {/* Search Field */}
       <View style={dynamicStyles.searchContainer}>
         <View style={dynamicStyles.searchInputContainer}>
-          <Ionicons name="search" size={20} color={colors.textMuted} style={dynamicStyles.searchIcon} />
+          <Ionicons name="search" size={20} color={#FFFFFFMuted} style={dynamicStyles.searchIcon} />
           <TextInput
             style={dynamicStyles.searchInput}
             placeholder="Person suchen..."
-            placeholderTextColor={colors.textMuted}
+            placeholderTextColor={#FFFFFFMuted}
             value={searchQuery}
             onChangeText={setSearchQuery}
             clearButtonMode="while-editing"
@@ -10274,7 +10274,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               onPress={() => setSearchQuery('')}
               style={dynamicStyles.clearSearchButton}
             >
-              <Ionicons name="close-circle" size={20} color={colors.textMuted} />
+              <Ionicons name="close-circle" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
           ) : null}
         </View>
@@ -10322,7 +10322,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
               return filteredPersons.length === 0 ? (
                 <View style={dynamicStyles.emptyState}>
-                  <Ionicons name={searchQuery ? "search-outline" : "people-outline"} size={64} color={colors.textMuted} />
+                  <Ionicons name={searchQuery ? "search-outline" : "people-outline"} size={64} color={#FFFFFFMuted} />
                   <Text style={dynamicStyles.emptyStateText}>
                     {searchQuery 
                       ? `Keine Personen gefunden für "${searchQuery}"` 
@@ -10432,7 +10432,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     <View style={dynamicStyles.content}>
       <View style={dynamicStyles.modalHeader}>
         <TouchableOpacity onPress={() => setShowIncidentsScreen(false)}>
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
+          <Ionicons name="arrow-back" size={24} color={#FFFFFF} />
         </TouchableOpacity>
         <Text style={dynamicStyles.modalTitle}>🚨 Vorfälle-Verwaltung</Text>
         <TouchableOpacity onPress={() => {
@@ -10656,7 +10656,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     value={incidentFormData.title}
                     onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, title: text }))}
                     placeholder="Kurze Beschreibung des Vorfalls"
-                    placeholderTextColor={colors.textMuted}
+                    placeholderTextColor={#FFFFFFMuted}
                     maxLength={100}
                   />
                 </View>
@@ -10676,7 +10676,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     value={incidentFormData.description}
                     onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, description: text }))}
                     placeholder="Detaillierte Beschreibung des Vorfalls..."
-                    placeholderTextColor={colors.textMuted}
+                    placeholderTextColor={#FFFFFFMuted}
                     multiline
                     numberOfLines={4}
                     maxLength={500}
@@ -10711,7 +10711,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                       value={incidentFormData.location}
                       onChangeText={(text) => setIncidentFormData(prev => ({ ...prev, location: text }))}
                       placeholder="Adresse oder Ort des Vorfalls"
-                      placeholderTextColor={colors.textMuted}
+                      placeholderTextColor={#FFFFFFMuted}
                       maxLength={200}
                     />
                   </View>
@@ -10869,7 +10869,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 style={dynamicStyles.shiftModernModalCloseButton}
                 onPress={() => setShowVacationModal(false)}
               >
-                <Ionicons name="close" size={24} color={colors.textMuted} />
+                <Ionicons name="close" size={24} color={#FFFFFFMuted} />
               </TouchableOpacity>
             </View>
 
@@ -10888,7 +10888,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     <TextInput
                       style={dynamicStyles.shiftModernInput}
                       placeholder="DD.MM.YYYY"
-                      placeholderTextColor={colors.textMuted}
+                      placeholderTextColor={#FFFFFFMuted}
                       value={vacationFormData.start_date}
                       onChangeText={(text) => setVacationFormData(prev => ({ ...prev, start_date: text }))}
                     />
@@ -10902,7 +10902,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     <TextInput
                       style={dynamicStyles.shiftModernInput}
                       placeholder="DD.MM.YYYY"
-                      placeholderTextColor={colors.textMuted}
+                      placeholderTextColor={#FFFFFFMuted}
                       value={vacationFormData.end_date}
                       onChangeText={(text) => setVacationFormData(prev => ({ ...prev, end_date: text }))}
                     />
@@ -10916,7 +10916,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                     <TextInput
                       style={dynamicStyles.shiftModernInput}
                       placeholder="Erholungsurlaub, Familienereignis..."
-                      placeholderTextColor={colors.textMuted}
+                      placeholderTextColor={#FFFFFFMuted}
                       value={vacationFormData.reason}
                       onChangeText={(text) => setVacationFormData(prev => ({ ...prev, reason: text }))}
                       multiline
@@ -10968,7 +10968,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 
                 {myVacations.length === 0 ? (
                   <View style={dynamicStyles.emptyStateContainer}>
-                    <Ionicons name="calendar-outline" size={48} color={colors.textMuted} />
+                    <Ionicons name="calendar-outline" size={48} color={#FFFFFFMuted} />
                     <Text style={dynamicStyles.emptyStateText}>
                       Keine Urlaubsanträge vorhanden
                     </Text>
@@ -10994,7 +10994,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                                    vacation.status === 'rejected' ? '❌ Abgelehnt' : '⏳ Ausstehend'}
                         </Text>
                         {vacation.approved_at && (
-                          <Text style={[dynamicStyles.shiftInputHint, { color: colors.textMuted, marginTop: 4 }]}>
+                          <Text style={[dynamicStyles.shiftInputHint, { color: #FFFFFFMuted, marginTop: 4 }]}>
                             📅 Bearbeitet: {new Date(vacation.approved_at).toLocaleDateString('de-DE', { 
                               year: 'numeric', 
                               month: '2-digit', 
@@ -11062,7 +11062,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : rgba(255, 255, 255, 0.08) }]}
               onPress={toggleTheme}
             >
-              <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
+              <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : #FFFFFF} />
             </TouchableOpacity>
             
             {/* Admin Settings - Nur für Admins */}
@@ -11212,7 +11212,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               style={dynamicStyles.profileCloseButton}
               onPress={() => setShowProfileModal(false)}
             >
-              <Ionicons name="close" size={24} color={colors.textMuted} />
+              <Ionicons name="close" size={24} color={#FFFFFFMuted} />
             </TouchableOpacity>
             
             <View style={dynamicStyles.profileHeaderContent}>
@@ -11305,7 +11305,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 value={profileData.username}
                 onChangeText={(text) => setProfileData({...profileData, username: text})}
                 placeholder="Vollständiger Name"
-                placeholderTextColor={colors.textMuted}
+                placeholderTextColor={#FFFFFFMuted}
               />
             </View>
 
@@ -11316,7 +11316,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 value={profileData.phone}
                 onChangeText={(text) => setProfileData({...profileData, phone: text})}
                 placeholder="Telefonnummer"
-                placeholderTextColor={colors.textMuted}
+                placeholderTextColor={#FFFFFFMuted}
               />
             </View>
 
@@ -11327,7 +11327,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 value={profileData.service_number}
                 onChangeText={(text) => setProfileData({...profileData, service_number: text})}
                 placeholder="Dienstnummer"
-                placeholderTextColor={colors.textMuted}
+                placeholderTextColor={#FFFFFFMuted}
               />
             </View>
 
@@ -11338,7 +11338,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 value={profileData.rank}
                 onChangeText={(text) => setProfileData({...profileData, rank: text})}
                 placeholder="Dienstgrad"
-                placeholderTextColor={colors.textMuted}
+                placeholderTextColor={#FFFFFFMuted}
               />
             </View>
 
@@ -11349,7 +11349,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 value={profileData.department}
                 onChangeText={(text) => setProfileData({...profileData, department: text})}
                 placeholder="Abteilung/Revier"
-                placeholderTextColor={colors.textMuted}
+                placeholderTextColor={#FFFFFFMuted}
               />
             </View>
 
@@ -11492,7 +11492,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowIncidentModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>Vorfall Details</Text>
             <TouchableOpacity onPress={() => openIncidentMap(selectedIncident)}>
@@ -11605,7 +11605,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               style={dynamicStyles.profileCloseButton}
               onPress={() => setShowReportModal(false)}
             >
-              <Ionicons name="arrow-back" size={24} color={colors.textMuted} />
+              <Ionicons name="arrow-back" size={24} color={#FFFFFFMuted} />
             </TouchableOpacity>
             
             <View style={dynamicStyles.profileHeaderContent}>
@@ -11640,7 +11640,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                   value={reportFormData.title}
                   onChangeText={(text) => setReportFormData({...reportFormData, title: text})}
                   placeholder="z.B. Schichtbericht 13.09.2024"
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                 />
               </View>
 
@@ -11661,7 +11661,7 @@ Beispielinhalt:
 • Durchgeführte Patrouillen
 • Wichtige Beobachtungen
 • Sicherheitsrelevante Ereignisse`}
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                   multiline
                   numberOfLines={15}
                   textAlignVertical="top"
@@ -11787,7 +11787,7 @@ Beispielinhalt:
                   style={dynamicStyles.profileCloseButton}
                   onPress={() => setShowAdminSettingsModal(false)}
                 >
-                  <Ionicons name="close" size={24} color={colors.textMuted} />
+                  <Ionicons name="close" size={24} color={#FFFFFFMuted} />
                 </TouchableOpacity>
                 
                 <View style={dynamicStyles.adminHeaderContent}>
@@ -12012,7 +12012,7 @@ Beispielinhalt:
                     value={adminSettingsData.app_name}
                     onChangeText={(text) => setAdminSettingsData(prev => ({...prev, app_name: text}))}
                     placeholder={appConfig.app_name}
-                    placeholderTextColor={colors.textMuted}
+                    placeholderTextColor={#FFFFFFMuted}
                   />
                 </View>
 
@@ -12024,7 +12024,7 @@ Beispielinhalt:
                     value={adminSettingsData.app_subtitle}
                     onChangeText={(text) => setAdminSettingsData(prev => ({...prev, app_subtitle: text}))}
                     placeholder={appConfig.app_subtitle}
-                    placeholderTextColor={colors.textMuted}
+                    placeholderTextColor={#FFFFFFMuted}
                   />
                 </View>
 
@@ -12036,7 +12036,7 @@ Beispielinhalt:
                     value={adminSettingsData.organization_name}
                     onChangeText={(text) => setAdminSettingsData(prev => ({...prev, organization_name: text}))}
                     placeholder={appConfig.organization_name}
-                    placeholderTextColor={colors.textMuted}
+                    placeholderTextColor={#FFFFFFMuted}
                   />
                 </View>
 
@@ -12057,7 +12057,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowPersonModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>
               {editingPerson ? '✏️ Person bearbeiten' : '👤 Person hinzufügen'}
@@ -12140,7 +12140,7 @@ Beispielinhalt:
                   value={personFormData.first_name}
                   onChangeText={(text) => setPersonFormData({...personFormData, first_name: text})}
                   placeholder="Vorname"
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                 />
               </View>
 
@@ -12151,7 +12151,7 @@ Beispielinhalt:
                   value={personFormData.last_name}
                   onChangeText={(text) => setPersonFormData({...personFormData, last_name: text})}
                   placeholder="Nachname"
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                 />
               </View>
 
@@ -12162,7 +12162,7 @@ Beispielinhalt:
                   value={personFormData.address}
                   onChangeText={(text) => setPersonFormData({...personFormData, address: text})}
                   placeholder="Straße, PLZ Ort"
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                 />
               </View>
 
@@ -12173,7 +12173,7 @@ Beispielinhalt:
                   value={personFormData.age}
                   onChangeText={(text) => setPersonFormData({...personFormData, age: text})}
                   placeholder="Alter in Jahren"
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                   keyboardType="numeric"
                 />
               </View>
@@ -12185,7 +12185,7 @@ Beispielinhalt:
                   value={personFormData.birth_date}
                   onChangeText={(text) => setPersonFormData({...personFormData, birth_date: text})}
                   placeholder="YYYY-MM-DD"
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                 />
               </View>
 
@@ -12227,7 +12227,7 @@ Beispielinhalt:
                   value={personFormData.description}
                   onChangeText={(text) => setPersonFormData({...personFormData, description: text})}
                   placeholder="Aussehen, Besonderheiten, weitere Details..."
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                   multiline
                   numberOfLines={4}
                   textAlignVertical="top"
@@ -12241,7 +12241,7 @@ Beispielinhalt:
                   value={personFormData.last_seen_location}
                   onChangeText={(text) => setPersonFormData({...personFormData, last_seen_location: text})}
                   placeholder="Ort wo Person zuletzt gesehen wurde"
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                 />
               </View>
 
@@ -12252,7 +12252,7 @@ Beispielinhalt:
                   value={personFormData.last_seen_date}
                   onChangeText={(text) => setPersonFormData({...personFormData, last_seen_date: text})}
                   placeholder="YYYY-MM-DD"
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                 />
               </View>
 
@@ -12263,7 +12263,7 @@ Beispielinhalt:
                   value={personFormData.contact_info}
                   onChangeText={(text) => setPersonFormData({...personFormData, contact_info: text})}
                   placeholder="Angehörige, Notfallkontakt, etc."
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                 />
               </View>
 
@@ -12274,7 +12274,7 @@ Beispielinhalt:
                   value={personFormData.case_number}
                   onChangeText={(text) => setPersonFormData({...personFormData, case_number: text})}
                   placeholder="z.B. VM-2024-001"
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                 />
               </View>
 
@@ -12346,7 +12346,7 @@ Beispielinhalt:
                 style={dynamicStyles.closeButton}
                 onPress={() => setShowUserSelectionModal(false)}
               >
-                <Ionicons name="close" size={24} color={colors.textMuted} />
+                <Ionicons name="close" size={24} color={#FFFFFFMuted} />
               </TouchableOpacity>
               <Text style={dynamicStyles.modalTitle}>👥 Benutzer auswählen</Text>
               <TouchableOpacity 
@@ -12388,7 +12388,7 @@ Beispielinhalt:
                       {selectedUsers.includes(user.id) ? (
                         <Ionicons name="checkmark-circle" size={24} color={colors.success} />
                       ) : (
-                        <Ionicons name="radio-button-off" size={24} color={colors.textMuted} />
+                        <Ionicons name="radio-button-off" size={24} color={#FFFFFFMuted} />
                       )}
                     </View>
                   </View>
@@ -12406,7 +12406,7 @@ Beispielinhalt:
               
               {userOverviewList.length === 0 && (
                 <View style={dynamicStyles.emptyState}>
-                  <Ionicons name="people-outline" size={48} color={colors.textMuted} />
+                  <Ionicons name="people-outline" size={48} color={#FFFFFFMuted} />
                   <Text style={dynamicStyles.emptyStateText}>Keine Benutzer verfügbar</Text>
                 </View>
               )}
@@ -12425,7 +12425,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowPersonDetailModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>
               👤 Person Details
@@ -12466,7 +12466,7 @@ Beispielinhalt:
                         </TouchableOpacity>
                       ) : (
                         <View style={dynamicStyles.noPhotoContainer}>
-                          <Ionicons name="person" size={40} color={colors.textMuted} />
+                          <Ionicons name="person" size={40} color={#FFFFFFMuted} />
                           <Text style={dynamicStyles.noPhotoText}>Kein Foto</Text>
                         </View>
                       )}
@@ -12675,7 +12675,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowIncidentDetailModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>🚨 Vorfall Details</Text>
             <View style={{ width: 40 }} />
@@ -12933,7 +12933,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowIncidentMap(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>
               🗺️ {selectedIncident?.title || 'Vorfall auf Karte'}
@@ -12942,28 +12942,28 @@ Beispielinhalt:
           </View>
           
           <View style={{ flex: 1, padding: 20 }}>
-            <Text style={{ fontSize: 18, fontWeight: '600', marginBottom: 16, color: colors.text }}>
+            <Text style={{ fontSize: 18, fontWeight: '600', marginBottom: 16, color: #FFFFFF }}>
               📋 Vorfall-Details
             </Text>
             
             {selectedIncident && (
               <View>
-                <Text style={{ fontSize: 16, marginBottom: 8, color: colors.text }}>
+                <Text style={{ fontSize: 16, marginBottom: 8, color: #FFFFFF }}>
                   <Text style={{ fontWeight: '600' }}>Titel:</Text> {selectedIncident.title}
                 </Text>
-                <Text style={{ fontSize: 16, marginBottom: 8, color: colors.text }}>
+                <Text style={{ fontSize: 16, marginBottom: 8, color: #FFFFFF }}>
                   <Text style={{ fontWeight: '600' }}>Beschreibung:</Text> {selectedIncident.description || 'Keine Beschreibung'}
                 </Text>
-                <Text style={{ fontSize: 16, marginBottom: 8, color: colors.text }}>
+                <Text style={{ fontSize: 16, marginBottom: 8, color: #FFFFFF }}>
                   <Text style={{ fontWeight: '600' }}>Standort:</Text> {selectedIncident.address || selectedIncident.location || 'Unbekannt'}
                 </Text>
-                <Text style={{ fontSize: 16, marginBottom: 8, color: colors.text }}>
+                <Text style={{ fontSize: 16, marginBottom: 8, color: #FFFFFF }}>
                   <Text style={{ fontWeight: '600' }}>Priorität:</Text> {selectedIncident.priority || 'Nicht gesetzt'}
                 </Text>
-                <Text style={{ fontSize: 16, marginBottom: 8, color: colors.text }}>
+                <Text style={{ fontSize: 16, marginBottom: 8, color: #FFFFFF }}>
                   <Text style={{ fontWeight: '600' }}>Status:</Text> {selectedIncident.status || 'Offen'}
                 </Text>
-                <Text style={{ fontSize: 16, marginBottom: 16, color: colors.text }}>
+                <Text style={{ fontSize: 16, marginBottom: 16, color: #FFFFFF }}>
                   <Text style={{ fontWeight: '600' }}>Gemeldet am:</Text> {selectedIncident.created_at ? 
                     new Date(selectedIncident.created_at).toLocaleString('de-DE') : 
                     'Unbekannt'
@@ -13001,7 +13001,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowPrivateMessageModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>
               💬 Private Nachricht an {selectedRecipient?.username}
@@ -13049,7 +13049,7 @@ Beispielinhalt:
                               {user.rank} • {user.department} • {user.service_number}
                             </Text>
                           </View>
-                          <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+                          <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
                         </TouchableOpacity>
                       ))}
                     </View>
@@ -13075,7 +13075,7 @@ Beispielinhalt:
                   value={privateMessage}
                   onChangeText={setPrivateMessage}
                   placeholder="Schreiben Sie Ihre private Nachricht hier..."
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                   multiline
                   numberOfLines={4}
                   maxLength={500}
@@ -13126,7 +13126,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowChatModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>
               💬 Antwort an {selectedChat?.sender_name}
@@ -13173,7 +13173,7 @@ Beispielinhalt:
                 value={chatReply}
                 onChangeText={setChatReply}
                 placeholder="Antworten Sie hier auf die Nachricht..."
-                placeholderTextColor={colors.textMuted}
+                placeholderTextColor={#FFFFFFMuted}
                 multiline
                 numberOfLines={4}
                 maxLength={500}
@@ -13220,7 +13220,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowAllMessagesModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>
               💬 Alle Nachrichten ({allMessages.length})
@@ -13267,7 +13267,7 @@ Beispielinhalt:
                         'Unbekannte Zeit'
                       }
                     </Text>
-                    <Text style={[dynamicStyles.incidentTime, { color: colors.text }]} numberOfLines={3}>
+                    <Text style={[dynamicStyles.incidentTime, { color: #FFFFFF }]} numberOfLines={3}>
                       "{message.content || 'Keine Nachricht'}"
                     </Text>
                   </View>
@@ -13306,7 +13306,7 @@ Beispielinhalt:
                     >
                       <Ionicons name="trash" size={18} color="#FFFFFF" />
                     </TouchableOpacity>
-                    <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+                    <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
                   </View>
                 </TouchableOpacity>
               ))
@@ -13325,7 +13325,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowAllIncidentsModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>
               🚨 Alle Vorfälle ({recentIncidents.length})
@@ -13371,10 +13371,10 @@ Beispielinhalt:
                         'Unbekannte Zeit'
                       }
                     </Text>
-                    <Text style={[dynamicStyles.incidentTime, { color: colors.textMuted }]}>
+                    <Text style={[dynamicStyles.incidentTime, { color: #FFFFFFMuted }]}>
                       📍 {incident.address || incident.location || 'Unbekannter Ort'}
                     </Text>
-                    <Text style={[dynamicStyles.incidentTime, { color: colors.text }]} numberOfLines={2}>
+                    <Text style={[dynamicStyles.incidentTime, { color: #FFFFFF }]} numberOfLines={2}>
                       📝 {incident.description}
                     </Text>
                   </View>
@@ -13393,7 +13393,7 @@ Beispielinhalt:
                     >
                       <Ionicons name="eye" size={18} color="#FFFFFF" />
                     </TouchableOpacity>
-                    <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+                    <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
                   </View>
                 </TouchableOpacity>
               ))
@@ -13412,7 +13412,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.modalHeader}>
             <TouchableOpacity onPress={() => setShowReportDetailModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.modalTitle}>📊 Bericht Details</Text>
             <View style={{ width: 24 }} />
@@ -13482,8 +13482,8 @@ Beispielinhalt:
                         color: selectedReport.status === 'draft' ? colors.warning :
                                selectedReport.status === 'in_progress' ? #00FF88 :
                                selectedReport.status === 'completed' ? colors.success :
-                               selectedReport.status === 'archived' ? colors.textMuted : 
-                               colors.text
+                               selectedReport.status === 'archived' ? #FFFFFFMuted : 
+                               #FFFFFF
                       }
                     ]}>
                       {selectedReport.status === 'draft' ? '📝 Entwurf' :
@@ -13556,7 +13556,7 @@ Beispielinhalt:
 
                   {selectedReport.status !== 'archived' && (
                     <TouchableOpacity
-                      style={[dynamicStyles.actionButton, { backgroundColor: colors.textMuted, marginBottom: 12 }]}
+                      style={[dynamicStyles.actionButton, { backgroundColor: #FFFFFFMuted, marginBottom: 12 }]}
                       onPress={() => {
                         Alert.alert(
                           '📦 Status ändern',
@@ -13607,7 +13607,7 @@ Beispielinhalt:
                     setRejectionReason('');
                   }}
                 >
-                  <Ionicons name="close" size={24} color={colors.textMuted} />
+                  <Ionicons name="close" size={24} color={#FFFFFFMuted} />
                 </TouchableOpacity>
                 <Text style={dynamicStyles.profileModalTitle}>❌ Urlaubsantrag ablehnen</Text>
                 <View style={{ width: 40 }} />
@@ -13635,7 +13635,7 @@ Beispielinhalt:
                     value={rejectionReason}
                     onChangeText={setRejectionReason}
                     placeholder="z.B. Personalengpass im gewünschten Zeitraum, bereits zu viele Urlaubsanträge genehmigt..."
-                    placeholderTextColor={colors.textMuted}
+                    placeholderTextColor={#FFFFFFMuted}
                     multiline
                     numberOfLines={5}
                   />
@@ -13682,7 +13682,7 @@ Beispielinhalt:
               style={dynamicStyles.profileCloseButton}
               onPress={() => setShowAdminDashboardModal(false)}
             >
-              <Ionicons name="close" size={24} color={colors.textMuted} />
+              <Ionicons name="close" size={24} color={#FFFFFFMuted} />
             </TouchableOpacity>
             <Text style={dynamicStyles.profileModalTitle}>⚙️ Admin-Dashboard</Text>
             <View style={{ width: 40 }} />
@@ -13716,7 +13716,7 @@ Beispielinhalt:
                 <Text style={dynamicStyles.profileActionTitle}>👤 Benutzer hinzufügen</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>Neue Team-Mitglieder registrieren</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
 
             <TouchableOpacity 
@@ -13738,7 +13738,7 @@ Beispielinhalt:
                 <Text style={dynamicStyles.profileActionTitle}>Benutzerübersicht</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>Team-Zuordnungen • Bezirke • Statistiken</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
 
             <TouchableOpacity 
@@ -13759,7 +13759,7 @@ Beispielinhalt:
                 <Text style={dynamicStyles.profileActionTitle}>👤 Bezirk zuordnen</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>Benutzer zu Arbeitsbezirken zuweisen</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
 
             <TouchableOpacity 
@@ -13779,7 +13779,7 @@ Beispielinhalt:
                 <Text style={dynamicStyles.profileActionTitle}>👥 Neues Team erstellen</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>Teams und Patrouillen verwalten</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
 
             <Text style={dynamicStyles.profileSectionTitle}>📋 Verwaltung & Berichte</Text>
@@ -13801,7 +13801,7 @@ Beispielinhalt:
                 <Text style={dynamicStyles.profileActionTitle}>Urlaubsanträge</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>Genehmigen • Ablehnen • Verwalten</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
 
             {/* ✅ NEU: Krankmeldungs-Verwaltung */}
@@ -13822,7 +13822,7 @@ Beispielinhalt:
                 <Text style={dynamicStyles.profileActionTitle}>Krankmeldungen</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>Genehmigen • Ablehnen • Verwalten</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
 
             {/* ✅ NEU: Team zuordnen Button */}
@@ -13844,7 +13844,7 @@ Beispielinhalt:
                 <Text style={dynamicStyles.profileActionTitle}>👥 Team zuordnen</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>Benutzer zu Teams zuweisen und Rollen vergeben</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
 
             <TouchableOpacity 
@@ -13864,7 +13864,7 @@ Beispielinhalt:
                 <Text style={dynamicStyles.profileActionTitle}>👥 Anwesenheitsliste</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>Wer ist gerade im Dienst</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
 
             <TouchableOpacity 
@@ -13886,7 +13886,7 @@ Beispielinhalt:
                 <Text style={dynamicStyles.profileActionTitle}>Gruppenstatus</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>Team-Status • Einsatzbereitschaft • Verwaltung</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
 
             <Text style={dynamicStyles.profileSectionTitle}>⚙️ System</Text>
@@ -13902,14 +13902,14 @@ Beispielinhalt:
                 );
               }}
             >
-              <View style={[dynamicStyles.profileActionIcon, { backgroundColor: colors.textMuted + '20' }]}>
-                <Ionicons name="settings" size={24} color={colors.textMuted} />
+              <View style={[dynamicStyles.profileActionIcon, { backgroundColor: #FFFFFFMuted + '20' }]}>
+                <Ionicons name="settings" size={24} color={#FFFFFFMuted} />
               </View>
               <View style={dynamicStyles.profileActionContent}>
                 <Text style={dynamicStyles.profileActionTitle}>Admin Einstellungen</Text>
                 <Text style={dynamicStyles.profileActionSubtitle}>App-Konfiguration verwalten</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+              <Ionicons name="chevron-forward" size={20} color={#FFFFFFMuted} />
             </TouchableOpacity>
           </ScrollView>
         </SafeAreaView>
@@ -13941,7 +13941,7 @@ Beispielinhalt:
                   style={dynamicStyles.shiftModernModalCloseButton}
                   onPress={() => setShowUserOverviewModal(false)}
                 >
-                  <Ionicons name="close" size={24} color={colors.textMuted} />
+                  <Ionicons name="close" size={24} color={#FFFFFFMuted} />
                 </TouchableOpacity>
               </View>
 
@@ -13988,8 +13988,8 @@ Beispielinhalt:
                   
                   {userOverviewList.length === 0 ? (
                     <View style={dynamicStyles.shiftModernInputContainer}>
-                      <Ionicons name="people-outline" size={20} color={colors.textMuted} />
-                      <Text style={[dynamicStyles.shiftModernInput, { color: colors.textMuted }]}>
+                      <Ionicons name="people-outline" size={20} color={#FFFFFFMuted} />
+                      <Text style={[dynamicStyles.shiftModernInput, { color: #FFFFFFMuted }]}>
                         Keine Benutzer gefunden
                       </Text>
                     </View>
@@ -14015,10 +14015,10 @@ Beispielinhalt:
               {/* Modern Action Buttons */}
               <View style={dynamicStyles.shiftModernModalActions}>
                 <TouchableOpacity
-                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: colors.textMuted + '20' }]}
+                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: #FFFFFFMuted + '20' }]}
                   onPress={() => setShowUserOverviewModal(false)}
                 >
-                  <Text style={[dynamicStyles.shiftModernActionButtonText, { color: colors.textMuted }]}>
+                  <Text style={[dynamicStyles.shiftModernActionButtonText, { color: #FFFFFFMuted }]}>
                     Schließen
                   </Text>
                 </TouchableOpacity>
@@ -14067,7 +14067,7 @@ Beispielinhalt:
                   style={dynamicStyles.shiftModernModalCloseButton}
                   onPress={() => setShowVacationManagementModal(false)}
                 >
-                  <Ionicons name="close" size={24} color={colors.textMuted} />
+                  <Ionicons name="close" size={24} color={#FFFFFFMuted} />
                 </TouchableOpacity>
               </View>
 
@@ -14094,8 +14094,8 @@ Beispielinhalt:
                   
                   {pendingVacations.length === 0 ? (
                     <View style={dynamicStyles.shiftModernInputContainer}>
-                      <Ionicons name="calendar-outline" size={20} color={colors.textMuted} />
-                      <Text style={[dynamicStyles.shiftModernInput, { color: colors.textMuted }]}>
+                      <Ionicons name="calendar-outline" size={20} color={#FFFFFFMuted} />
+                      <Text style={[dynamicStyles.shiftModernInput, { color: #FFFFFFMuted }]}>
                         Keine Urlaubsanträge vorhanden
                       </Text>
                     </View>
@@ -14114,7 +14114,7 @@ Beispielinhalt:
                             📝 Grund: {vacation.reason}
                           </Text>
                           {vacation.approved_at && (
-                            <Text style={[dynamicStyles.shiftInputHint, { color: colors.textMuted, marginTop: 4 }]}>
+                            <Text style={[dynamicStyles.shiftInputHint, { color: #FFFFFFMuted, marginTop: 4 }]}>
                               📅 Bearbeitet: {new Date(vacation.approved_at).toLocaleDateString('de-DE', { 
                                 year: 'numeric', 
                                 month: '2-digit', 
@@ -14157,10 +14157,10 @@ Beispielinhalt:
               {/* Modern Action Buttons */}
               <View style={dynamicStyles.shiftModernModalActions}>
                 <TouchableOpacity
-                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: colors.textMuted + '20' }]}
+                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: #FFFFFFMuted + '20' }]}
                   onPress={() => setShowVacationManagementModal(false)}
                 >
-                  <Text style={[dynamicStyles.shiftModernActionButtonText, { color: colors.textMuted }]}>
+                  <Text style={[dynamicStyles.shiftModernActionButtonText, { color: #FFFFFFMuted }]}>
                     Schließen
                   </Text>
                 </TouchableOpacity>
@@ -14224,7 +14224,7 @@ Beispielinhalt:
                 <Text style={{
                   fontSize: 20,
                   fontWeight: 'bold',
-                  color: colors.text
+                  color: #FFFFFF
                 }}>
                   🗺️ Bezirk zuordnen
                 </Text>
@@ -14236,7 +14236,7 @@ Beispielinhalt:
                     borderRadius: 12
                   }}
                 >
-                  <Ionicons name="close" size={24} color={colors.text} />
+                  <Ionicons name="close" size={24} color={#FFFFFF} />
                 </TouchableOpacity>
               </View>
 
@@ -14245,7 +14245,7 @@ Beispielinhalt:
                 <Text style={{
                   fontSize: 16,
                   fontWeight: '600',
-                  color: colors.text,
+                  color: #FFFFFF,
                   marginBottom: 12
                 }}>
                   👤 Benutzer auswählen:
@@ -14335,7 +14335,7 @@ Beispielinhalt:
                         )}
                         
                         <Text style={{
-                          color: selectedUser?.id === user.id ? '#FFFFFF' : colors.text,
+                          color: selectedUser?.id === user.id ? '#FFFFFF' : #FFFFFF,
                           fontWeight: '700',
                           fontSize: 14,
                           textAlign: 'center',
@@ -14344,7 +14344,7 @@ Beispielinhalt:
                           {user.username}
                         </Text>
                         <Text style={{
-                          color: selectedUser?.id === user.id ? 'rgba(255,255,255,0.9)' : colors.textMuted,
+                          color: selectedUser?.id === user.id ? 'rgba(255,255,255,0.9)' : #FFFFFFMuted,
                           fontSize: 11,
                           textAlign: 'center',
                           fontWeight: '500',
@@ -14415,7 +14415,7 @@ Beispielinhalt:
                 <Text style={{
                   fontSize: 16,
                   fontWeight: '600',
-                  color: colors.text,
+                  color: #FFFFFF,
                   marginBottom: 12
                 }}>
                   🗺️ Bezirk auswählen:
@@ -14448,18 +14448,18 @@ Beispielinhalt:
                     <Ionicons 
                       name={selectedDistrict === district.id ? "radio-button-on" : "radio-button-off"} 
                       size={20} 
-                      color={selectedDistrict === district.id ? #00FF88 : colors.textMuted} 
+                      color={selectedDistrict === district.id ? #00FF88 : #FFFFFFMuted} 
                     />
                     <View style={{ marginLeft: 12, flex: 1 }}>
                       <Text style={{
-                        color: colors.text,
+                        color: #FFFFFF,
                         fontWeight: '600',
                         fontSize: 16
                       }}>
                         {district.name}
                       </Text>
                       <Text style={{
-                        color: colors.textMuted,
+                        color: #FFFFFFMuted,
                         fontSize: 14,
                         marginTop: 2
                       }}>
@@ -14480,14 +14480,14 @@ Beispielinhalt:
                     borderColor: colors.warning
                   }}>
                     <Text style={{
-                      color: colors.text,
+                      color: #FFFFFF,
                       fontWeight: '600',
                       marginBottom: 8
                     }}>
                       📋 Aktuelle Zuordnung:
                     </Text>
                     <Text style={{
-                      color: colors.textSecondary,
+                      color: #FFFFFFSecondary,
                       fontSize: 14
                     }}>
                       <Text style={{ fontWeight: '600' }}>{selectedUser.username}</Text> ist aktuell dem Bezirk{' '}
@@ -14511,7 +14511,7 @@ Beispielinhalt:
                 <TouchableOpacity
                   style={{
                     flex: 1,
-                    backgroundColor: colors.textMuted + '20',
+                    backgroundColor: #FFFFFFMuted + '20',
                     paddingVertical: 14,
                     paddingHorizontal: 20,
                     borderRadius: 16,
@@ -14521,7 +14521,7 @@ Beispielinhalt:
                   onPress={() => setShowDistrictAssignmentModal(false)}
                 >
                   <Text style={{
-                    color: colors.textMuted,
+                    color: #FFFFFFMuted,
                     fontWeight: '600',
                     fontSize: 16
                   }}>
@@ -14532,7 +14532,7 @@ Beispielinhalt:
                 <TouchableOpacity
                   style={{
                     flex: 1,
-                    backgroundColor: selectedUser && selectedDistrict ? #00FF88 : colors.textMuted + '40',
+                    backgroundColor: selectedUser && selectedDistrict ? #00FF88 : #FFFFFFMuted + '40',
                     paddingVertical: 16,
                     paddingHorizontal: 20,
                     borderRadius: 16,
@@ -14692,7 +14692,7 @@ Beispielinhalt:
                 <Text style={{
                   fontSize: 22,
                   fontWeight: 'bold',
-                  color: colors.text,
+                  color: #FFFFFF,
                   flex: 1
                 }}>
                   🗺️ Mein Arbeitsbezirk
@@ -14711,7 +14711,7 @@ Beispielinhalt:
                   }}
                   activeOpacity={0.7}
                 >
-                  <Ionicons name="close" size={24} color={colors.text} />
+                  <Ionicons name="close" size={24} color={#FFFFFF} />
                 </TouchableOpacity>
               </View>
 
@@ -14736,7 +14736,7 @@ Beispielinhalt:
                   <Text style={{
                     fontSize: 18,
                     fontWeight: 'bold',
-                    color: colors.text,
+                    color: #FFFFFF,
                     textAlign: 'center',
                     marginBottom: 8
                   }}>
@@ -14747,7 +14747,7 @@ Beispielinhalt:
                   </Text>
                   <Text style={{
                     fontSize: 14,
-                    color: colors.textSecondary,
+                    color: #FFFFFFSecondary,
                     textAlign: 'center'
                   }}>
                     {(profileData.assigned_district || user?.assigned_district) ? 
@@ -14774,7 +14774,7 @@ Beispielinhalt:
                         <Text style={{
                           fontSize: 18,
                           fontWeight: 'bold',
-                          color: colors.text,
+                          color: #FFFFFF,
                           marginLeft: 12
                         }}>
                           Bezirks-Information
@@ -14783,22 +14783,22 @@ Beispielinhalt:
                       
                       <View style={{ gap: 12 }}>
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                          <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Zugewiesener Bezirk:</Text>
-                          <Text style={{ color: colors.text, fontWeight: '600' }}>
+                          <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Zugewiesener Bezirk:</Text>
+                          <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                             {profileData.assigned_district || user?.assigned_district}
                           </Text>
                         </View>
                         
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                          <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Arbeitsgebiet:</Text>
-                          <Text style={{ color: colors.text, fontWeight: '600' }}>
+                          <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Arbeitsgebiet:</Text>
+                          <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                             {user?.district_area || 'Standard-Bereich'}
                           </Text>
                         </View>
                         
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                          <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Zugewiesen seit:</Text>
-                          <Text style={{ color: colors.text, fontWeight: '600' }}>
+                          <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Zugewiesen seit:</Text>
+                          <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                             {user?.district_assigned_date || user?.created_at || new Date().toLocaleDateString('de-DE')}
                           </Text>
                         </View>
@@ -14819,7 +14819,7 @@ Beispielinhalt:
                       <Text style={{
                         fontSize: 18,
                         fontWeight: 'bold',
-                        color: colors.text,
+                        color: #FFFFFF,
                         marginLeft: 12
                       }}>
                         Meine Daten
@@ -14828,29 +14828,29 @@ Beispielinhalt:
                     
                     <View style={{ gap: 12 }}>
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                        <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Name:</Text>
-                        <Text style={{ color: colors.text, fontWeight: '600' }}>
+                        <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Name:</Text>
+                        <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                           {user?.username || 'Nicht verfügbar'}
                         </Text>
                       </View>
                       
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                        <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Dienstnummer:</Text>
-                        <Text style={{ color: colors.text, fontWeight: '600' }}>
+                        <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Dienstnummer:</Text>
+                        <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                           {user?.service_number || 'Nicht verfügbar'}
                         </Text>
                       </View>
                       
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                        <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Rang:</Text>
-                        <Text style={{ color: colors.text, fontWeight: '600' }}>
+                        <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Rang:</Text>
+                        <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                           {user?.rank || 'Nicht verfügbar'}
                         </Text>
                       </View>
                       
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                        <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Abteilung:</Text>
-                        <Text style={{ color: colors.text, fontWeight: '600' }}>
+                        <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Abteilung:</Text>
+                        <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                           {user?.department || 'Nicht verfügbar'}
                         </Text>
                       </View>
@@ -14870,7 +14870,7 @@ Beispielinhalt:
                       <Text style={{
                         fontSize: 18,
                         fontWeight: 'bold',
-                        color: colors.text,
+                        color: #FFFFFF,
                         marginLeft: 12
                       }}>
                         Kontakt-Information
@@ -14879,14 +14879,14 @@ Beispielinhalt:
                     
                     <View style={{ gap: 12 }}>
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                        <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Telefon:</Text>
-                        <Text style={{ color: colors.text, fontWeight: '600' }}>
+                        <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Telefon:</Text>
+                        <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                           {user?.phone || 'Nicht verfügbar'}
                         </Text>
                       </View>
                       
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                        <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Status:</Text>
+                        <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Status:</Text>
                         <Text style={{ color: colors.success, fontWeight: '600' }}>
                           {user?.status || 'Im Dienst'}
                         </Text>
@@ -14913,7 +14913,7 @@ Beispielinhalt:
                     <Text style={{
                       fontSize: 18,
                       fontWeight: 'bold',
-                      color: colors.text,
+                      color: #FFFFFF,
                       marginLeft: 12
                     }}>
                       Team-Status verwalten
@@ -14922,7 +14922,7 @@ Beispielinhalt:
                   
                   <Text style={{
                     fontSize: 14,
-                    color: colors.textMuted,
+                    color: #FFFFFFMuted,
                     marginBottom: 16,
                     lineHeight: 20
                   }}>
@@ -15121,7 +15121,7 @@ Beispielinhalt:
                 <Text style={{
                   fontSize: 22,
                   fontWeight: 'bold',
-                  color: colors.text,
+                  color: #FFFFFF,
                   flex: 1
                 }}>
                   👥 Mein Team
@@ -15139,7 +15139,7 @@ Beispielinhalt:
                   }}
                   activeOpacity={0.7}
                 >
-                  <Ionicons name="close" size={24} color={colors.text} />
+                  <Ionicons name="close" size={24} color={#FFFFFF} />
                 </TouchableOpacity>
               </View>
 
@@ -15164,7 +15164,7 @@ Beispielinhalt:
                   <Text style={{
                     fontSize: 18,
                     fontWeight: 'bold',
-                    color: colors.text,
+                    color: #FFFFFF,
                     textAlign: 'center',
                     marginBottom: 8
                   }}>
@@ -15175,7 +15175,7 @@ Beispielinhalt:
                   </Text>
                   <Text style={{
                     fontSize: 14,
-                    color: colors.textSecondary,
+                    color: #FFFFFFSecondary,
                     textAlign: 'center'
                   }}>
                     {(profileData.patrol_team || user?.patrol_team) ? 
@@ -15200,7 +15200,7 @@ Beispielinhalt:
                       <Text style={{
                         fontSize: 18,
                         fontWeight: 'bold',
-                        color: colors.text,
+                        color: #FFFFFF,
                         marginLeft: 12
                       }}>
                         Team-Mitglieder
@@ -15244,14 +15244,14 @@ Beispielinhalt:
                                 <Text style={{
                                   fontSize: 16,
                                   fontWeight: '600',
-                                  color: colors.text
+                                  color: #FFFFFF
                                 }}>
                                   {teamMember.username}
                                   {teamMember.id === user?.id && ' (Sie)'}
                                 </Text>
                                 <Text style={{
                                   fontSize: 14,
-                                  color: colors.textMuted
+                                  color: #FFFFFFMuted
                                 }}>
                                   {teamMember.rank || 'Kein Rang'} • {teamMember.department || 'Keine Abteilung'}
                                 </Text>
@@ -15280,10 +15280,10 @@ Beispielinhalt:
                         padding: 20,
                         alignItems: 'center'
                       }}>
-                        <Ionicons name="people-outline" size={48} color={colors.textMuted} />
+                        <Ionicons name="people-outline" size={48} color={#FFFFFFMuted} />
                         <Text style={{
                           fontSize: 16,
-                          color: colors.textMuted,
+                          color: #FFFFFFMuted,
                           marginTop: 12,
                           textAlign: 'center'
                         }}>
@@ -15291,7 +15291,7 @@ Beispielinhalt:
                         </Text>
                         <Text style={{
                           fontSize: 14,
-                          color: colors.textMuted,
+                          color: #FFFFFFMuted,
                           marginTop: 4,
                           textAlign: 'center'
                         }}>
@@ -15315,7 +15315,7 @@ Beispielinhalt:
                     <Text style={{
                       fontSize: 18,
                       fontWeight: 'bold',
-                      color: colors.text,
+                      color: #FFFFFF,
                       marginLeft: 12
                     }}>
                       Team-Information
@@ -15324,28 +15324,28 @@ Beispielinhalt:
                   
                   <View style={{ gap: 12 }}>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                      <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Team-Name:</Text>
-                      <Text style={{ color: colors.text, fontWeight: '600' }}>
+                      <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Team-Name:</Text>
+                      <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
 {(profileData.patrol_team || user?.patrol_team) ? (profileData.patrol_team || user?.patrol_team) : null}
                       </Text>
                     </View>
                     
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                      <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Meine Rolle:</Text>
-                      <Text style={{ color: colors.text, fontWeight: '600' }}>
+                      <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Meine Rolle:</Text>
+                      <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                         {user?.team_role || 'Teammitglied'}
                       </Text>
                     </View>
                     
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                      <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Einsatzgebiet:</Text>
-                      <Text style={{ color: colors.text, fontWeight: '600' }}>
+                      <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Einsatzgebiet:</Text>
+                      <Text style={{ color: #FFFFFF, fontWeight: '600' }}>
                         {(profileData.assigned_district || user?.assigned_district) || null}
                       </Text>
                     </View>
                     
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                      <Text style={{ color: colors.textMuted, fontWeight: '500' }}>Team-Status:</Text>
+                      <Text style={{ color: #FFFFFFMuted, fontWeight: '500' }}>Team-Status:</Text>
                       <Text style={{ color: colors.success, fontWeight: '600' }}>
                         {(profileData.patrol_team || user?.patrol_team) ? 'Aktiv' : 'Inaktiv'}
                       </Text>
@@ -15413,7 +15413,7 @@ Beispielinhalt:
                   style={dynamicStyles.shiftModernModalCloseButton}
                   onPress={() => setShowAttendanceModal(false)}
                 >
-                  <Ionicons name="close" size={24} color={colors.textMuted} />
+                  <Ionicons name="close" size={24} color={#FFFFFFMuted} />
                 </TouchableOpacity>
               </View>
 
@@ -15454,8 +15454,8 @@ Beispielinhalt:
                   
                   {Object.keys(usersByStatus).length === 0 ? (
                     <View style={dynamicStyles.shiftModernInputContainer}>
-                      <Ionicons name="people-outline" size={20} color={colors.textMuted} />
-                      <Text style={[dynamicStyles.shiftModernInput, { color: colors.textMuted }]}>
+                      <Ionicons name="people-outline" size={20} color={#FFFFFFMuted} />
+                      <Text style={[dynamicStyles.shiftModernInput, { color: #FFFFFFMuted }]}>
                         Keine Anwesenheitsdaten verfügbar
                       </Text>
                     </View>
@@ -15485,10 +15485,10 @@ Beispielinhalt:
               {/* Modern Action Buttons */}
               <View style={dynamicStyles.shiftModernModalActions}>
                 <TouchableOpacity
-                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: colors.textMuted + '20' }]}
+                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: #FFFFFFMuted + '20' }]}
                   onPress={() => setShowAttendanceModal(false)}
                 >
-                  <Text style={[dynamicStyles.shiftModernActionButtonText, { color: colors.textMuted }]}>
+                  <Text style={[dynamicStyles.shiftModernActionButtonText, { color: #FFFFFFMuted }]}>
                     Schließen
                   </Text>
                 </TouchableOpacity>
@@ -15534,7 +15534,7 @@ Beispielinhalt:
                   style={dynamicStyles.shiftModernModalCloseButton}
                   onPress={() => setShowAddTeamModal(false)}
                 >
-                  <Ionicons name="close" size={24} color={colors.textMuted} />
+                  <Ionicons name="close" size={24} color={#FFFFFFMuted} />
                 </TouchableOpacity>
               </View>
 
@@ -15555,7 +15555,7 @@ Beispielinhalt:
                         value={newTeamData.name}
                         onChangeText={(value) => setNewTeamData({...newTeamData, name: value})}
                         placeholder="z.B. Team Alpha, Streife Nord"
-                        placeholderTextColor={colors.textMuted}
+                        placeholderTextColor={#FFFFFFMuted}
                       />
                     </View>
                   </View>
@@ -15573,7 +15573,7 @@ Beispielinhalt:
                         value={newTeamData.description}
                         onChangeText={(value) => setNewTeamData({...newTeamData, description: value})}
                         placeholder="Aufgaben und Verantwortlichkeiten..."
-                        placeholderTextColor={colors.textMuted}
+                        placeholderTextColor={#FFFFFFMuted}
                         multiline
                         numberOfLines={4}
                       />
@@ -15592,7 +15592,7 @@ Beispielinhalt:
                         value={newTeamData.district}
                         onChangeText={(value) => setNewTeamData({...newTeamData, district: value})}
                         placeholder="z.B. Innenstadt, Nord, Süd"
-                        placeholderTextColor={colors.textMuted}
+                        placeholderTextColor={#FFFFFFMuted}
                       />
                     </View>
                   </View>
@@ -15609,7 +15609,7 @@ Beispielinhalt:
                           setNewTeamData({...newTeamData, max_members: Math.max(1, Math.min(20, num))});
                         }}
                         placeholder="6"
-                        placeholderTextColor={colors.textMuted}
+                        placeholderTextColor={#FFFFFFMuted}
                         keyboardType="number-pad"
                       />
                     </View>
@@ -15628,8 +15628,8 @@ Beispielinhalt:
                     <Text style={dynamicStyles.shiftModernInputLabel}>Verfügbare Benutzer ({availableUsers.length})</Text>
                     {availableUsers.length === 0 ? (
                       <View style={dynamicStyles.shiftModernInputContainer}>
-                        <Ionicons name="people-outline" size={20} color={colors.textMuted} />
-                        <Text style={[dynamicStyles.shiftModernInput, { color: colors.textMuted }]}>
+                        <Ionicons name="people-outline" size={20} color={#FFFFFFMuted} />
+                        <Text style={[dynamicStyles.shiftModernInput, { color: #FFFFFFMuted }]}>
                           Keine Benutzer verfügbar
                         </Text>
                       </View>
@@ -15676,7 +15676,7 @@ Beispielinhalt:
                             <View style={{ flex: 1, marginLeft: 12 }}>
                               <Text style={[dynamicStyles.shiftModernInput, { 
                                 fontWeight: isSelected ? '600' : '400', 
-                                color: isSelected ? colors.success : colors.text 
+                                color: isSelected ? colors.success : #FFFFFF 
                               }]}>
                                 {user.username}
                               </Text>
@@ -15752,10 +15752,10 @@ Beispielinhalt:
               {/* Modern Action Buttons */}
               <View style={dynamicStyles.shiftModernModalActions}>
                 <TouchableOpacity
-                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: colors.textMuted + '20' }]}
+                  style={[dynamicStyles.shiftModernActionButton, { backgroundColor: #FFFFFFMuted + '20' }]}
                   onPress={() => setShowAddTeamModal(false)}
                 >
-                  <Text style={[dynamicStyles.shiftModernActionButtonText, { color: colors.textMuted }]}>
+                  <Text style={[dynamicStyles.shiftModernActionButtonText, { color: #FFFFFFMuted }]}>
                     Abbrechen
                   </Text>
                 </TouchableOpacity>
@@ -15797,7 +15797,7 @@ Beispielinhalt:
                 style={dynamicStyles.shiftModernModalCloseButton}
                 onPress={() => setShowRejectionModal(false)}
               >
-                <Ionicons name="close" size={24} color={colors.textMuted} />
+                <Ionicons name="close" size={24} color={#FFFFFFMuted} />
               </TouchableOpacity>
             </View>
 
@@ -15815,7 +15815,7 @@ Beispielinhalt:
                     value={rejectionReason}
                     onChangeText={setRejectionReason}
                     placeholder="z.B. Personalmangel, betriebliche Notwendigkeiten, Urlaubssperre..."
-                    placeholderTextColor={colors.textMuted}
+                    placeholderTextColor={#FFFFFFMuted}
                     multiline
                     numberOfLines={4}
                   />
@@ -15829,14 +15829,14 @@ Beispielinhalt:
             {/* Modern Action Buttons */}
             <View style={dynamicStyles.shiftModernModalActions}>
               <TouchableOpacity
-                style={[dynamicStyles.shiftModernActionButton, { backgroundColor: colors.textMuted + '20' }]}
+                style={[dynamicStyles.shiftModernActionButton, { backgroundColor: #FFFFFFMuted + '20' }]}
                 onPress={() => {
                   setShowRejectionModal(false);
                   setRejectionReason('');
                   setRejectionVacationId(null);
                 }}
               >
-                <Text style={[dynamicStyles.shiftModernActionButtonText, { color: colors.textMuted }]}>
+                <Text style={[dynamicStyles.shiftModernActionButtonText, { color: #FFFFFFMuted }]}>
                   Abbrechen
                 </Text>
               </TouchableOpacity>
@@ -15873,7 +15873,7 @@ Beispielinhalt:
         <SafeAreaView style={dynamicStyles.container}>
           <View style={dynamicStyles.header}>
             <TouchableOpacity style={dynamicStyles.closeButton} onPress={() => setShowTeamChatModal(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={#FFFFFF} />
             </TouchableOpacity>
             <Text style={dynamicStyles.headerTitle}>💬 Team Chat</Text>
             <View style={{ width: 60 }} />
@@ -15888,7 +15888,7 @@ Beispielinhalt:
               <Text style={[dynamicStyles.formLabel, { color: #00FF88 }]}>
                 👥 {userTeam?.name || 'Team Chat'}
               </Text>
-              <Text style={[dynamicStyles.formText, { fontSize: 12, color: colors.textMuted }]}>
+              <Text style={[dynamicStyles.formText, { fontSize: 12, color: #FFFFFFMuted }]}>
                 {userTeam?.members?.length || 0} Mitglieder • Echtzeit-Kommunikation
               </Text>
             </View>
@@ -15905,11 +15905,11 @@ Beispielinhalt:
             >
               {chatMessages.length === 0 ? (
                 <View style={[dynamicStyles.formGroup, { alignItems: 'center', marginTop: 50 }]}>
-                  <Ionicons name="chatbubbles-outline" size={64} color={colors.textMuted} />
-                  <Text style={[dynamicStyles.formLabel, { color: colors.textMuted, textAlign: 'center', marginTop: 16 }]}>
+                  <Ionicons name="chatbubbles-outline" size={64} color={#FFFFFFMuted} />
+                  <Text style={[dynamicStyles.formLabel, { color: #FFFFFFMuted, textAlign: 'center', marginTop: 16 }]}>
                     Noch keine Nachrichten
                   </Text>
-                  <Text style={[dynamicStyles.formText, { color: colors.textMuted, textAlign: 'center', marginTop: 8 }]}>
+                  <Text style={[dynamicStyles.formText, { color: #FFFFFFMuted, textAlign: 'center', marginTop: 8 }]}>
                     Schreiben Sie die erste Nachricht in diesem Team-Chat
                   </Text>
                 </View>
@@ -15958,7 +15958,7 @@ Beispielinhalt:
                         {!isOwnMessage && (
                           <Text style={{
                             fontSize: 11,
-                            color: colors.textMuted,
+                            color: #FFFFFFMuted,
                             fontWeight: '600',
                             marginBottom: 4
                           }}>
@@ -15966,7 +15966,7 @@ Beispielinhalt:
                           </Text>
                         )}
                         <Text style={{
-                          color: isOwnMessage ? '#FFFFFF' : colors.text,
+                          color: isOwnMessage ? '#FFFFFF' : #FFFFFF,
                           fontSize: 15,
                           lineHeight: 20
                         }}>
@@ -15974,7 +15974,7 @@ Beispielinhalt:
                         </Text>
                         <Text style={{
                           fontSize: 10,
-                          color: isOwnMessage ? '#FFFFFF80' : colors.textMuted,
+                          color: isOwnMessage ? '#FFFFFF80' : #FFFFFFMuted,
                           marginTop: 4,
                           textAlign: isOwnMessage ? 'right' : 'left'
                         }}>
@@ -16028,7 +16028,7 @@ Beispielinhalt:
                   value={newMessage}
                   onChangeText={setNewMessage}
                   placeholder="Nachricht schreiben..."
-                  placeholderTextColor={colors.textMuted}
+                  placeholderTextColor={#FFFFFFMuted}
                   multiline
                   numberOfLines={1}
                 />
@@ -16038,7 +16038,7 @@ Beispielinhalt:
                   width: 44,
                   height: 44,
                   borderRadius: 22,
-                  backgroundColor: newMessage.trim() ? #00FF88 : colors.textMuted,
+                  backgroundColor: newMessage.trim() ? #00FF88 : #FFFFFFMuted,
                   justifyContent: 'center',
                   alignItems: 'center',
                   shadowColor: #00FF88,
@@ -16085,7 +16085,7 @@ Beispielinhalt:
               style={dynamicStyles.profileCloseButton}
               onPress={() => setShowSOSModal(false)}
             >
-              <Ionicons name="close" size={24} color={colors.textMuted} />
+              <Ionicons name="close" size={24} color={#FFFFFFMuted} />
             </TouchableOpacity>
             <Text style={dynamicStyles.profileModalTitle}>🚨 NOTFALL-ALARM</Text>
             <View style={{ width: 40 }} />
@@ -16144,8 +16144,8 @@ Beispielinhalt:
               </Text>
             </TouchableOpacity>
 
-            <View style={[dynamicStyles.profileInfoCard, { marginTop: 16, backgroundColor: colors.textMuted + '10' }]}>
-              <Text style={[dynamicStyles.profileInfoText, { fontSize: 12, color: colors.textMuted }]}>
+            <View style={[dynamicStyles.profileInfoCard, { marginTop: 16, backgroundColor: #FFFFFFMuted + '10' }]}>
+              <Text style={[dynamicStyles.profileInfoText, { fontSize: 12, color: #FFFFFFMuted }]}>
                 💡 Der Alarm wird sofort an alle verfügbaren Team-Mitglieder gesendet. Missbrauch kann disziplinäre Maßnahmen zur Folge haben.
               </Text>
             </View>
@@ -16197,7 +16197,7 @@ Beispielinhalt:
                 <Text style={{
                   fontSize: 22,
                   fontWeight: 'bold',
-                  color: colors.text,
+                  color: #FFFFFF,
                   flex: 1
                 }}>
                   👥 Team-Zuordnung
@@ -16215,7 +16215,7 @@ Beispielinhalt:
                   }}
                   activeOpacity={0.7}
                 >
-                  <Ionicons name="close" size={24} color={colors.text} />
+                  <Ionicons name="close" size={24} color={#FFFFFF} />
                 </TouchableOpacity>
               </View>
 
@@ -16225,7 +16225,7 @@ Beispielinhalt:
                 <Text style={{
                   fontSize: 16,
                   fontWeight: '600',
-                  color: colors.text,
+                  color: #FFFFFF,
                   marginBottom: 12
                 }}>
                   👤 Benutzer auswählen:
@@ -16307,7 +16307,7 @@ Beispielinhalt:
                         )}
                         
                         <Text style={{
-                          color: selectedUser?.id === user.id ? '#FFFFFF' : colors.text,
+                          color: selectedUser?.id === user.id ? '#FFFFFF' : #FFFFFF,
                           fontWeight: '700',
                           fontSize: 14,
                           textAlign: 'center',
@@ -16316,7 +16316,7 @@ Beispielinhalt:
                           {user.username}
                         </Text>
                         <Text style={{
-                          color: selectedUser?.id === user.id ? 'rgba(255,255,255,0.9)' : colors.textMuted,
+                          color: selectedUser?.id === user.id ? 'rgba(255,255,255,0.9)' : #FFFFFFMuted,
                           fontSize: 11,
                           textAlign: 'center',
                           fontWeight: '500',
@@ -16337,7 +16337,7 @@ Beispielinhalt:
                 <Text style={{
                   fontSize: 16,
                   fontWeight: '600',
-                  color: colors.text,
+                  color: #FFFFFF,
                   marginBottom: 12
                 }}>
                   👥 Team auswählen:
@@ -16359,11 +16359,11 @@ Beispielinhalt:
                   <Ionicons 
                     name={selectedTeam?.id === 'alpha' ? "radio-button-on" : "radio-button-off"} 
                     size={20} 
-                    color={selectedTeam?.id === 'alpha' ? #00FF88 : colors.textMuted} 
+                    color={selectedTeam?.id === 'alpha' ? #00FF88 : #FFFFFFMuted} 
                   />
                   <View style={{ marginLeft: 12, flex: 1 }}>
-                    <Text style={{ color: colors.text, fontWeight: '600', fontSize: 16 }}>Team Alpha</Text>
-                    <Text style={{ color: colors.textMuted, fontSize: 14, marginTop: 2 }}>Hauptteam - Patrouillen</Text>
+                    <Text style={{ color: #FFFFFF, fontWeight: '600', fontSize: 16 }}>Team Alpha</Text>
+                    <Text style={{ color: #FFFFFFMuted, fontSize: 14, marginTop: 2 }}>Hauptteam - Patrouillen</Text>
                   </View>
                   <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: colors.success + '20' }}>
                     <Text style={{ fontSize: 12, fontWeight: '600', color: colors.success }}>Aktiv</Text>
@@ -16386,11 +16386,11 @@ Beispielinhalt:
                   <Ionicons 
                     name={selectedTeam?.id === 'bravo' ? "radio-button-on" : "radio-button-off"} 
                     size={20} 
-                    color={selectedTeam?.id === 'bravo' ? #00FF88 : colors.textMuted} 
+                    color={selectedTeam?.id === 'bravo' ? #00FF88 : #FFFFFFMuted} 
                   />
                   <View style={{ marginLeft: 12, flex: 1 }}>
-                    <Text style={{ color: colors.text, fontWeight: '600', fontSize: 16 }}>Team Bravo</Text>
-                    <Text style={{ color: colors.textMuted, fontSize: 14, marginTop: 2 }}>Verkehrsüberwachung</Text>
+                    <Text style={{ color: #FFFFFF, fontWeight: '600', fontSize: 16 }}>Team Bravo</Text>
+                    <Text style={{ color: #FFFFFFMuted, fontSize: 14, marginTop: 2 }}>Verkehrsüberwachung</Text>
                   </View>
                   <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: colors.success + '20' }}>
                     <Text style={{ fontSize: 12, fontWeight: '600', color: colors.success }}>Aktiv</Text>
@@ -16413,11 +16413,11 @@ Beispielinhalt:
                   <Ionicons 
                     name={selectedTeam?.id === 'charlie' ? "radio-button-on" : "radio-button-off"} 
                     size={20} 
-                    color={selectedTeam?.id === 'charlie' ? #00FF88 : colors.textMuted} 
+                    color={selectedTeam?.id === 'charlie' ? #00FF88 : #FFFFFFMuted} 
                   />
                   <View style={{ marginLeft: 12, flex: 1 }}>
-                    <Text style={{ color: colors.text, fontWeight: '600', fontSize: 16 }}>Team Charlie</Text>
-                    <Text style={{ color: colors.textMuted, fontSize: 14, marginTop: 2 }}>Ermittlungen & Sonderaufgaben</Text>
+                    <Text style={{ color: #FFFFFF, fontWeight: '600', fontSize: 16 }}>Team Charlie</Text>
+                    <Text style={{ color: #FFFFFFMuted, fontSize: 14, marginTop: 2 }}>Ermittlungen & Sonderaufgaben</Text>
                   </View>
                   <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: colors.success + '20' }}>
                     <Text style={{ fontSize: 12, fontWeight: '600', color: colors.success }}>Aktiv</Text>
@@ -16430,7 +16430,7 @@ Beispielinhalt:
                     <Text style={{
                       fontSize: 16,
                       fontWeight: '600',
-                      color: colors.text,
+                      color: #FFFFFF,
                       marginBottom: 12
                     }}>
                       🎖️ Rolle im Team zuweisen:
@@ -16464,14 +16464,14 @@ Beispielinhalt:
                         />
                         <View style={{ marginLeft: 10, flex: 1 }}>
                           <Text style={{
-                            color: colors.text,
+                            color: #FFFFFF,
                             fontWeight: '600',
                             fontSize: 14
                           }}>
                             {role.name}
                           </Text>
                           <Text style={{
-                            color: colors.textMuted,
+                            color: #FFFFFFMuted,
                             fontSize: 12
                           }}>
                             {role.description}
@@ -16480,7 +16480,7 @@ Beispielinhalt:
                         <Ionicons 
                           name={selectedRole?.id === role.id ? "checkmark-circle" : "radio-button-off"} 
                           size={18} 
-                          color={selectedRole?.id === role.id ? colors.success : colors.textMuted} 
+                          color={selectedRole?.id === role.id ? colors.success : #FFFFFFMuted} 
                         />
                       </TouchableOpacity>
                     ))}
@@ -16498,14 +16498,14 @@ Beispielinhalt:
                     borderColor: colors.warning
                   }}>
                     <Text style={{
-                      color: colors.text,
+                      color: #FFFFFF,
                       fontWeight: '600',
                       marginBottom: 8
                     }}>
                       📋 Aktuelle Team-Zuordnung:
                     </Text>
                     <Text style={{
-                      color: colors.textSecondary,
+                      color: #FFFFFFSecondary,
                       fontSize: 14
                     }}>
                       <Text style={{ fontWeight: '600' }}>{selectedUser.username}</Text> ist aktuell dem Team{' '}
@@ -16529,7 +16529,7 @@ Beispielinhalt:
                 <TouchableOpacity
                   style={{
                     flex: 1,
-                    backgroundColor: colors.textMuted + '20',
+                    backgroundColor: #FFFFFFMuted + '20',
                     paddingVertical: 14,
                     paddingHorizontal: 20,
                     borderRadius: 16,
@@ -16539,7 +16539,7 @@ Beispielinhalt:
                   onPress={() => setShowTeamAssignmentModal(false)}
                 >
                   <Text style={{
-                    color: colors.textMuted,
+                    color: #FFFFFFMuted,
                     fontWeight: '600',
                     fontSize: 16
                   }}>
@@ -16550,7 +16550,7 @@ Beispielinhalt:
                 <TouchableOpacity
                   style={{
                     flex: 1,
-                    backgroundColor: selectedUser && selectedTeam && selectedRole ? #00FF88 : colors.textMuted + '40',
+                    backgroundColor: selectedUser && selectedTeam && selectedRole ? #00FF88 : #FFFFFFMuted + '40',
                     paddingVertical: 14,
                     paddingHorizontal: 20,
                     borderRadius: 16,
@@ -16691,7 +16691,7 @@ Beispielinhalt:
                   style={dynamicStyles.shiftModernModalCloseButton}
                   onPress={() => setShowSickLeaveManagementModal(false)}
                 >
-                  <Ionicons name="close" size={24} color={colors.textMuted} />
+                  <Ionicons name="close" size={24} color={#FFFFFFMuted} />
                 </TouchableOpacity>
               </View>
 
@@ -16704,7 +16704,7 @@ Beispielinhalt:
                   
                   {pendingSickLeave.length === 0 ? (
                     <View style={dynamicStyles.emptyStateContainer}>
-                      <Ionicons name="medical-outline" size={48} color={colors.textMuted} />
+                      <Ionicons name="medical-outline" size={48} color={#FFFFFFMuted} />
                       <Text style={dynamicStyles.emptyStateText}>
                         Keine ausstehenden Krankmeldungen
                       </Text>
