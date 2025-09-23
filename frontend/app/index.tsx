@@ -451,14 +451,15 @@ const LoginScreen = ({ appConfig }) => {
       color: 'rgba(255, 255, 255, 0.95)',
       marginBottom: 12,
     },
+    // XIAOMI REDMI A5 OPTIMIERTE INPUT FIELDS
     input: {
       backgroundColor: 'rgba(255, 255, 255, 0.08)', // Ultra-moderne Transparenz
       borderWidth: 1,
       borderColor: 'rgba(0, 168, 85, 0.3)', // Darker Green Border
-      borderRadius: 16,
-      paddingHorizontal: 24,
-      paddingVertical: 18,
-      fontSize: 16,
+      borderRadius: DEVICE_OPTIMIZED.radius.lg,
+      paddingHorizontal: DEVICE_OPTIMIZED.padding.lg,
+      paddingVertical: isSmallScreen ? 16 : 18, // Mehr Padding für Touch
+      fontSize: DEVICE_OPTIMIZED.fonts.body, // Responsive Font Size
       color: '#FFFFFF', // White Text
       fontWeight: '500',
       shadowColor: '#00A855',
@@ -466,28 +467,30 @@ const LoginScreen = ({ appConfig }) => {
       shadowOpacity: 0.1,
       shadowRadius: 8,
       elevation: 4,
+      minHeight: DEVICE_OPTIMIZED.minTouchTarget, // Mindest-Touch-Target
     },
     loginButton: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: '#00A855', // Darker Green Button
-      paddingVertical: 20,
-      paddingHorizontal: 32,
-      borderRadius: 16,
-      marginTop: 24,
+      paddingVertical: isSmallScreen ? 18 : 20, // Mehr Touch-Bereich
+      paddingHorizontal: DEVICE_OPTIMIZED.padding.xl,
+      borderRadius: DEVICE_OPTIMIZED.radius.lg,
+      marginTop: DEVICE_OPTIMIZED.padding.lg,
       shadowColor: '#00A855',
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.4,
       shadowRadius: 20,
       elevation: 12,
+      minHeight: DEVICE_OPTIMIZED.minTouchTarget + 8, // Extra Touch-Target für Buttons
     },
     loginButtonDisabled: {
       backgroundColor: 'rgba(255, 255, 255, 0.7)',
     },
     loginButtonText: {
-      color: '#000000', // Black text on neon green
-      fontSize: 18,
+      color: '#000000', // Black text on darker green
+      fontSize: DEVICE_OPTIMIZED.fonts.subheading, // Größere Schrift für Buttons
       fontWeight: '700',
       marginLeft: 12,
     },
