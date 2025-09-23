@@ -489,8 +489,8 @@ const LoginScreen = ({ appConfig }) => {
     },
     statusText: {
       fontSize: 16,
-      color: 'rgba(255, 255, 255, 0.8)',
-      fontWeight: '500',
+      color: '#00FF88', // Neon green status
+      fontWeight: '600',
     },
   });
 
