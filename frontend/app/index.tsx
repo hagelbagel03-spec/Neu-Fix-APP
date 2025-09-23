@@ -11114,7 +11114,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           <Ionicons 
             name={activeTab === 'home' ? 'home' : 'home-outline'} 
             size={24} 
-            color={activeTab === 'home' ? '#FFFFFF' : colors.textMuted} 
+            color={activeTab === 'home' ? '#00FF88' : 'rgba(255, 255, 255, 0.6)'} 
           />
           <Text style={[dynamicStyles.tabLabel, activeTab === 'home' && dynamicStyles.tabLabelActive]}>
             Übersicht
