@@ -9549,7 +9549,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         {teamStatusList.length > 0 ? (
           <>
             <Text style={dynamicStyles.sectionTitle}>🚔 Teams nach Bezirken</Text>
-            {teamStatusList.map((team) => (
+            {(teamStatusList || []).map((team) => (
               <View key={team.id} style={dynamicStyles.teamCard}>
                 <View style={dynamicStyles.teamHeader}>
                   <View style={dynamicStyles.teamNameSection}>
