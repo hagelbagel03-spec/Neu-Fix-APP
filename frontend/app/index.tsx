@@ -393,27 +393,27 @@ const LoginScreen = ({ appConfig }) => {
   // Schnell-Login entfernt auf Benutzerwunsch
 
   const dynamicStyles = StyleSheet.create({
-    // 🚀 ULTRA-MODERNES LOGIN DESIGN
+    // 📱 XIAOMI REDMI A5 OPTIMIERT - 6.52" HD+ Display
     container: {
       flex: 1,
       backgroundColor: '#000000', // Ultra-Black Background
     },
     content: {
       flex: 1,
-      padding: 32,
+      padding: DEVICE_OPTIMIZED.padding.lg, // Responsive padding
       justifyContent: 'center',
     },
     header: {
       alignItems: 'center',
-      marginBottom: 64,
+      marginBottom: DEVICE_OPTIMIZED.padding.xl,
     },
     logoContainer: {
-      marginBottom: 32,
+      marginBottom: DEVICE_OPTIMIZED.padding.lg,
     },
     logoCircle: {
-      width: 120,
-      height: 120,
-      borderRadius: 60,
+      width: isSmallScreen ? 100 : 120,  // Kleiner für dein Handy
+      height: isSmallScreen ? 100 : 120,
+      borderRadius: isSmallScreen ? 50 : 60,
       backgroundColor: 'rgba(255, 255, 255, 0.1)', // Glassmorphismus
       justifyContent: 'center',
       alignItems: 'center',
@@ -422,7 +422,7 @@ const LoginScreen = ({ appConfig }) => {
       shadowColor: '#00A855',
       shadowOffset: { width: 0, height: 0 },
       shadowOpacity: 0.5,
-      shadowRadius: 20,
+      shadowRadius: isSmallScreen ? 15 : 20, // Angepasste Shadow
       elevation: 10,
     },
     title: {
