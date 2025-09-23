@@ -3761,7 +3761,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     
     // Modern Header
     homeHeader: {
-      backgroundColor: colors.primary,
+      backgroundColor: '#000000', // ULTRA-MODERN SCHWARZ
       paddingHorizontal: 20,
       paddingTop: 16,
       paddingBottom: 24,
