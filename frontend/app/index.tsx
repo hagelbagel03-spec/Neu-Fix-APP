@@ -453,7 +453,7 @@ const LoginScreen = ({ appConfig }) => {
       marginTop: 24,
       padding: 20,
       backgroundColor: 'rgba(255, 255, 255, 0.1)',
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: 'rgba(255, 255, 255, 0.2)',
     },
@@ -586,7 +586,7 @@ const IncidentMapModal = ({ visible, onClose, incident }) => {
     closeButton: {
       padding: 8,
       backgroundColor: colors.card,
-      borderRadius: 8,
+      borderRadius: 12,
     },
     mapContainer: {
       flex: 1,
@@ -3890,7 +3890,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     userSelectionContainer: {
       maxHeight: 400,
       backgroundColor: colors.card,
-      borderRadius: 12,
+      borderRadius: 16,
       marginTop: 8,
     },
     userSelectionItem: {
@@ -3917,7 +3917,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 12,
+      borderRadius: 16,
       paddingVertical: 12,
       paddingHorizontal: 16,
       marginBottom: 8,
@@ -4032,7 +4032,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginTop: 16,
       padding: 16,
       backgroundColor: #000000,
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
     },
@@ -4211,7 +4211,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: #000000,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
-      borderRadius: 12,
+      borderRadius: 16,
       paddingHorizontal: 16,
       paddingVertical: 12,
       gap: 12,
@@ -4249,7 +4249,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'center',
       paddingVertical: 16,
       paddingHorizontal: 20,
-      borderRadius: 12,
+      borderRadius: 16,
       shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -4271,7 +4271,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     statCard: {
       backgroundColor: #000000,
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       alignItems: 'center',
       flex: 1,
@@ -4388,7 +4388,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     statusCard: {
       backgroundColor: #000000,
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       alignItems: 'center',
       flex: 1,
@@ -4420,7 +4420,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: #000000,
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       marginBottom: 12,
       borderWidth: 1,
@@ -4550,7 +4550,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: colors.textMuted + '20',
       paddingVertical: 16,
       paddingHorizontal: 24,
-      borderRadius: 12,
+      borderRadius: 16,
       flex: 1,
       marginRight: 8,
       alignItems: 'center',
@@ -4564,7 +4564,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: colors.error,
       paddingVertical: 16,
       paddingHorizontal: 24,
-      borderRadius: 12,
+      borderRadius: 16,
       flex: 1,
       marginLeft: 8,
       alignItems: 'center',
@@ -4603,7 +4603,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: '#FFF3CD',
       borderColor: '#F59E0B',
       borderWidth: 2,
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 20,
       marginBottom: 24,
     },
@@ -4620,7 +4620,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     sosLocationInfo: {
       backgroundColor: colors.card,
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       marginBottom: 32,
       borderWidth: 1,
@@ -4663,7 +4663,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     teamGroup: {
       marginBottom: 20,
       backgroundColor: colors.card,
-      borderRadius: 12,
+      borderRadius: 16,
       overflow: 'hidden',
     },
     teamGroupHeader: {
@@ -4683,7 +4683,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: 'rgba(255, 255, 255, 0.2)',
       paddingHorizontal: 8,
       paddingVertical: 4,
-      borderRadius: 12,
+      borderRadius: 16,
     },
     teamMemberCountText: {
       color: '#FFFFFF',
@@ -4692,7 +4692,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     teamMemberCard: {
       backgroundColor: colors.card,
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       marginBottom: 8,
       borderWidth: 1,
@@ -5016,7 +5016,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     dbStatCard: {
       flex: 1,
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 12,
       margin: 4,
       alignItems: 'center',
@@ -5048,7 +5048,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       minWidth: 70,
       paddingVertical: 8,
       paddingHorizontal: 6,
-      borderRadius: 12,
+      borderRadius: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -5143,7 +5143,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     // Person Detail Modal Styles
     detailCard: {
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       marginBottom: 16,
       borderWidth: 1,
@@ -5243,7 +5243,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     incidentStatusBadge: {
       paddingHorizontal: 12,
       paddingVertical: 4,
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       fontSize: 12,
       fontWeight: '600',
@@ -5251,7 +5251,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     incidentPriorityBadge: {
       paddingHorizontal: 10,
       paddingVertical: 3,
-      borderRadius: 10,
+      borderRadius: 14,
       fontSize: 11,
       fontWeight: '700',
       textAlign: 'center',
@@ -5292,7 +5292,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
       paddingHorizontal: 16,
@@ -5327,7 +5327,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     // Status Count Badge
     statusCount: {
       backgroundColor: colors.secondary,
-      borderRadius: 12,
+      borderRadius: 16,
       paddingHorizontal: 8,
       paddingVertical: 4,
       minWidth: 24,
@@ -5495,7 +5495,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     addButton: {
       padding: 12,
       backgroundColor: #00FF88,
-      borderRadius: 12,
+      borderRadius: 16,
     },
 
     // Form Styles
@@ -5515,7 +5515,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     formInput: {
       borderWidth: 2,
       borderColor: rgba(0, 255, 136, 0.2),
-      borderRadius: 12,
+      borderRadius: 16,
       paddingHorizontal: 16,
       paddingVertical: 14,
       fontSize: 16,
@@ -5531,7 +5531,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       padding: 20,
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 2,
       borderColor: rgba(0, 255, 136, 0.2),
       borderStyle: 'dashed',
@@ -5545,7 +5545,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       paddingHorizontal: 20,
       paddingVertical: 12,
-      borderRadius: 8,
+      borderRadius: 12,
       gap: 8,
     },
     photoButtonText: {
@@ -5610,13 +5610,13 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     incidentPhotoPreview: {
       width: 200,
       height: 120,
-      borderRadius: 8,
+      borderRadius: 12,
       resizeMode: 'cover',
     },
     reportPhoto: {
       width: 150,
       height: 90,
-      borderRadius: 8,
+      borderRadius: 12,
       resizeMode: 'cover',
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -5696,7 +5696,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       paddingHorizontal: 16,
       paddingVertical: 14,
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
       gap: 12,
@@ -5739,7 +5739,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'center',
       paddingVertical: 12,
       paddingHorizontal: 20,
-      borderRadius: 8,
+      borderRadius: 12,
       marginTop: 12,
       gap: 8,
     },
@@ -5754,7 +5754,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       paddingVertical: 16,
       paddingHorizontal: 20,
-      borderRadius: 12,
+      borderRadius: 16,
       marginTop: 12,
       shadowColor: 'rgba(0, 0, 0, 0.1)',
       shadowOffset: { width: 0, height: 2 },
@@ -5834,7 +5834,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'center',
       paddingVertical: 16,
       paddingHorizontal: 24,
-      borderRadius: 12,
+      borderRadius: 16,
       gap: 12,
     },
     professionalActionText: {
@@ -5893,7 +5893,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'center',
       paddingVertical: 16,
       paddingHorizontal: 24,
-      borderRadius: 12,
+      borderRadius: 16,
       gap: 12,
     },
     professionalActionText: {
@@ -5968,7 +5968,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
-      borderRadius: 8,
+      borderRadius: 12,
       flex: 1,
       minWidth: '45%',
     },
@@ -5991,7 +5991,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       paddingHorizontal: 16,
       paddingVertical: 12,
-      borderRadius: 8,
+      borderRadius: 12,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
       gap: 12,
@@ -6019,7 +6019,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       paddingHorizontal: 16,
       paddingVertical: 14,
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
       gap: 12,
@@ -6038,7 +6038,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     incidentDetailPhoto: {
       width: 200,
       height: 120,
-      borderRadius: 8,
+      borderRadius: 12,
       resizeMode: 'cover',
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -6051,7 +6051,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     locationButton: {
       padding: 14,
       backgroundColor: #00FF88,
-      borderRadius: 12,
+      borderRadius: 16,
     },
     priorityButtons: {
       flexDirection: 'row',
@@ -6061,7 +6061,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flex: 1,
       paddingVertical: 16,
       paddingHorizontal: 16,
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 2,
       borderColor: rgba(0, 255, 136, 0.2),
       alignItems: 'center',
@@ -6265,7 +6265,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: #00FF88Light,
       paddingHorizontal: 8,
       paddingVertical: 4,
-      borderRadius: 8,
+      borderRadius: 12,
       fontSize: 16,
       fontWeight: '600',
       color: #00FF88Dark,
@@ -6453,7 +6453,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       padding: 16,
       backgroundColor: colors.card,
-      borderRadius: 12,
+      borderRadius: 16,
       marginBottom: 12,
       borderWidth: 2,
       borderColor: 'transparent',
@@ -6481,7 +6481,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'space-between',
       backgroundColor: colors.card,
       padding: 16,
-      borderRadius: 12,
+      borderRadius: 16,
       marginBottom: 20,
     },
     themeToggleText: {
@@ -6539,7 +6539,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: #00FF88,
       paddingVertical: isSmallScreen ? 16 : 14,
       paddingHorizontal: isSmallScreen ? 20 : 16,
-      borderRadius: 12,
+      borderRadius: 16,
       marginVertical: 6,
       minHeight: 48,
       shadowColor: #00FF88,
@@ -6561,7 +6561,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: colors.success,
       paddingVertical: isSmallScreen ? 16 : 14,
       paddingHorizontal: isSmallScreen ? 20 : 16,
-      borderRadius: 12,
+      borderRadius: 16,
       marginVertical: 6,
       minHeight: 48,
       shadowColor: #00FF88,
@@ -6582,7 +6582,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'center',
       backgroundColor: colors.warning,
       paddingVertical: 16,
-      borderRadius: 12,
+      borderRadius: 16,
     },
     incidentMapButtonText: {
       color: '#FFFFFF',
@@ -6603,7 +6603,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     previewCard: {
       backgroundColor: colors.card,
       padding: 16,
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
     },
@@ -6635,7 +6635,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'center',
       paddingVertical: 14,
       paddingHorizontal: 16,
-      borderRadius: 12,
+      borderRadius: 16,
     },
     optionText: {
       fontSize: 14,
@@ -6693,7 +6693,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     errorContainer: {
       backgroundColor: colors.error + '20',
       padding: 12,
-      borderRadius: 8,
+      borderRadius: 12,
       marginBottom: 16,
       borderWidth: 1,
       borderColor: colors.error,
@@ -6710,7 +6710,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       justifyContent: 'center',
       backgroundColor: #00FF88,
       paddingVertical: 16,
-      borderRadius: 12,
+      borderRadius: 16,
       marginTop: 24,
       shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 4 },
@@ -6999,7 +6999,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       top: 80,
       right: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
       shadowColor: '#000',
@@ -7061,7 +7061,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     editModalInput: {
       borderWidth: 2,
       borderColor: #00FF88,
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       fontSize: 16,
       color: colors.text,
@@ -7079,7 +7079,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flex: 1,
       paddingVertical: 14,
       paddingHorizontal: 20,
-      borderRadius: 12,
+      borderRadius: 16,
       alignItems: 'center',
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
@@ -7111,7 +7111,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     fixedChannelsSection: {
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       marginBottom: 16,
       borderWidth: 1,
@@ -7121,7 +7121,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     privateChatSection: {
       flex: 1,
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -7144,7 +7144,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       padding: 12,
-      borderRadius: 8,
+      borderRadius: 12,
       marginBottom: 8,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -7209,7 +7209,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       flexDirection: 'row',
       alignItems: 'center',
       padding: 12,
-      borderRadius: 8,
+      borderRadius: 12,
       marginBottom: 8,
       backgroundColor: #000000,
       borderWidth: 1,
@@ -7255,7 +7255,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     unreadBadge: {
       backgroundColor: #00FF88,
-      borderRadius: 8,
+      borderRadius: 12,
       minWidth: 16,
       height: 16,
       alignItems: 'center',
@@ -7316,7 +7316,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       top: 70,
       right: 16,
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 8,
+      borderRadius: 12,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
       shadowColor: '#000',
@@ -7363,7 +7363,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     editNameInput: {
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
-      borderRadius: 8,
+      borderRadius: 12,
       padding: 12,
       fontSize: 16,
       color: colors.text,
@@ -7443,7 +7443,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     unreadBadge: {
       backgroundColor: #00FF88,
-      borderRadius: 10,
+      borderRadius: 14,
       minWidth: 20,
       height: 20,
       alignItems: 'center',
@@ -7634,7 +7634,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     unreadBadge: {
       backgroundColor: colors.error,
-      borderRadius: 10,
+      borderRadius: 14,
       paddingHorizontal: 6,
       paddingVertical: 2,
       minWidth: 20,
@@ -7746,7 +7746,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: #00FF88,
       paddingHorizontal: 12,
       paddingVertical: 8,
-      borderRadius: 8,
+      borderRadius: 12,
       gap: 4,
     },
     gpsButtonText: {
@@ -7761,7 +7761,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
     // Map styles for incident details
     mapThumbnail: {
-      borderRadius: 12,
+      borderRadius: 16,
       overflow: 'hidden',
       elevation: 8,
       shadowColor: #00FF88,
@@ -7775,7 +7775,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       justifyContent: 'center',
       minHeight: 200,
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 2,
       borderColor: rgba(0, 255, 136, 0.2),
       borderStyle: 'dashed',
@@ -7879,7 +7879,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: colors.success,
       paddingHorizontal: 16,
       paddingVertical: 10,
-      borderRadius: 12,
+      borderRadius: 16,
       shadowColor: #00FF88,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.2,
@@ -7895,7 +7895,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     currentConfigContainer: {
       backgroundColor: #000000,
       padding: 16,
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
     },
@@ -7910,7 +7910,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     vacationCard: {
       backgroundColor: #000000,
       padding: isSmallScreen ? 12 : 16,
-      borderRadius: 12,
+      borderRadius: 16,
       marginBottom: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -7929,7 +7929,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     statusBadge: {
       paddingHorizontal: 8,
       paddingVertical: 4,
-      borderRadius: 8,
+      borderRadius: 12,
     },
     statusBadgeText: {
       fontSize: 12,
@@ -7956,7 +7956,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       justifyContent: 'center',
       paddingVertical: 8,
-      borderRadius: 8,
+      borderRadius: 12,
       gap: 4,
     },
     actionButtonText: {
@@ -7976,7 +7976,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     attendanceCard: {
       backgroundColor: #000000,
       padding: isSmallScreen ? 12 : 16,
-      borderRadius: 12,
+      borderRadius: 16,
       marginBottom: 12,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -8011,7 +8011,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     teamCard: {
       backgroundColor: #000000,
       padding: isSmallScreen ? 12 : 16,
-      borderRadius: 12,
+      borderRadius: 16,
       marginBottom: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -8030,7 +8030,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     teamStatusBadge: {
       paddingHorizontal: 8,
       paddingVertical: 4,
-      borderRadius: 8,
+      borderRadius: 12,
     },
     teamStatusText: {
       fontSize: 12,
@@ -8055,7 +8055,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     statusButton: {
       paddingHorizontal: 8,
       paddingVertical: 6,
-      borderRadius: 8,
+      borderRadius: 12,
       backgroundColor: rgba(255, 255, 255, 0.08),
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -8140,7 +8140,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       paddingVertical: isSmallScreen ? 14 : 16,
       paddingHorizontal: isSmallScreen ? 16 : 20,
-      borderRadius: 12,
+      borderRadius: 16,
       marginTop: 12,
       shadowColor: 'rgba(0, 0, 0, 0.1)',
       shadowOffset: { width: 0, height: 2 },
@@ -8348,7 +8348,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: #00FF88,
       paddingVertical: 16,
       paddingHorizontal: 20,
-      borderRadius: 12,
+      borderRadius: 16,
       marginTop: 20,
       elevation: 8,
       shadowColor: '#000000',
@@ -8525,7 +8525,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     premiumStatusBadge: {
       paddingHorizontal: 10,
       paddingVertical: 6,
-      borderRadius: 12,
+      borderRadius: 16,
     },
     premiumStatusText: {
       fontSize: 12,
@@ -8565,7 +8565,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       justifyContent: 'center',
       paddingVertical: 12,
-      borderRadius: 10,
+      borderRadius: 14,
       gap: 6,
     },
     premiumActionText: {
@@ -8611,7 +8611,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       borderWidth: 2,
       borderColor: #00FF88 + '30',
       borderStyle: 'dashed',
-      borderRadius: 12,
+      borderRadius: 16,
       marginBottom: 8,
     },
     addMemberText: {
@@ -8688,7 +8688,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     },
     userSelectionCard: {
       backgroundColor: rgba(255, 255, 255, 0.08),
-      borderRadius: 12,
+      borderRadius: 16,
       marginBottom: 12,
       marginHorizontal: 16,
       borderWidth: 2,
@@ -8743,7 +8743,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       backgroundColor: rgba(255, 255, 255, 0.08),
       marginHorizontal: 16,
       marginBottom: 16,
-      borderRadius: 12,
+      borderRadius: 16,
       padding: 16,
       borderWidth: 1,
       borderColor: rgba(0, 255, 136, 0.2),
@@ -9106,7 +9106,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
         <ScrollView style={dynamicStyles.form} showsVerticalScrollIndicator={false}>
           {/* Debug Info */}
-          <View style={{ padding: 12, backgroundColor: '#f0f0f0', borderRadius: 8, marginBottom: 16 }}>
+          <View style={{ padding: 12, backgroundColor: '#f0f0f0', borderRadius: 12, marginBottom: 16 }}>
             <Text style={{ fontSize: 12, color: '#666' }}>
               DEBUG: Incident Screen geladen ✅
             </Text>
@@ -12977,7 +12977,7 @@ Beispielinhalt:
               style={{
                 backgroundColor: #00FF88,
                 padding: 16,
-                borderRadius: 12,
+                borderRadius: 16,
                 alignItems: 'center',
                 marginTop: 20
               }}
@@ -14233,7 +14233,7 @@ Beispielinhalt:
                   style={{
                     padding: 8,
                     backgroundColor: colors.card,
-                    borderRadius: 8
+                    borderRadius: 12
                   }}
                 >
                   <Ionicons name="close" size={24} color={colors.text} />
@@ -14321,7 +14321,7 @@ Beispielinhalt:
                             top: -2,
                             right: -2,
                             backgroundColor: colors.success,
-                            borderRadius: 12,
+                            borderRadius: 16,
                             width: 24,
                             height: 24,
                             alignItems: 'center',
@@ -14351,7 +14351,7 @@ Beispielinhalt:
                           backgroundColor: selectedUser?.id === user.id ? 'rgba(255,255,255,0.2)' : colors.card + '80',
                           paddingHorizontal: 8,
                           paddingVertical: 4,
-                          borderRadius: 8,
+                          borderRadius: 12,
                           overflow: 'hidden'
                         }}>
                           {user.assigned_district || 'Kein Bezirk'}
@@ -14438,7 +14438,7 @@ Beispielinhalt:
                       backgroundColor: selectedDistrict === district.id ? #00FF88 + '20' : colors.card,
                       padding: 16,
                       marginVertical: 4,
-                      borderRadius: 12,
+                      borderRadius: 16,
                       borderWidth: 2,
                       borderColor: selectedDistrict === district.id ? #00FF88 : rgba(0, 255, 136, 0.2),
                       flexDirection: 'row',
@@ -14475,7 +14475,7 @@ Beispielinhalt:
                     backgroundColor: colors.warning + '20',
                     padding: 16,
                     marginTop: 16,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     borderWidth: 1,
                     borderColor: colors.warning
                   }}>
@@ -14514,7 +14514,7 @@ Beispielinhalt:
                     backgroundColor: colors.textMuted + '20',
                     paddingVertical: 14,
                     paddingHorizontal: 20,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     marginRight: 8,
                     alignItems: 'center'
                   }}
@@ -14535,7 +14535,7 @@ Beispielinhalt:
                     backgroundColor: selectedUser && selectedDistrict ? #00FF88 : colors.textMuted + '40',
                     paddingVertical: 16,
                     paddingHorizontal: 20,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     marginLeft: 8,
                     alignItems: 'center',
                     // ✅ Mobile Touch-Optimierung
@@ -14702,7 +14702,7 @@ Beispielinhalt:
                   style={{
                     padding: 12,
                     backgroundColor: colors.card,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     // ✅ Mobile Touch-Optimierung
                     minWidth: 44,
                     minHeight: 44,
@@ -14938,7 +14938,7 @@ Beispielinhalt:
                         borderWidth: 1,
                         paddingVertical: 12,
                         paddingHorizontal: 16,
-                        borderRadius: 12,
+                        borderRadius: 16,
                         alignItems: 'center'
                       }}
                       onPress={() => {
@@ -14975,7 +14975,7 @@ Beispielinhalt:
                         borderWidth: 1,
                         paddingVertical: 12,
                         paddingHorizontal: 16,
-                        borderRadius: 12,
+                        borderRadius: 16,
                         alignItems: 'center'
                       }}
                       onPress={() => {
@@ -15012,7 +15012,7 @@ Beispielinhalt:
                         borderWidth: 1,
                         paddingVertical: 12,
                         paddingHorizontal: 16,
-                        borderRadius: 12,
+                        borderRadius: 16,
                         alignItems: 'center'
                       }}
                       onPress={() => {
@@ -15131,7 +15131,7 @@ Beispielinhalt:
                   style={{
                     padding: 12,
                     backgroundColor: colors.card,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     minWidth: 44,
                     minHeight: 44,
                     alignItems: 'center',
@@ -15218,7 +15218,7 @@ Beispielinhalt:
                               alignItems: 'center',
                               padding: 12,
                               backgroundColor: teamMember.id === user?.id ? #00FF88 + '20' : rgba(255, 255, 255, 0.08),
-                              borderRadius: 12,
+                              borderRadius: 16,
                               borderWidth: 1,
                               borderColor: teamMember.id === user?.id ? #00FF88 : rgba(0, 255, 136, 0.2) + '40'
                             }}>
@@ -15260,7 +15260,7 @@ Beispielinhalt:
                               <View style={{
                                 paddingHorizontal: 8,
                                 paddingVertical: 4,
-                                borderRadius: 8,
+                                borderRadius: 12,
                                 backgroundColor: teamMember.status === 'Im Dienst' ? colors.success + '20' : colors.warning + '20'
                               }}>
                                 <Text style={{
@@ -15714,7 +15714,7 @@ Beispielinhalt:
                             backgroundColor: colors.success + '20',
                             paddingHorizontal: 8,
                             paddingVertical: 4,
-                            borderRadius: 12,
+                            borderRadius: 16,
                             marginRight: 6,
                             marginBottom: 4,
                             flexDirection: 'row',
@@ -15884,7 +15884,7 @@ Beispielinhalt:
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           >
             {/* Chat Header Info */}
-            <View style={[dynamicStyles.formGroup, { backgroundColor: #00FF88 + '10', borderRadius: 12, margin: 16, padding: 12 }]}>
+            <View style={[dynamicStyles.formGroup, { backgroundColor: #00FF88 + '10', borderRadius: 16, margin: 16, padding: 12 }]}>
               <Text style={[dynamicStyles.formLabel, { color: #00FF88 }]}>
                 👥 {userTeam?.name || 'Team Chat'}
               </Text>
@@ -16207,7 +16207,7 @@ Beispielinhalt:
                   style={{
                     padding: 12,
                     backgroundColor: colors.card,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     minWidth: 44,
                     minHeight: 44,
                     alignItems: 'center',
@@ -16293,7 +16293,7 @@ Beispielinhalt:
                             top: -2,
                             right: -2,
                             backgroundColor: colors.success,
-                            borderRadius: 12,
+                            borderRadius: 16,
                             width: 24,
                             height: 24,
                             alignItems: 'center',
@@ -16323,7 +16323,7 @@ Beispielinhalt:
                           backgroundColor: selectedUser?.id === user.id ? 'rgba(255,255,255,0.2)' : colors.card + '80',
                           paddingHorizontal: 8,
                           paddingVertical: 4,
-                          borderRadius: 8,
+                          borderRadius: 12,
                           overflow: 'hidden'
                         }}>
                           {user.patrol_team || 'Kein Team'}
@@ -16349,7 +16349,7 @@ Beispielinhalt:
                     backgroundColor: selectedTeam?.id === 'alpha' ? #00FF88 + '20' : colors.card,
                     padding: 16,
                     marginVertical: 4,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     borderWidth: 2,
                     borderColor: selectedTeam?.id === 'alpha' ? #00FF88 : rgba(0, 255, 136, 0.2),
                     flexDirection: 'row',
@@ -16365,7 +16365,7 @@ Beispielinhalt:
                     <Text style={{ color: colors.text, fontWeight: '600', fontSize: 16 }}>Team Alpha</Text>
                     <Text style={{ color: colors.textMuted, fontSize: 14, marginTop: 2 }}>Hauptteam - Patrouillen</Text>
                   </View>
-                  <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, backgroundColor: colors.success + '20' }}>
+                  <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: colors.success + '20' }}>
                     <Text style={{ fontSize: 12, fontWeight: '600', color: colors.success }}>Aktiv</Text>
                   </View>
                 </TouchableOpacity>
@@ -16376,7 +16376,7 @@ Beispielinhalt:
                     backgroundColor: selectedTeam?.id === 'bravo' ? #00FF88 + '20' : colors.card,
                     padding: 16,
                     marginVertical: 4,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     borderWidth: 2,
                     borderColor: selectedTeam?.id === 'bravo' ? #00FF88 : rgba(0, 255, 136, 0.2),
                     flexDirection: 'row',
@@ -16392,7 +16392,7 @@ Beispielinhalt:
                     <Text style={{ color: colors.text, fontWeight: '600', fontSize: 16 }}>Team Bravo</Text>
                     <Text style={{ color: colors.textMuted, fontSize: 14, marginTop: 2 }}>Verkehrsüberwachung</Text>
                   </View>
-                  <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, backgroundColor: colors.success + '20' }}>
+                  <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: colors.success + '20' }}>
                     <Text style={{ fontSize: 12, fontWeight: '600', color: colors.success }}>Aktiv</Text>
                   </View>
                 </TouchableOpacity>
@@ -16403,7 +16403,7 @@ Beispielinhalt:
                     backgroundColor: selectedTeam?.id === 'charlie' ? #00FF88 + '20' : colors.card,
                     padding: 16,
                     marginVertical: 4,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     borderWidth: 2,
                     borderColor: selectedTeam?.id === 'charlie' ? #00FF88 : rgba(0, 255, 136, 0.2),
                     flexDirection: 'row',
@@ -16419,7 +16419,7 @@ Beispielinhalt:
                     <Text style={{ color: colors.text, fontWeight: '600', fontSize: 16 }}>Team Charlie</Text>
                     <Text style={{ color: colors.textMuted, fontSize: 14, marginTop: 2 }}>Ermittlungen & Sonderaufgaben</Text>
                   </View>
-                  <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, backgroundColor: colors.success + '20' }}>
+                  <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: colors.success + '20' }}>
                     <Text style={{ fontSize: 12, fontWeight: '600', color: colors.success }}>Aktiv</Text>
                   </View>
                 </TouchableOpacity>
@@ -16450,7 +16450,7 @@ Beispielinhalt:
                           backgroundColor: selectedRole?.id === role.id ? colors.success + '20' : colors.card,
                           padding: 12,
                           marginVertical: 2,
-                          borderRadius: 8,
+                          borderRadius: 12,
                           borderWidth: 1,
                           borderColor: selectedRole?.id === role.id ? colors.success : rgba(0, 255, 136, 0.2) + '40',
                           flexDirection: 'row',
@@ -16493,7 +16493,7 @@ Beispielinhalt:
                     backgroundColor: colors.warning + '20',
                     padding: 16,
                     marginTop: 16,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     borderWidth: 1,
                     borderColor: colors.warning
                   }}>
@@ -16532,7 +16532,7 @@ Beispielinhalt:
                     backgroundColor: colors.textMuted + '20',
                     paddingVertical: 14,
                     paddingHorizontal: 20,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     marginRight: 8,
                     alignItems: 'center'
                   }}
@@ -16553,7 +16553,7 @@ Beispielinhalt:
                     backgroundColor: selectedUser && selectedTeam && selectedRole ? #00FF88 : colors.textMuted + '40',
                     paddingVertical: 14,
                     paddingHorizontal: 20,
-                    borderRadius: 12,
+                    borderRadius: 16,
                     marginLeft: 8,
                     alignItems: 'center'
                   }}
@@ -16721,7 +16721,7 @@ Beispielinhalt:
                           top: 16,
                           right: 16,
                           backgroundColor: colors.error,
-                          borderRadius: 12,
+                          borderRadius: 16,
                           width: 24,
                           height: 24,
                           justifyContent: 'center',
@@ -16829,7 +16829,7 @@ class MainAppErrorBoundary extends React.Component {
             {this.state.error?.toString() || 'Unknown error in MainApp'}
           </Text>
           <TouchableOpacity 
-            style={{ backgroundColor: '#007AFF', padding: 15, borderRadius: 8, marginTop: 20 }}
+            style={{ backgroundColor: '#007AFF', padding: 15, borderRadius: 12, marginTop: 20 }}
             onPress={() => this.setState({ hasError: false, error: null })}
           >
             <Text style={{ color: '#FFFFFF' }}>Retry</Text>
