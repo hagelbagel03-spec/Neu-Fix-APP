@@ -78,22 +78,30 @@ const ThemeProvider = ({ children, appConfig }) => {
   };
 
   const getColors = (isDarkMode) => ({
-    // 🎨 DYNAMISCHE FARBEN aus Admin-Konfiguration
-    primary: appConfig?.primary_color || '#1E40AF',
-    primaryLight: appConfig?.primary_color || '#3B82F6', 
-    secondary: appConfig?.success_color || '#059669',
-    accent: appConfig?.warning_color || '#F59E0B',
-    success: appConfig?.success_color || '#10B981',
-    warning: appConfig?.warning_color || '#F59E0B',
-    error: appConfig?.error_color || '#EF4444',
-    background: isDarkMode ? '#0F172A' : '#F8FAFC',
-    surface: isDarkMode ? '#1E293B' : '#FFFFFF',
-    card: isDarkMode ? '#334155' : '#FFFFFF',
-    text: isDarkMode ? '#F8FAFC' : '#1E293B',
-    textSecondary: isDarkMode ? '#CBD5E1' : '#475569',
-    textMuted: isDarkMode ? '#94A3B8' : '#64748B',
-    border: isDarkMode ? '#475569' : '#E2E8F0',
-    overlay: 'rgba(0, 0, 0, 0.5)',
+    // 🚀 ULTRA-MODERNE FARBEN - Das wird dir Angst machen!
+    primary: '#00FF88',           // Neon Green - Ultra Modern
+    primaryLight: '#00FF88',      
+    secondary: '#0052FF',         // Electric Blue  
+    accent: '#00FF88',            // Neon Green
+    success: '#00FF88',           // Neon Green
+    warning: '#FFD700',           // Gold Warning
+    error: '#FF1744',            // Danger Red
+    
+    // 🌙 ULTRA-DARK BACKGROUNDS
+    background: '#000000',        // Pure Black
+    surface: 'rgba(255, 255, 255, 0.08)',      // Glass Surface
+    card: 'rgba(255, 255, 255, 0.1)',         // Glass Cards
+    cardBackground: 'rgba(255, 255, 255, 0.08)',
+    
+    // 📝 ULTRA-MODERN TEXT
+    text: '#FFFFFF',              // Pure White Text
+    textSecondary: 'rgba(255, 255, 255, 0.8)',   // Secondary Text
+    textMuted: 'rgba(255, 255, 255, 0.6)',       // Muted Text
+    
+    // 🎯 ULTRA-MODERN BORDERS & EFFECTS
+    border: 'rgba(0, 255, 136, 0.2)',       // Neon Borders
+    shadow: '#00FF88',            // Neon Shadows
+    overlay: 'rgba(0, 0, 0, 0.8)',
   });
 
   const theme = {
