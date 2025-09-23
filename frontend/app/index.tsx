@@ -434,7 +434,7 @@ const LoginScreen = ({ appConfig }) => {
       backgroundColor: 'rgba(255, 255, 255, 0.7)',
     },
     loginButtonText: {
-      color: colors.primary,
+      color: '#000000', // Schwarzer Text für besseren Kontrast
       fontSize: 18,
       fontWeight: '700',
       marginLeft: 12,
