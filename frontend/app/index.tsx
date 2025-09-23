@@ -78,21 +78,21 @@ const ThemeProvider = ({ children, appConfig }) => {
   };
 
   const getColors = (isDarkMode) => ({
-    // 🎨 DYNAMISCHE FARBEN aus Admin-Konfiguration
-    primary: appConfig?.primary_color || '#1E40AF',
-    primaryLight: appConfig?.primary_color || '#3B82F6', 
-    secondary: appConfig?.success_color || '#059669',
-    accent: appConfig?.warning_color || '#F59E0B',
-    success: appConfig?.success_color || '#10B981',
-    warning: appConfig?.warning_color || '#F59E0B',
-    error: appConfig?.error_color || '#EF4444',
-    background: isDarkMode ? '#0F172A' : '#F8FAFC',
-    surface: isDarkMode ? '#1E293B' : '#FFFFFF',
-    card: isDarkMode ? '#334155' : '#FFFFFF',
-    text: isDarkMode ? '#F8FAFC' : '#1E293B',
-    textSecondary: isDarkMode ? '#CBD5E1' : '#475569',
-    textMuted: isDarkMode ? '#94A3B8' : '#64748B',
-    border: isDarkMode ? '#475569' : '#E2E8F0',
+    // 🚀 ULTRA-MODERNE FARBEN - Dunkleres Grün (BUG-FREE)
+    primary: '#00A855',           // Darker Green - Professioneller
+    primaryLight: '#00A855',      
+    secondary: '#0052FF',         // Electric Blue  
+    accent: '#00A855',            // Darker Green
+    success: '#00A855',           // Darker Green
+    warning: '#FFD700',           // Gold Warning
+    error: '#FF1744',            // Danger Red
+    background: '#000000',        // Ultra-Black Background
+    surface: 'rgba(255, 255, 255, 0.08)',
+    card: 'rgba(255, 255, 255, 0.1)',
+    text: '#FFFFFF',
+    textSecondary: 'rgba(255, 255, 255, 0.8)',
+    textMuted: 'rgba(255, 255, 255, 0.6)',
+    border: 'rgba(0, 168, 85, 0.2)',
     overlay: 'rgba(0, 0, 0, 0.5)',
   });
 
