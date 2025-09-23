@@ -400,15 +400,20 @@ const LoginScreen = ({ appConfig }) => {
       marginBottom: 12,
     },
     input: {
-      backgroundColor: 'rgba(255, 255, 255, 0.12)',
-      borderWidth: 2,
-      borderColor: 'rgba(255, 255, 255, 0.25)',
+      backgroundColor: 'rgba(255, 255, 255, 0.08)', // Modernere Transparenz
+      borderWidth: 1,
+      borderColor: 'rgba(255, 255, 255, 0.15)', // Sanftere Border
       borderRadius: 16,
       paddingHorizontal: 24,
       paddingVertical: 18,
       fontSize: 16,
       color: '#FFFFFF',
       fontWeight: '500',
+      shadowColor: '#00FF88',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 8,
+      elevation: 4,
     },
     loginButton: {
       flexDirection: 'row',
