@@ -2521,7 +2521,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         district: newTeamData.district.trim(),
         max_members: newTeamData.max_members,
         status: 'Einsatzbereit',
-        members: newTeamData.selectedMembers.map(member => ({
+        members: (newTeamData.selectedMembers || []).map(member => ({
           id: member.id,
           username: member.username,
           role: member.role,
