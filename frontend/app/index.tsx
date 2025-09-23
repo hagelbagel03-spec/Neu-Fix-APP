@@ -350,9 +350,10 @@ const LoginScreen = ({ appConfig }) => {
   // Schnell-Login entfernt auf Benutzerwunsch
 
   const dynamicStyles = StyleSheet.create({
+    // 🚀 ULTRA-MODERNES LOGIN DESIGN
     container: {
       flex: 1,
-      backgroundColor: colors.primary,
+      backgroundColor: '#000000', // Ultra-Black Background
     },
     content: {
       flex: 1,
@@ -370,11 +371,16 @@ const LoginScreen = ({ appConfig }) => {
       width: 120,
       height: 120,
       borderRadius: 60,
-      backgroundColor: 'rgba(255, 255, 255, 0.15)',
+      backgroundColor: 'rgba(255, 255, 255, 0.1)', // Glassmorphismus
       justifyContent: 'center',
       alignItems: 'center',
-      borderWidth: 3,
-      borderColor: 'rgba(255, 255, 255, 0.3)',
+      borderWidth: 2,
+      borderColor: 'rgba(0, 255, 136, 0.4)', // Neon Green Border
+      shadowColor: '#00FF88',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.5,
+      shadowRadius: 20,
+      elevation: 10,
     },
     title: {
       fontSize: 42,
