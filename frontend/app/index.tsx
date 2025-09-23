@@ -362,11 +362,16 @@ const LoginScreen = ({ appConfig }) => {
       width: 120,
       height: 120,
       borderRadius: 60,
-      backgroundColor: 'rgba(255, 255, 255, 0.15)',
+      backgroundColor: 'rgba(255, 255, 255, 0.1)', // Glassmorphismus
       justifyContent: 'center',
       alignItems: 'center',
-      borderWidth: 3,
-      borderColor: 'rgba(255, 255, 255, 0.3)',
+      borderWidth: 1,
+      borderColor: 'rgba(0, 255, 136, 0.3)', // Neon border
+      shadowColor: '#00FF88',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.3,
+      shadowRadius: 15,
+      elevation: 8,
     },
     title: {
       fontSize: 42,
