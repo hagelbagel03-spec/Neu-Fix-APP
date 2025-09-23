@@ -342,9 +342,10 @@ const LoginScreen = ({ appConfig }) => {
   // Schnell-Login entfernt auf Benutzerwunsch
 
   const dynamicStyles = StyleSheet.create({
+    // 🚀 ULTRA-MODERNES LOGIN DESIGN - HARDCODED SCHWARZ/GRÜN
     container: {
       flex: 1,
-      backgroundColor: colors.primary,
+      backgroundColor: '#000000', // ULTRA-BLACK statt colors.primary
     },
     content: {
       flex: 1,
