@@ -13441,7 +13441,7 @@ Beispielinhalt:
                 </Text>
               </View>
             ) : (
-              recentIncidents.map((incident, index) => (
+              (recentIncidents || []).map((incident, index) => (
                 <TouchableOpacity 
                   key={incident.id || index} 
                   style={[dynamicStyles.incidentCard, 
