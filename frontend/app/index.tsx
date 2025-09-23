@@ -27,9 +27,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
-// Note: LinearGradient and BlurView are commented out for now as they need additional setup
-// import { LinearGradient } from 'expo-linear-gradient';
-// import { BlurView } from 'expo-blur';
 
 const { width, height } = Dimensions.get('window');
 
