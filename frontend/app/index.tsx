@@ -1,4 +1,3 @@
-import React, { useState, useEffect, createContext, useContext } from 'react';
 import {
   View,
   Text,
@@ -17,6 +16,8 @@ import {
   Switch,
   Dimensions,
   Image,
+  Animated,
+  Easing,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -31,12 +32,19 @@ import ShiftManagementComponent from './components/ShiftManagementComponent';
 
 const { width, height } = Dimensions.get('window');
 
-// API Configuration - Use environment variable
+// API Configuration - MOBILE RESPONSIVE SYSTEM
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || "http://212.227.57.238:8001";
 
-// MOBILE RESPONSIVE - NUR DIE WICHTIGSTEN FIXES
-const isSmallScreen = width < 400;
-const isMediumScreen = width >= 400 && width < 600;
+// 📱 MOBILE RESPONSIVE - Adaptive für alle Handy-Größen
+const screenWidth = width;
+const screenHeight = height;
+const isSmallDevice = screenWidth < 380; // Redmi A5 und ähnliche
+const isMediumDevice = screenWidth >= 380 && screenWidth < 420;
+const isLargeDevice = screenWidth >= 420;
+
+// For backwards compatibility with existing code
+const isSmallScreen = isSmallDevice;
+const isMediumScreen = isMediumDevice;
 
 // Theme Context für Dark/Light Mode
 const ThemeContext = createContext();
@@ -50,10 +58,11 @@ const useTheme = () => {
 };
 
 const ThemeProvider = ({ children, appConfig }) => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true); // 🔥 ALWAYS CYBER DARK MODE
 
   useEffect(() => {
-    loadTheme();
+    // Force cyber dark theme
+    setIsDarkMode(true);
   }, []);
 
   const loadTheme = async () => {
@@ -77,23 +86,183 @@ const ThemeProvider = ({ children, appConfig }) => {
     }
   };
 
+// 🎨 KOMPLETT NEUES THEME - GRADIENT MODERN DESIGN
+const ModernTheme = {
+  // Hauptfarben - Warme Gradienten
+  primaryStart: '#667eea',
+  primaryEnd: '#764ba2',
+  
+  secondaryStart: '#f093fb',
+  secondaryEnd: '#f5576c',
+  
+  accentStart: '#4facfe',
+  accentEnd: '#00f2fe',
+  
+  successStart: '#11998e',
+  successEnd: '#38ef7d',
+  
+  warningStart: '#fc466b',
+  warningEnd: '#3f5efb',
+  
+  // Neutrale Farben
+  darkStart: '#2c3e50',
+  darkEnd: '#3498db',
+  
+  lightStart: '#ecf0f1',
+  lightEnd: '#bdc3c7',
+  
+  // Glasmorphism
+  glass: 'rgba(255, 255, 255, 0.25)',
+  glassDark: 'rgba(0, 0, 0, 0.1)',
+  
+  // Texte
+  textLight: '#ffffff',
+  textDark: '#2c3e50',
+  textMuted: '#7f8c8d',
+};
+
+// 🎨 NEUE GLASSMORPHISM KOMPONENTE
+const GlassCard = ({ children, style, gradient = 'primary' }) => {
+  return (
+    <View style={[{
+      backgroundColor: 'rgba(255, 255, 255, 0.25)', // Fixed glass effect
+      borderRadius: 24,
+      borderWidth: 1,
+      borderColor: 'rgba(255, 255, 255, 0.2)',
+      padding: isSmallDevice ? 16 : 24,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.1,
+      shadowRadius: 24,
+      elevation: 12,
+    }, style]}>
+      {children}
+    </View>
+  );
+};
+
+// 🚀 NEUE MODERNE BUTTON KOMPONENTE
+const ModernButton = ({ 
+  onPress, 
+  title, 
+  icon, 
+  variant = 'primary', 
+  size = 'large',
+  disabled,
+  loading,
+  style 
+}) => {
+  const [pressAnim] = useState(new Animated.Value(1));
+
+  const handlePressIn = () => {
+    Animated.spring(pressAnim, {
+      toValue: 0.95,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const handlePressOut = () => {
+    Animated.spring(pressAnim, {
+      toValue: 1,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const getButtonStyle = () => {
+    const baseHeight = size === 'small' ? 40 : size === 'medium' ? 48 : 56;
+    const basePadding = size === 'small' ? 12 : size === 'medium' ? 16 : 20;
+    
+    // Fixed gradient colors
+    let gradient, textColor;
+    switch (variant) {
+      case 'primary':
+        gradient = ['#667eea', '#764ba2'];
+        textColor = '#ffffff';
+        break;
+      case 'secondary':
+        gradient = ['#f093fb', '#f5576c'];
+        textColor = '#ffffff';
+        break;
+      case 'accent':
+        gradient = ['#4facfe', '#00f2fe'];
+        textColor = '#ffffff';
+        break;
+      default:
+        gradient = ['#667eea', '#764ba2'];
+        textColor = '#ffffff';
+    }
+
+    return {
+      height: baseHeight,
+      paddingHorizontal: basePadding,
+      borderRadius: baseHeight / 2,
+      gradient,
+      textColor,
+    };
+  };
+
+  const buttonStyle = getButtonStyle();
+
+  return (
+    <Animated.View style={[{ transform: [{ scale: pressAnim }] }, style]}>
+      <TouchableOpacity
+        style={{
+          height: buttonStyle.height,
+          paddingHorizontal: buttonStyle.paddingHorizontal,
+          borderRadius: buttonStyle.borderRadius,
+          backgroundColor: disabled ? 'rgba(0, 0, 0, 0.1)' : buttonStyle.gradient[0],
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          shadowColor: buttonStyle.gradient[0],
+          shadowOffset: { width: 0, height: 4 },
+          shadowOpacity: disabled ? 0.1 : 0.3,
+          shadowRadius: 12,
+          elevation: disabled ? 2 : 8,
+          opacity: disabled ? 0.6 : 1,
+        }}
+        onPress={onPress}
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        disabled={disabled || loading}
+      >
+        {loading ? (
+          <ActivityIndicator color={buttonStyle.textColor} size="small" />
+        ) : (
+          <>
+            {icon && <Ionicons name={icon} size={20} color={buttonStyle.textColor} style={{ marginRight: 8 }} />}
+            <Text style={{
+              color: buttonStyle.textColor,
+              fontSize: size === 'small' ? 14 : size === 'medium' ? 16 : 18,
+              fontWeight: '600',
+            }}>
+              {title}
+            </Text>
+          </>
+        )}
+      </TouchableOpacity>
+    </Animated.View>
+  );
+};
   const getColors = (isDarkMode) => ({
-    // 🎨 DYNAMISCHE FARBEN aus Admin-Konfiguration
-    primary: appConfig?.primary_color || '#1E40AF',
-    primaryLight: appConfig?.primary_color || '#3B82F6', 
-    secondary: appConfig?.success_color || '#059669',
-    accent: appConfig?.warning_color || '#F59E0B',
-    success: appConfig?.success_color || '#10B981',
-    warning: appConfig?.warning_color || '#F59E0B',
-    error: appConfig?.error_color || '#EF4444',
-    background: isDarkMode ? '#0F172A' : '#F8FAFC',
-    surface: isDarkMode ? '#1E293B' : '#FFFFFF',
-    card: isDarkMode ? '#334155' : '#FFFFFF',
-    text: isDarkMode ? '#F8FAFC' : '#1E293B',
-    textSecondary: isDarkMode ? '#CBD5E1' : '#475569',
-    textMuted: isDarkMode ? '#94A3B8' : '#64748B',
-    border: isDarkMode ? '#475569' : '#E2E8F0',
-    overlay: 'rgba(0, 0, 0, 0.5)',
+    // 🚀 ULTRA-FUTURISTIC CYBER COLORS - DUNKLES GRÜN THEME
+    primary: '#006400', // DUNKLES GRÜN - BEÄNGSTIGEND
+    primaryLight: '#228B22', // FOREST GREEN
+    secondary: '#FF00FF', // NEON MAGENTA - CYBER PINK
+    accent: '#00FF41', // MATRIX GREEN - BEÄNGSTIGEND GRÜN
+    success: '#00FF41', // MATRIX SUCCESS
+    warning: '#FFD700', // GOLD WARNING
+    error: '#FF3333', // ALARM RED - BEÄNGSTIGEND ROT
+    background: '#000000', // PURE BLACK - BEÄNGSTIGEND DUNKEL
+    surface: '#111111', // DARK SURFACE - FAST SCHWARZ
+    card: '#1A1A1A', // CARD BACKGROUND - ULTRA DUNKEL
+    text: '#FFFFFF', // PURE WHITE TEXT - HELLER KONTRAST
+    textSecondary: '#CCCCCC', // LIGHT GRAY
+    textMuted: '#888888', // MUTED GRAY
+    border: '#006400', // DUNKLES GRÜN BORDERS - NATÜRLICH
+    overlay: 'rgba(0, 100, 0, 0.2)', // DUNKLES GRÜN OVERLAY
+    shadow: '#006400', // DUNKLES GRÜN SHADOWS
+    elevated: '#222222', // ELEVATED SURFACE
   });
 
   const theme = {
@@ -291,259 +460,271 @@ const AuthProvider = ({ children }) => {
 // Modern Login Screen
 const LoginScreen = ({ appConfig }) => {
   const { login } = useAuth();
-  const { colors, isDarkMode } = useTheme();
+  const { colors } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-
   const handleLogin = async () => {
-    console.log('🔍 FORM DEBUG:', { 
-      email: email, 
-      password: password,
-      emailEmpty: !email,
-      passwordEmpty: !password,
-      emailTrimmed: email?.trim(),
-      passwordTrimmed: password?.trim()
-    });
-    
-    if (!email || !password) {
-      Alert.alert('Fehler', 'Bitte E-Mail und Passwort eingeben');
-      return;
-    }
-
-    // Trim whitespace and validate
-    const cleanEmail = email.trim();
-    const cleanPassword = password.trim();
-    
-    if (!cleanEmail || !cleanPassword) {
-      Alert.alert('Fehler', 'E-Mail und Passwort dürfen nicht leer sein');
+    if (!email?.trim() || !password?.trim()) {
+      Alert.alert('⚠️ Fehlende Daten', 'Bitte füllen Sie alle Felder aus');
       return;
     }
 
     setLoading(true);
-    console.log('🚀 LOGIN CALL:', { cleanEmail, cleanPassword });
     
     try {
-      const result = await login(cleanEmail, cleanPassword);
-      setLoading(false);
-
+      const result = await login(email.trim(), password.trim());
+      
       if (!result.success) {
-        console.log('❌ LOGIN FAILED:', result.error);
-        Alert.alert('Verbindungsfehler', result.error);
+        Alert.alert('🚫 Login fehlgeschlagen', result.error);
       }
     } catch (error) {
+      Alert.alert('🚫 Verbindungsfehler', 'Keine Verbindung zum Server möglich.');
+    } finally {
       setLoading(false);
-      console.log('💥 LOGIN CRASH PREVENTED:', error);
-      Alert.alert('Verbindungsfehler', 'Login fehlgeschlagen. Bitte prüfen Sie Ihre Internetverbindung.');
     }
   };
 
-  // Schnell-Login entfernt auf Benutzerwunsch
-
-  const dynamicStyles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: colors.primary,
-    },
-    content: {
-      flex: 1,
-      padding: 32,
-      justifyContent: 'center',
-    },
-    header: {
-      alignItems: 'center',
-      marginBottom: 64,
-    },
-    logoContainer: {
-      marginBottom: 32,
-    },
-    logoCircle: {
-      width: 120,
-      height: 120,
-      borderRadius: 60,
-      backgroundColor: 'rgba(255, 255, 255, 0.15)',
-      justifyContent: 'center',
-      alignItems: 'center',
-      borderWidth: 3,
-      borderColor: 'rgba(255, 255, 255, 0.3)',
-    },
-    title: {
-      fontSize: 42,
-      fontWeight: '800',
-      color: '#FFFFFF',
-      marginBottom: 12,
-      textAlign: 'center',
-      letterSpacing: -1,
-    },
-    subtitle: {
-      fontSize: 18,
-      color: 'rgba(255, 255, 255, 0.9)',
-      textAlign: 'center',
-      fontWeight: '500',
-    },
-    form: {
-      marginBottom: 48,
-    },
-    inputGroup: {
-      marginBottom: 28,
-    },
-    inputLabel: {
-      fontSize: 16,
-      fontWeight: '600',
-      color: 'rgba(255, 255, 255, 0.95)',
-      marginBottom: 12,
-    },
-    input: {
-      backgroundColor: 'rgba(255, 255, 255, 0.12)',
-      borderWidth: 2,
-      borderColor: 'rgba(255, 255, 255, 0.25)',
-      borderRadius: 16,
-      paddingHorizontal: 24,
-      paddingVertical: 18,
-      fontSize: 16,
-      color: '#FFFFFF',
-      fontWeight: '500',
-    },
-    loginButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: '#FFFFFF',
-      paddingVertical: 20,
-      paddingHorizontal: 32,
-      borderRadius: 16,
-      marginTop: 24,
-      shadowColor: '#000000',
-      shadowOffset: { width: 0, height: 6 },
-      shadowOpacity: 0.25,
-      shadowRadius: 12,
-      elevation: 12,
-    },
-    loginButtonDisabled: {
-      backgroundColor: 'rgba(255, 255, 255, 0.7)',
-    },
-    loginButtonText: {
-      color: colors.primary,
-      fontSize: 18,
-      fontWeight: '700',
-      marginLeft: 12,
-    },
-    registerLink: {
-      alignItems: 'center',
-      marginTop: 24,
-      paddingVertical: 12,
-    },
-    registerLinkText: {
-      color: colors.textSecondary,
-      fontSize: 16,
-      textDecorationLine: 'underline',
-    },
-    demoInfo: {
-      marginTop: 24,
-      padding: 20,
-      backgroundColor: 'rgba(255, 255, 255, 0.1)',
-      borderRadius: 12,
-      borderWidth: 1,
-      borderColor: 'rgba(255, 255, 255, 0.2)',
-    },
-    demoText: {
-      color: 'rgba(255, 255, 255, 0.9)',
-      fontSize: 16,
-      fontWeight: '600',
-      textAlign: 'center',
-      marginBottom: 6,
-    },
-    demoSubtext: {
-      color: 'rgba(255, 255, 255, 0.7)',
-      fontSize: 14,
-      textAlign: 'center',
-    },
-    footer: {
-      alignItems: 'center',
-    },
-    footerText: {
-      fontSize: 18,
-      fontWeight: '600',
-      color: 'rgba(255, 255, 255, 0.95)',
-      marginBottom: 8,
-    },
-    statusText: {
-      fontSize: 16,
-      color: 'rgba(255, 255, 255, 0.8)',
-      fontWeight: '500',
-    },
-  });
-
   return (
-    <SafeAreaView style={dynamicStyles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+    <SafeAreaView style={{
+      flex: 1,
+      backgroundColor: colors.background, // Use theme colors instead of ModernTheme
+    }}>
+      <StatusBar barStyle="light-content" backgroundColor={colors.background} />
+      
+      {/* Gradient Background */}
+      <View style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: colors.background,
+      }} />
+      
       <KeyboardAvoidingView 
-        style={dynamicStyles.content}
+        style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <View style={dynamicStyles.header}>
-          <View style={dynamicStyles.logoContainer}>
-            <View style={dynamicStyles.logoCircle}>
-              <Ionicons name="shield-checkmark" size={56} color="#FFFFFF" />
+        <ScrollView 
+          contentContainerStyle={{
+            flexGrow: 1,
+            padding: isSmallDevice ? 20 : 32,
+            justifyContent: 'center',
+          }}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Logo Section */}
+          <View style={{ alignItems: 'center', marginBottom: isSmallDevice ? 40 : 60 }}>
+            <View style={{ 
+              width: isSmallDevice ? 100 : 120, 
+              height: isSmallDevice ? 100 : 120,
+              borderRadius: isSmallDevice ? 50 : 60,
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: isSmallDevice ? 24 : 32,
+              backgroundColor: 'rgba(255, 255, 255, 0.25)',
+              borderWidth: 1,
+              borderColor: 'rgba(255, 255, 255, 0.2)',
+              padding: 20,
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 8 },
+              shadowOpacity: 0.1,
+              shadowRadius: 24,
+              elevation: 12,
+            }}>
+              <Ionicons 
+                name="shield-checkmark" 
+                size={isSmallDevice ? 40 : 50} 
+                color={colors.primary} 
+              />
+            </View>
+            
+            <Text style={{
+              fontSize: isSmallDevice ? 32 : 42,
+              fontWeight: '900',
+              color: colors.text,
+              textAlign: 'center',
+              marginBottom: 8,
+            }}>
+              STADTWACHE
+            </Text>
+            
+            <Text style={{
+              fontSize: isSmallDevice ? 14 : 16,
+              color: colors.textMuted,
+              textAlign: 'center',
+              fontWeight: '500',
+            }}>
+              Moderne Sicherheitszentrale
+            </Text>
+          </View>
+
+          {/* Login Form */}
+          <View style={{ 
+            marginBottom: isSmallDevice ? 24 : 32,
+            backgroundColor: 'rgba(255, 255, 255, 0.25)',
+            borderRadius: 24,
+            borderWidth: 1,
+            borderColor: 'rgba(255, 255, 255, 0.2)',
+            padding: isSmallDevice ? 16 : 24,
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: 8 },
+            shadowOpacity: 0.1,
+            shadowRadius: 24,
+            elevation: 12,
+          }}>
+            <View style={{ marginBottom: 20 }}>
+              <Text style={{
+                fontSize: 14,
+                fontWeight: '600',
+                color: colors.text,
+                marginBottom: 8,
+              }}>
+                E-Mail Adresse
+              </Text>
+              <View style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                borderRadius: 12,
+                borderWidth: 1,
+                borderColor: 'rgba(255, 255, 255, 0.2)',
+              }}>
+                <TextInput
+                  style={{
+                    padding: isSmallDevice ? 14 : 16,
+                    fontSize: 16,
+                    color: colors.text,
+                  }}
+                  value={email}
+                  onChangeText={setEmail}
+                  placeholder="ihre.email@stadtwache.de"
+                  placeholderTextColor={colors.textMuted}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                />
+              </View>
+            </View>
+
+            <View style={{ marginBottom: 24 }}>
+              <Text style={{
+                fontSize: 14,
+                fontWeight: '600',
+                color: colors.text,
+                marginBottom: 8,
+              }}>
+                Passwort
+              </Text>
+              <View style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                borderRadius: 12,
+                borderWidth: 1,
+                borderColor: 'rgba(255, 255, 255, 0.2)',
+              }}>
+                <TextInput
+                  style={{
+                    padding: isSmallDevice ? 14 : 16,
+                    fontSize: 16,
+                    color: colors.text,
+                  }}
+                  value={password}
+                  onChangeText={setPassword}
+                  placeholder="Ihr sicheres Passwort"
+                  placeholderTextColor={colors.textMuted}
+                  secureTextEntry
+                />
+              </View>
+            </View>
+
+            <TouchableOpacity
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: (!email?.trim() || !password?.trim() || loading) ? 'rgba(103, 126, 234, 0.4)' : '#667eea',
+                borderRadius: 28,
+                paddingVertical: 18,
+                paddingHorizontal: 32,
+                marginBottom: 16,
+                shadowColor: '#667eea',
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.3,
+                shadowRadius: 12,
+                elevation: 8,
+                opacity: (!email?.trim() || !password?.trim() || loading) ? 0.6 : 1,
+              }}
+              onPress={handleLogin}
+              disabled={!email?.trim() || !password?.trim() || loading}
+            >
+              {loading ? (
+                <ActivityIndicator color="#ffffff" size="small" />
+              ) : (
+                <Ionicons name="log-in" size={20} color="#ffffff" style={{ marginRight: 8 }} />
+              )}
+              <Text style={{
+                color: '#ffffff',
+                fontSize: 18,
+                fontWeight: '600',
+              }}>
+                {loading ? "Anmeldung läuft..." : "Anmelden"}
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* Info Card */}
+          <View style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.25)',
+            borderRadius: 24,
+            borderWidth: 1,
+            borderColor: 'rgba(255, 255, 255, 0.2)',
+            padding: isSmallDevice ? 16 : 24,
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: 8 },
+            shadowOpacity: 0.1,
+            shadowRadius: 24,
+            elevation: 12,
+          }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Ionicons name="information-circle" size={24} color={colors.accent} style={{ marginRight: 12 }} />
+              <View style={{ flex: 1 }}>
+                <Text style={{
+                  fontSize: 14,
+                  fontWeight: '600',
+                  color: colors.text,
+                  marginBottom: 4,
+                }}>
+                  Sicherheits-Hinweis
+                </Text>
+                <Text style={{
+                  fontSize: 12,
+                  color: colors.textMuted,
+                  lineHeight: 16,
+                }}>
+                  Ihre Daten werden verschlüsselt übertragen
+                </Text>
+              </View>
             </View>
           </View>
-          <Text style={dynamicStyles.title}>{appConfig.app_name}</Text>
-          <Text style={dynamicStyles.subtitle}>{appConfig.organization_name}</Text>
-        </View>
 
-        <View style={dynamicStyles.form}>
-          <View style={dynamicStyles.inputGroup}>
-            <Text style={dynamicStyles.inputLabel}>E-Mail Adresse</Text>
-            <TextInput
-              style={dynamicStyles.input}
-              value={email}
-              onChangeText={setEmail}
-              placeholder="benutzer@stadtwache.de"
-              placeholderTextColor="rgba(255, 255, 255, 0.6)"
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoComplete="email"
-            />
+          {/* Footer */}
+          <View style={{ alignItems: 'center', marginTop: isSmallDevice ? 24 : 32 }}>
+            <Text style={{
+              fontSize: 18,
+              fontWeight: '700',
+              color: colors.text,
+              marginBottom: 4,
+            }}>
+              STADTWACHE ZENTRALE
+            </Text>
+            <Text style={{
+              fontSize: 14,
+              color: colors.success,
+              fontWeight: '600',
+            }}>
+              🟢 Sichere Verbindung aktiv
+            </Text>
           </View>
-
-          <View style={dynamicStyles.inputGroup}>
-            <Text style={dynamicStyles.inputLabel}>Passwort</Text>
-            <TextInput
-              style={dynamicStyles.input}
-              value={password}
-              onChangeText={setPassword}
-              placeholder="Passwort eingeben"
-              placeholderTextColor="rgba(255, 255, 255, 0.6)"
-              secureTextEntry
-            />
-          </View>
-
-          <TouchableOpacity 
-            style={[dynamicStyles.loginButton, loading && dynamicStyles.loginButtonDisabled]}
-            onPress={() => {
-              console.log('🔐 Login-Button geklickt');
-              handleLogin();
-            }}
-            disabled={!email.trim() || !password.trim() || loading}
-          >
-            {loading ? (
-              <ActivityIndicator color={colors.primary} size="small" />
-            ) : (
-              <Ionicons name="log-in" size={24} color={colors.primary} />
-            )}
-            <Text style={dynamicStyles.loginButtonText}>Anmelden</Text>
-          </TouchableOpacity>
-
-
-        </View>
-
-        <View style={dynamicStyles.footer}>
-          <Text style={dynamicStyles.footerText}>Stadtwache Schwelm</Text>
-          <Text style={dynamicStyles.statusText}>🟢 Sichere Verbindung</Text>
-        </View>
-
-
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -748,6 +929,8 @@ const MainApp = ({ appConfig, setAppConfig }) => {
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false); // 🚀 NEUES SETTINGS-MODAL
+  const [showAdminModal, setShowAdminModal] = useState(false); // 🚀 ADMIN-MODAL
   const [showIncidentModal, setShowIncidentModal] = useState(false);
   const [showMapModal, setShowMapModal] = useState(false);
   const [selectedIncident, setSelectedIncident] = useState(null);
@@ -3862,16 +4045,19 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       gap: 8,
     },
     modernHeaderButton: {
-      width: isSmallScreen ? 36 : 40,
-      height: isSmallScreen ? 36 : 40,
-      borderRadius: isSmallScreen ? 18 : 20,
-      justifyContent: 'center',
+      backgroundColor: 'rgba(0, 255, 255, 0.1)',
+      borderWidth: 2,
+      borderColor: '#00FFFF',
+      borderRadius: 10,
+      paddingVertical: 12,
+      paddingHorizontal: 16,
       alignItems: 'center',
-      elevation: 4,
-      shadowColor: '#000000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.25,
-      shadowRadius: 4,
+      justifyContent: 'center',
+      shadowColor: '#00FFFF',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.5,
+      shadowRadius: 10,
+      elevation: 10,
     },
     
     // User Selection Styles
@@ -3982,16 +4168,19 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       gap: 8,
     },
     modernHeaderButton: {
-      width: isSmallScreen ? 36 : 40,
-      height: isSmallScreen ? 36 : 40,
-      borderRadius: isSmallScreen ? 18 : 20,
-      justifyContent: 'center',
+      backgroundColor: 'rgba(0, 255, 255, 0.1)',
+      borderWidth: 2,
+      borderColor: '#00FFFF',
+      borderRadius: 10,
+      paddingVertical: 12,
+      paddingHorizontal: 16,
       alignItems: 'center',
-      elevation: 4,
-      shadowColor: '#000000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.25,
-      shadowRadius: 4,
+      justifyContent: 'center',
+      shadowColor: '#00FFFF',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.5,
+      shadowRadius: 10,
+      elevation: 10,
     },
     userSelectionAvatarImage: {
       width: 40,
@@ -4062,32 +4251,87 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       alignItems: 'center',
       gap: 8,
     },
+    // 🚀 HEADER BUTTONS - DUNKLES GRÜN THEME
     headerButton: {
-      width: 32,
-      height: 32,
-      borderRadius: 16,
-      backgroundColor: 'rgba(255, 255, 255, 0.2)',
-      justifyContent: 'center',
+      backgroundColor: 'rgba(0, 100, 0, 0.1)',
+      borderWidth: 2,
+      borderColor: '#006400', // DUNKLES GRÜN
+      borderRadius: 10,
+      paddingVertical: 12,
+      paddingHorizontal: 16,
       alignItems: 'center',
-    },
-    sosHeaderButton: {
-      backgroundColor: '#FF0000',
-      flexDirection: 'row',
-      paddingHorizontal: 8,
-      width: 60,
-      height: 36,
-      borderRadius: 18,
-      gap: 4,
-      shadowColor: '#FF0000',
-      shadowOffset: { width: 0, height: 2 },
+      justifyContent: 'center',
+      shadowColor: '#006400',
+      shadowOffset: { width: 0, height: 0 },
       shadowOpacity: 0.5,
-      shadowRadius: 4,
-      elevation: 6,
+      shadowRadius: 10,
+      elevation: 10,
+    },
+    modernHeaderButton: {
+      backgroundColor: 'rgba(0, 100, 0, 0.1)',
+      borderWidth: 2,
+      borderColor: '#006400', // DUNKLES GRÜN
+      borderRadius: 10,
+      paddingVertical: 12,
+      paddingHorizontal: 16,
+      alignItems: 'center',
+      justifyContent: 'center',
+      shadowColor: '#006400',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.5,
+      shadowRadius: 10,
+      elevation: 10,
+    },
+    // 🚨 SOS BUTTON - BEÄNGSTIGEND ROT
+    sosHeaderButton: {
+      backgroundColor: 'rgba(255, 51, 51, 0.15)',
+      borderWidth: 3,
+      borderColor: '#FF3333',
+      borderRadius: 12,
+      paddingVertical: 14,
+      paddingHorizontal: 18,
+      alignItems: 'center',
+      justifyContent: 'center',
+      shadowColor: '#FF3333',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.8,
+      shadowRadius: 20,
+      elevation: 20,
     },
     sosButtonText: {
       color: '#FFFFFF',
-      fontSize: 11,
-      fontWeight: 'bold',
+      fontSize: 14,
+      fontWeight: '900',
+      textTransform: 'uppercase',
+      letterSpacing: 2,
+      textShadowColor: '#FF3333',
+      textShadowOffset: { width: 0, height: 0 },
+      textShadowRadius: 10,
+    },
+    sosSendButton: {
+      backgroundColor: 'rgba(255, 51, 51, 0.2)',
+      borderWidth: 3,
+      borderColor: '#FF3333',
+      borderRadius: 12,
+      paddingVertical: 18,
+      paddingHorizontal: 32,
+      alignItems: 'center',
+      justifyContent: 'center',
+      shadowColor: '#FF3333',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.8,
+      shadowRadius: 25,
+      elevation: 25,
+    },
+    sosSendButtonText: {
+      color: '#FFFFFF',
+      fontSize: 18,
+      fontWeight: '900',
+      textTransform: 'uppercase',
+      letterSpacing: 2,
+      textShadowColor: '#FF3333',
+      textShadowOffset: { width: 0, height: 0 },
+      textShadowRadius: 12,
     },
 
     // SOS Modal Styles
@@ -4774,7 +5018,290 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       color: '#FFFFFF',
     },
 
-    // Modern Stats
+    // 🚀 ULTRA-FUTURISTIC CYBER DASHBOARD STYLES - SO MODERN ES IST BEÄNGSTIGEND
+    cyberDashboardContainer: {
+      flex: 1,
+      paddingHorizontal: 16,
+    },
+    
+    // Futuristic Header
+    cyberHeaderContainer: {
+      alignItems: 'center',
+      paddingVertical: 24,
+      marginBottom: 16,
+      position: 'relative',
+    },
+    cyberHeaderTitle: {
+      fontSize: 36,
+      fontWeight: '900',
+      color: '#FFFFFF',
+      textAlign: 'center',
+      letterSpacing: 4,
+      textShadowColor: '#006400', // DUNKLES GRÜN SHADOW
+      textShadowOffset: { width: 0, height: 0 },
+      textShadowRadius: 20,
+      marginBottom: 4,
+    },
+    cyberHeaderSubtitle: {
+      fontSize: 12,
+      color: '#006400', // DUNKLES GRÜN
+      fontWeight: '700',
+      letterSpacing: 3,
+      textTransform: 'uppercase',
+      marginBottom: 16,
+    },
+    cyberStatusBar: {
+      paddingHorizontal: 12,
+      paddingVertical: 4,
+      backgroundColor: 'rgba(0, 255, 65, 0.1)',
+      borderRadius: 20,
+      borderWidth: 1,
+      borderColor: '#00FF41',
+    },
+    cyberStatusText: {
+      fontSize: 10,
+      color: '#00FF41',
+      fontWeight: '800',
+      letterSpacing: 1,
+    },
+
+    // Ultra-Modern Stats Grid
+    cyberStatsGrid: {
+      flexDirection: 'row',
+      gap: 12,
+      marginBottom: 24,
+    },
+    cyberStatCard: {
+      flex: 1,
+      borderRadius: 16,
+      backgroundColor: 'rgba(0, 0, 0, 0.4)',
+      borderWidth: 1,
+      borderColor: 'rgba(255, 255, 255, 0.1)',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.3,
+      shadowRadius: 20,
+      elevation: 12,
+      position: 'relative',
+      overflow: 'hidden',
+      minHeight: 120,
+    },
+    cyberCardDanger: {
+      borderColor: '#FF3333',
+      shadowColor: '#FF3333',
+    },
+    cyberCardPrimary: {
+      borderColor: '#006400', // DUNKLES GRÜN
+      shadowColor: '#006400',
+    },
+    cyberCardSuccess: {
+      borderColor: '#00FF41',
+      shadowColor: '#00FF41',
+    },
+    cyberCardGlow: {
+      position: 'absolute',
+      top: -2,
+      left: -2,
+      right: -2,
+      bottom: -2,
+      borderRadius: 18,
+      opacity: 0.3,
+      backgroundColor: 'transparent',
+    },
+    cyberCardContent: {
+      padding: 16,
+      alignItems: 'center',
+      justifyContent: 'center',
+      zIndex: 1,
+    },
+    cyberIconContainer: {
+      marginBottom: 8,
+    },
+    cyberStatNumber: {
+      fontSize: 28,
+      fontWeight: '900',
+      color: '#FFFFFF',
+      marginBottom: 4,
+      textShadowColor: '#00FFFF',
+      textShadowOffset: { width: 0, height: 0 },
+      textShadowRadius: 10,
+    },
+    cyberStatLabel: {
+      fontSize: 11,
+      color: '#CCCCCC',
+      fontWeight: '800',
+      letterSpacing: 2,
+      textTransform: 'uppercase',
+      marginBottom: 6,
+    },
+    cyberTrendLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    cyberTrendDot: {
+      width: 4,
+      height: 4,
+      borderRadius: 2,
+      marginRight: 6,
+    },
+    cyberTrendText: {
+      fontSize: 9,
+      color: '#888888',
+      fontWeight: '700',
+      letterSpacing: 1,
+    },
+
+    // Ultra-Modern Incident Container
+    cyberIncidentContainer: {
+      backgroundColor: 'rgba(0, 0, 0, 0.3)',
+      borderRadius: 20,
+      borderWidth: 1,
+      borderColor: 'rgba(0, 255, 255, 0.2)',
+      padding: 20,
+      shadowColor: '#00FFFF',
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.2,
+      shadowRadius: 15,
+      elevation: 8,
+    },
+    cyberSectionHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 20,
+    },
+    cyberSectionTitle: {
+      flex: 1,
+      fontSize: 16,
+      fontWeight: '800',
+      color: '#FFFFFF',
+      letterSpacing: 2,
+      textTransform: 'uppercase',
+      marginLeft: 12,
+    },
+    cyberViewAllButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      backgroundColor: 'rgba(0, 255, 255, 0.1)',
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: '#00FFFF',
+    },
+    cyberViewAllText: {
+      fontSize: 10,
+      color: '#00FFFF',
+      fontWeight: '700',
+      letterSpacing: 1,
+      marginRight: 4,
+    },
+
+    // Empty State - Futuristic
+    cyberEmptyState: {
+      alignItems: 'center',
+      paddingVertical: 24,
+    },
+    cyberEmptyIcon: {
+      padding: 20,
+      backgroundColor: 'rgba(0, 255, 65, 0.1)',
+      borderRadius: 40,
+      marginBottom: 16,
+      borderWidth: 2,
+      borderColor: '#00FF41',
+    },
+    cyberEmptyTitle: {
+      fontSize: 18,
+      fontWeight: '800',
+      color: '#00FF41',
+      letterSpacing: 2,
+      marginBottom: 8,
+      textTransform: 'uppercase',
+    },
+    cyberEmptySubtext: {
+      fontSize: 14,
+      color: '#CCCCCC',
+      textAlign: 'center',
+      letterSpacing: 1,
+    },
+
+    // Incident Card - Ultra Futuristic
+    cyberIncidentCard: {
+      backgroundColor: 'rgba(255, 255, 255, 0.02)',
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: 'rgba(255, 255, 255, 0.1)',
+      padding: 16,
+      position: 'relative',
+      overflow: 'hidden',
+    },
+    cyberIncidentGlow: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      borderRadius: 16,
+    },
+    cyberIncidentContent: {
+      zIndex: 1,
+    },
+    cyberIncidentHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    cyberIncidentIcon: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 12,
+      borderWidth: 1,
+    },
+    cyberIncidentInfo: {
+      flex: 1,
+    },
+    cyberIncidentTitle: {
+      fontSize: 15,
+      fontWeight: '700',
+      color: '#FFFFFF',
+      marginBottom: 4,
+      letterSpacing: 0.5,
+    },
+    cyberIncidentTime: {
+      fontSize: 12,
+      color: '#CCCCCC',
+      fontWeight: '600',
+    },
+    cyberPriorityBadge: {
+      paddingHorizontal: 8,
+      paddingVertical: 4,
+      borderRadius: 8,
+      borderWidth: 1,
+      backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    },
+    cyberPriorityText: {
+      fontSize: 9,
+      fontWeight: '800',
+      letterSpacing: 1,
+    },
+    cyberIncidentLocation: {
+      fontSize: 12,
+      color: '#888888',
+      fontWeight: '500',
+      letterSpacing: 0.5,
+    },
+    cyberMoreIncidents: {
+      textAlign: 'center',
+      fontSize: 11,
+      color: '#00FFFF',
+      fontWeight: '700',
+      letterSpacing: 2,
+      marginTop: 16,
+      textTransform: 'uppercase',
+    },
+
+    // Backup: Keep old styles for fallback
     statsContainer: {
       flexDirection: 'row',
       paddingHorizontal: 20,
@@ -8821,6 +9348,108 @@ const MainApp = ({ appConfig, setAppConfig }) => {
       marginTop: 4,
       maxWidth: 70,
     },
+
+    // 🚀 ULTRA-FUTURISTIC BUTTONS - DUNKLES GRÜN THEME
+    primaryButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 18,
+      paddingHorizontal: 32,
+      borderRadius: 12,
+      borderWidth: 2,
+      borderColor: '#006400', // DUNKLES GRÜN
+      backgroundColor: 'rgba(0, 100, 0, 0.1)',
+      minHeight: 56,
+      shadowColor: '#006400',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.6,
+      shadowRadius: 15,
+      elevation: 15,
+    },
+    primaryButtonText: {
+      color: '#FFFFFF',
+      fontSize: 18,
+      fontWeight: '700',
+      textTransform: 'uppercase',
+      letterSpacing: 1.5,
+      textShadowColor: '#006400',
+      textShadowOffset: { width: 0, height: 0 },
+      textShadowRadius: 8,
+    },
+    secondaryButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 16,
+      paddingHorizontal: 28,
+      borderRadius: 12,
+      borderWidth: 2,
+      borderColor: '#FF00FF',
+      backgroundColor: 'rgba(255, 0, 255, 0.1)',
+      minHeight: 52,
+      shadowColor: '#FF00FF',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.5,
+      shadowRadius: 12,
+      elevation: 12,
+    },
+    secondaryButtonText: {
+      color: '#FFFFFF',
+      fontSize: 16,
+      fontWeight: '600',
+      textTransform: 'uppercase',
+      letterSpacing: 1.2,
+    },
+    actionButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 16,
+      paddingHorizontal: 24,
+      borderRadius: 12,
+      borderWidth: 2,
+      borderColor: '#00FF41',
+      backgroundColor: 'rgba(0, 255, 65, 0.1)',
+      minHeight: 52,
+      shadowColor: '#00FF41',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.5,
+      shadowRadius: 12,
+      elevation: 12,
+    },
+    actionButtonText: {
+      color: '#FFFFFF',
+      fontSize: 16,
+      fontWeight: '700',
+      textTransform: 'uppercase',
+      letterSpacing: 1,
+    },
+    // Danger/Delete Buttons - ALARM RED
+    deleteButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 16,
+      paddingHorizontal: 24,
+      borderRadius: 12,
+      borderWidth: 2,
+      borderColor: '#FF3333',
+      backgroundColor: 'rgba(255, 51, 51, 0.1)',
+      minHeight: 52,
+      shadowColor: '#FF3333',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.5,
+      shadowRadius: 12,
+      elevation: 12,
+    },
+    deleteButtonText: {
+      color: '#FFFFFF',
+      fontSize: 16,
+      fontWeight: '700',
+      textTransform: 'uppercase',
+      letterSpacing: 1,
+    },
   });
 
   const renderHomeScreen = () => (
@@ -8831,148 +9460,148 @@ const MainApp = ({ appConfig, setAppConfig }) => {
     >
       {/* Alter Header entfernt - nutzen jetzt den modernen Header oben */}
 
-      {/* Professional Stats Dashboard */}
-      <View style={dynamicStyles.statsContainer}>
-        <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.error }]}
-          onPress={openAllIncidentsModal}
-          activeOpacity={0.7}
-        >
-          <View style={dynamicStyles.statContent}>
-            <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.error + '15' }]}>
-                <Ionicons name="alert-circle" size={24} color={colors.error} />
-              </View>
-              <View style={dynamicStyles.statTrend}>
-                <Ionicons name="trending-up" size={16} color={colors.textMuted} />
-              </View>
-            </View>
-            <Text style={dynamicStyles.statNumber}>{recentIncidents.length}</Text>
-            <Text style={dynamicStyles.statLabel}>Aktuelle Vorfälle</Text>
-            <Text style={dynamicStyles.statSubtext}>+{recentIncidents.filter(i => new Date(i.created_at) > new Date(Date.now() - 24*60*60*1000)).length} heute</Text>
-          </View>
-        </TouchableOpacity>
+      {/* 🚀 ULTRA-FUTURISTIC DASHBOARD - SO MODERN ES IST BEÄNGSTIGEND */}
+      <View style={dynamicStyles.cyberDashboardContainer}>
         
-        <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.primary }]}
-          onPress={() => setActiveTab('team')}
-          activeOpacity={0.7}
-        >
-          <View style={dynamicStyles.statContent}>
-            <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.primary + '15' }]}>
-                <Ionicons name="people" size={24} color={colors.primary} />
+        {/* Ultra-Modern Stats Grid - DIREKT OHNE HEADER */}
+        <View style={dynamicStyles.cyberStatsGrid}>
+          {/* Vorfälle Card - Ultra Futuristic */}
+          <TouchableOpacity 
+            style={[dynamicStyles.cyberStatCard, dynamicStyles.cyberCardDanger]}
+            onPress={openAllIncidentsModal}
+            activeOpacity={0.8}
+          >
+            <View style={dynamicStyles.cyberCardGlow} />
+            <View style={dynamicStyles.cyberCardContent}>
+              <View style={dynamicStyles.cyberIconContainer}>
+                <Ionicons name="warning" size={28} color="#FF3333" />
               </View>
-              <View style={dynamicStyles.statTrend}>
-                <Ionicons name="checkmark-circle" size={16} color={colors.success} />
-              </View>
-            </View>
-            <Text style={dynamicStyles.statNumber}>{Object.values(usersByStatus).flat().length}</Text>
-            <Text style={dynamicStyles.statLabel}>Team Mitglieder</Text>
-            <Text style={dynamicStyles.statSubtext}>{Object.values(usersByStatus).flat().filter(u => u.status === 'Im Dienst').length} im Dienst</Text>
-          </View>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={[dynamicStyles.statCard, { borderLeftColor: colors.success }]}
-          onPress={() => setActiveTab('berichte')}
-          activeOpacity={0.7}
-        >
-          <View style={dynamicStyles.statContent}>
-            <View style={dynamicStyles.statHeader}>
-              <View style={[dynamicStyles.statIconContainer, { backgroundColor: colors.success + '15' }]}>
-                <Ionicons name="document-text" size={24} color={colors.success} />
-              </View>
-              <View style={dynamicStyles.statTrend}>
-                <Ionicons name="time" size={16} color={colors.textMuted} />
+              <Text style={dynamicStyles.cyberStatNumber}>{recentIncidents.length}</Text>
+              <Text style={dynamicStyles.cyberStatLabel}>VORFÄLLE</Text>
+              <View style={dynamicStyles.cyberTrendLine}>
+                <View style={[dynamicStyles.cyberTrendDot, { backgroundColor: '#FF3333' }]} />
+                <Text style={dynamicStyles.cyberTrendText}>
+                  +{recentIncidents.filter(i => new Date(i.created_at) > new Date(Date.now() - 24*60*60*1000)).length} HEUTE
+                </Text>
               </View>
             </View>
-            <Text style={dynamicStyles.statNumber}>{reports.length}</Text>
-            <Text style={dynamicStyles.statLabel}>Berichte Heute</Text>
-            <Text style={dynamicStyles.statSubtext}>{reports.filter(r => r.status === 'submitted').length} eingereicht</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
+          </TouchableOpacity>
+          
+          {/* Team Card - Ultra Futuristic */}
+          <TouchableOpacity 
+            style={[dynamicStyles.cyberStatCard, dynamicStyles.cyberCardPrimary]}
+            onPress={() => setActiveTab('team')}
+            activeOpacity={0.8}
+          >
+            <View style={dynamicStyles.cyberCardGlow} />
+            <View style={dynamicStyles.cyberCardContent}>
+              <View style={dynamicStyles.cyberIconContainer}>
+                <Ionicons name="people" size={28} color="#00FFFF" />
+              </View>
+              <Text style={dynamicStyles.cyberStatNumber}>{Object.values(usersByStatus).flat().length}</Text>
+              <Text style={dynamicStyles.cyberStatLabel}>EINHEITEN</Text>
+              <View style={dynamicStyles.cyberTrendLine}>
+                <View style={[dynamicStyles.cyberTrendDot, { backgroundColor: '#00FF41' }]} />
+                <Text style={dynamicStyles.cyberTrendText}>
+                  {Object.values(usersByStatus).flat().filter(u => u.status === 'Im Dienst').length} AKTIV
+                </Text>
+              </View>
+            </View>
+          </TouchableOpacity>
+          
+          {/* Berichte Card - Ultra Futuristic */}
+          <TouchableOpacity 
+            style={[dynamicStyles.cyberStatCard, dynamicStyles.cyberCardSuccess]}
+            onPress={() => setActiveTab('berichte')}
+            activeOpacity={0.8}
+          >
+            <View style={dynamicStyles.cyberCardGlow} />
+            <View style={dynamicStyles.cyberCardContent}>
+              <View style={dynamicStyles.cyberIconContainer}>
+                <Ionicons name="document-text" size={28} color="#00FF41" />
+              </View>
+              <Text style={dynamicStyles.cyberStatNumber}>{reports.length}</Text>
+              <Text style={dynamicStyles.cyberStatLabel}>BERICHTE</Text>
+              <View style={dynamicStyles.cyberTrendLine}>
+                <View style={[dynamicStyles.cyberTrendDot, { backgroundColor: '#FFD700' }]} />
+                <Text style={dynamicStyles.cyberTrendText}>
+                  {reports.filter(r => r.status === 'submitted').length} NEU
+                </Text>
+              </View>
+            </View>
+          </TouchableOpacity>
+        </View>
 
-      {/* Admin Quick Actions - NUR FÜR ADMINS */}
-      {/* Aktuelle Vorfälle */}
-      <View style={dynamicStyles.card}>
-        <TouchableOpacity 
-          style={dynamicStyles.cardHeader}
-          onPress={openAllIncidentsModal}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="time" size={24} color={colors.primary} />
-          <Text style={dynamicStyles.cardTitle}>Aktuelle Vorfälle</Text>
-          <View style={dynamicStyles.cardHeaderRight}>
-            {recentIncidents.length > 0 && (
-              <View style={[dynamicStyles.statusCount, { backgroundColor: colors.primary }]}>
-                <Text style={dynamicStyles.statusCountText}>{recentIncidents.length}</Text>
+        {/* Ultra-Modern Incident Display */}
+        <View style={dynamicStyles.cyberIncidentContainer}>
+          <View style={dynamicStyles.cyberSectionHeader}>
+            <Ionicons name="flash" size={24} color="#00FFFF" />
+            <Text style={dynamicStyles.cyberSectionTitle}>AKTUELLE BEDROHUNGEN</Text>
+            <TouchableOpacity 
+              onPress={openAllIncidentsModal}
+              style={dynamicStyles.cyberViewAllButton}
+            >
+              <Text style={dynamicStyles.cyberViewAllText}>ALLE ANZEIGEN</Text>
+              <Ionicons name="chevron-forward" size={16} color="#00FFFF" />
+            </TouchableOpacity>
+          </View>
+          
+          {recentIncidents.length === 0 ? (
+            <View style={dynamicStyles.cyberEmptyState}>
+              <View style={dynamicStyles.cyberEmptyIcon}>
+                <Ionicons name="shield-checkmark" size={48} color="#00FF41" />
               </View>
-            )}
-            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-          </View>
-        </TouchableOpacity>
-        
-        {recentIncidents.length === 0 ? (
-          <View style={dynamicStyles.emptyState}>
-            <Ionicons name="shield-checkmark" size={64} color={colors.primary} style={dynamicStyles.emptyIcon} />
-            <Text style={dynamicStyles.emptyText}>Keine aktuellen Vorfälle</Text>
-            <Text style={dynamicStyles.emptySubtext}>
-              Derzeit sind keine Vorfälle gemeldet 🛡️
-            </Text>
-          </View>
-        ) : (
-          <>
-            <Text style={[dynamicStyles.emptySubtext, { marginBottom: 12, textAlign: 'center' }]}>
-              🚨 Neuester Vorfall
-            </Text>
-            
-            {/* Show only the most recent incident */}
-            {recentIncidents.slice(0, 1).map((incident, index) => (
-              <TouchableOpacity 
-                key={incident.id || index} 
-                style={[dynamicStyles.incidentCard, 
-                  { borderLeftColor: getPriorityColor(incident.priority) }
-                ]}
-                onPress={() => {
-                  console.log('🔍 Incident clicked:', incident);
-                  console.log('🔍 Setting selectedIncident and opening 🚨 Vorfall Details modal');
-                  setSelectedIncident(incident);
-                  setShowIncidentDetailModal(true);
-                  console.log('🔍 🚨 Vorfall Details modal should now be visible');
-                }}
-              >
-                <View style={[dynamicStyles.incidentIcon, 
-                  { backgroundColor: getPriorityColor(incident.priority) + '20' }
-                ]}>
-                  <Ionicons name="warning" size={24} color={getPriorityColor(incident.priority)} />
-                </View>
-                <View style={dynamicStyles.incidentContent}>
-                  <Text style={dynamicStyles.incidentTitle}>
-                    {incident.title}
-                  </Text>
-                  <Text style={dynamicStyles.incidentTime}>
-                    🕒 {incident.created_at ? 
-                      new Date(incident.created_at).toLocaleString('de-DE') : 
-                      'Unbekannte Zeit'
-                    }
-                  </Text>
-                  <Text style={[dynamicStyles.incidentTime, { color: colors.textMuted }]}>
-                    📍 {incident.address || incident.location || 'Unbekannter Ort'}
-                  </Text>
-                </View>
-                {/* Karten-Button komplett entfernt */}
-              </TouchableOpacity>
-            ))}
-
-            {recentIncidents.length > 1 && (
-              <Text style={[dynamicStyles.emptySubtext, { textAlign: 'center', marginTop: 8 }]}>
-                ... und {recentIncidents.length - 1} weitere Vorfall{recentIncidents.length - 1 !== 1 ? 'e' : ''}
-              </Text>
-            )}
-          </>
-        )}
+              <Text style={dynamicStyles.cyberEmptyTitle}>ALLE SYSTEME SICHER</Text>
+              <Text style={dynamicStyles.cyberEmptySubtext}>Keine aktiven Bedrohungen erkannt</Text>
+            </View>
+          ) : (
+            <>
+              {(recentIncidents || []).slice(0, 1).map((incident, index) => (
+                <TouchableOpacity 
+                  key={incident.id || index} 
+                  style={dynamicStyles.cyberIncidentCard}
+                  onPress={() => {
+                    setSelectedIncident(incident);
+                    setShowIncidentDetailModal(true);
+                  }}
+                  activeOpacity={0.8}
+                >
+                  <View style={[dynamicStyles.cyberIncidentGlow, { backgroundColor: getPriorityColor(incident.priority) + '20' }]} />
+                  <View style={dynamicStyles.cyberIncidentContent}>
+                    <View style={dynamicStyles.cyberIncidentHeader}>
+                      <View style={[dynamicStyles.cyberIncidentIcon, { backgroundColor: getPriorityColor(incident.priority) + '30' }]}>
+                        <Ionicons name="warning" size={20} color={getPriorityColor(incident.priority)} />
+                      </View>
+                      <View style={dynamicStyles.cyberIncidentInfo}>
+                        <Text style={dynamicStyles.cyberIncidentTitle}>{incident.title}</Text>
+                        <Text style={dynamicStyles.cyberIncidentTime}>
+                          ⚡ {incident.created_at ? 
+                            new Date(incident.created_at).toLocaleString('de-DE') : 
+                            'ZEIT UNBEKANNT'
+                          }
+                        </Text>
+                      </View>
+                      <View style={[dynamicStyles.cyberPriorityBadge, { borderColor: getPriorityColor(incident.priority) }]}>
+                        <Text style={[dynamicStyles.cyberPriorityText, { color: getPriorityColor(incident.priority) }]}>
+                          {incident.priority?.toUpperCase() || 'HOCH'}
+                        </Text>
+                      </View>
+                    </View>
+                    <Text style={dynamicStyles.cyberIncidentLocation}>
+                      📍 {incident.address || incident.location || 'KOORDINATEN VERSCHLÜSSELT'}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              ))}
+              
+              {recentIncidents.length > 1 && (
+                <Text style={dynamicStyles.cyberMoreIncidents}>
+                  +{recentIncidents.length - 1} WEITERE VORFÄLLE • TIPPEN FÜR DETAILS
+                </Text>
+              )}
+            </>
+          )}
+        </View>
       </View>
 
       {/* Bürgerdatenbank Category */}
@@ -9413,7 +10042,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         </View>
 
         <ScrollView style={dynamicStyles.teamList}>
-          {myTeamMembers.map((member) => (
+          {(myTeamMembers || []).map((member) => (
             <View key={member.id} style={dynamicStyles.teamMemberCard}>
               <View style={dynamicStyles.memberInfo}>
                 <View style={dynamicStyles.memberPhotoContainer}>
@@ -10139,6 +10768,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
   const renderDatabaseScreen = () => (
     <View style={dynamicStyles.content}>
+      {/* Vereinfachter Header - OHNE Text und Button */}
       <View style={dynamicStyles.header}>
         <View style={dynamicStyles.modernHeaderContainer}>
           <View style={dynamicStyles.headerIconContainer}>
@@ -10146,16 +10776,9 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           </View>
           <View style={dynamicStyles.headerTextContainer}>
             <Text style={dynamicStyles.modernTitle}>Personendatenbank</Text>
-            <Text style={dynamicStyles.modernSubtitle}>
-              🔍 Gesuchte • ⚠️ Vermisste • ✅ Erledigt
-            </Text>
+            {/* GELÖSCHT: Untertitel mit Emojis */}
           </View>
-          <TouchableOpacity
-            style={[dynamicStyles.headerActionButton, { backgroundColor: colors.primary }]}
-            onPress={createNewPerson}
-          >
-            <Ionicons name="add" size={24} color="#FFFFFF" />
-          </TouchableOpacity>
+          {/* GELÖSCHT: Add-Button aus Header */}
         </View>
       </View>
 
@@ -10236,6 +10859,21 @@ const MainApp = ({ appConfig, setAppConfig }) => {
           ]}>
             ✔️ Erledigt ({personStats.completed_persons || 0})
           </Text>
+        </TouchableOpacity>
+        
+        {/* ➕ ADD-BUTTON NEBEN ERLEDIGT */}
+        <TouchableOpacity
+          style={[dynamicStyles.categoryTab, { 
+            backgroundColor: colors.primary + '20', 
+            borderColor: colors.primary,
+            borderWidth: 2,
+            minWidth: 60,
+            justifyContent: 'center',
+            alignItems: 'center'
+          }]}
+          onPress={createNewPerson}
+        >
+          <Ionicons name="add" size={24} color={colors.primary} />
         </TouchableOpacity>
       </View>
 
@@ -10837,7 +11475,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         <View style={dynamicStyles.shiftModalOverlay}>
-          <View style={[dynamicStyles.shiftModalContainer, { maxHeight: '80%' }]}>
+          <View style={[dynamicStyles.shiftModalContainer, { maxHeight: '95%' }]}>
             {/* Header */}
             <View style={dynamicStyles.shiftModernModalHeader}>
               <View style={[dynamicStyles.shiftModernModalIconContainer, { backgroundColor: colors.primary + '20' }]}>
@@ -11029,63 +11667,6 @@ const MainApp = ({ appConfig, setAppConfig }) => {
               </Text>
             </View>
           </View>
-          
-          <View style={dynamicStyles.modernHeaderActions}>
-            {/* SOS Button */}
-            <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
-              onPress={() => setShowSOSModal(true)}
-            >
-              <Ionicons name="warning" size={24} color="#FFFFFF" />
-            </TouchableOpacity>
-            
-            {/* Theme Toggle */}
-            <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { backgroundColor: isDarkMode ? colors.accent : colors.surface }]}
-              onPress={toggleTheme}
-            >
-              <Ionicons name={isDarkMode ? 'sunny' : 'moon'} size={22} color={isDarkMode ? '#FFFFFF' : colors.text} />
-            </TouchableOpacity>
-            
-            {/* Admin Settings - Nur für Admins */}
-            {user?.role === 'admin' && (
-              <TouchableOpacity 
-                style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.accent }]}
-                onPress={() => setShowAdminDashboardModal(true)}
-              >
-                <Ionicons name="settings" size={22} color="#FFFFFF" />
-              </TouchableOpacity>
-            )}
-            
-            {/* Profil */}
-            <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.secondary }]}
-              onPress={() => setShowProfileModal(true)}
-            >
-              <Ionicons name="person" size={22} color="#FFFFFF" />
-            </TouchableOpacity>
-            
-            {/* Logout */}
-            <TouchableOpacity 
-              style={[dynamicStyles.modernHeaderButton, { backgroundColor: colors.error }]}
-              onPress={() => {
-                Alert.alert(
-                  'Abmelden',
-                  'Möchten Sie sich wirklich abmelden?',
-                  [
-                    { text: 'Abbrechen', style: 'cancel' },
-                    { 
-                      text: 'Abmelden', 
-                      style: 'destructive',
-                      onPress: logout
-                    }
-                  ]
-                );
-              }}
-            >
-              <Ionicons name="log-out" size={22} color="#FFFFFF" />
-            </TouchableOpacity>
-          </View>
         </View>
       </View>
       
@@ -11138,45 +11719,18 @@ const MainApp = ({ appConfig, setAppConfig }) => {
         </TouchableOpacity>
         
         {/* Schichtverwaltung Tab */}
+        {/* 🚀 NEUER ZAHNRAD-TAB FÜR EINSTELLUNGEN */}
         <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'schichten' && dynamicStyles.tabItemActive]}
-          onPress={() => setActiveTab('schichten')}
+          style={[dynamicStyles.tabItem, activeTab === 'settings' && dynamicStyles.tabItemActive]}
+          onPress={() => setShowSettingsModal(true)}
         >
           <Ionicons 
-            name={activeTab === 'schichten' ? 'time' : 'time-outline'} 
+            name={activeTab === 'settings' ? 'settings' : 'settings-outline'} 
             size={24} 
-            color={activeTab === 'schichten' ? '#FFFFFF' : colors.textMuted} 
+            color={activeTab === 'settings' ? '#FFFFFF' : colors.textMuted} 
           />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'schichten' && dynamicStyles.tabLabelActive]}>
-            Schichten
-          </Text>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'database' && dynamicStyles.tabItemActive]}
-          onPress={() => setActiveTab('database')}
-        >
-          <Ionicons 
-            name={activeTab === 'database' ? 'library' : 'library-outline'} 
-            size={24} 
-            color={activeTab === 'database' ? '#FFFFFF' : colors.textMuted} 
-          />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'database' && dynamicStyles.tabLabelActive]}>
-            Datenbank
-          </Text>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={[dynamicStyles.tabItem, activeTab === 'team' && dynamicStyles.tabItemActive]}
-          onPress={() => setActiveTab('team')}
-        >
-          <Ionicons 
-            name={activeTab === 'team' ? 'people' : 'people-outline'} 
-            size={24} 
-            color={activeTab === 'team' ? '#FFFFFF' : colors.textMuted} 
-          />
-          <Text style={[dynamicStyles.tabLabel, activeTab === 'team' && dynamicStyles.tabLabelActive]}>
-            Team
+          <Text style={[dynamicStyles.tabLabel, activeTab === 'settings' && dynamicStyles.tabLabelActive]}>
+            Einstellungen
           </Text>
         </TouchableOpacity>
       </View>
@@ -11363,20 +11917,39 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             
             <View style={dynamicStyles.formGroup}>
               <Text style={dynamicStyles.formLabel}>🔊 Benachrichtigungston</Text>
-              <View style={dynamicStyles.pickerContainer}>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                 {['default', 'siren', 'beep', 'chime'].map(sound => (
                   <TouchableOpacity
                     key={sound}
-                    style={[
-                      dynamicStyles.pickerOption,
-                      profileData.notification_sound === sound && dynamicStyles.pickerOptionActive
-                    ]}
-                    onPress={() => setProfileData({...profileData, notification_sound: sound})}
+                    style={{
+                      backgroundColor: profileData.notification_sound === sound ? colors.primary + '30' : colors.card,
+                      borderWidth: 2,
+                      borderColor: profileData.notification_sound === sound ? colors.primary : colors.border,
+                      borderRadius: 12,
+                      paddingVertical: 12,
+                      paddingHorizontal: 16,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      minWidth: 80,
+                      shadowColor: profileData.notification_sound === sound ? colors.primary : 'transparent',
+                      shadowOffset: { width: 0, height: 0 },
+                      shadowOpacity: 0.3,
+                      shadowRadius: 8,
+                      elevation: profileData.notification_sound === sound ? 8 : 0,
+                    }}
+                    onPress={() => {
+                      setProfileData({...profileData, notification_sound: sound});
+                      // Vibration feedback
+                      if (Platform.OS !== 'web') {
+                        Vibration.vibrate(50);
+                      }
+                    }}
                   >
-                    <Text style={[
-                      dynamicStyles.pickerOptionText,
-                      profileData.notification_sound === sound && dynamicStyles.pickerOptionTextActive
-                    ]}>
+                    <Text style={{
+                      color: profileData.notification_sound === sound ? colors.primary : colors.text,
+                      fontSize: 14,
+                      fontWeight: '600',
+                    }}>
                       {sound === 'default' ? '🔔 Standard' : 
                        sound === 'siren' ? '🚨 Sirene' :
                        sound === 'beep' ? '📱 Piep' : '🎵 Glocke'}
@@ -11388,23 +11961,55 @@ const MainApp = ({ appConfig, setAppConfig }) => {
 
             <View style={dynamicStyles.formGroup}>
               <Text style={dynamicStyles.formLabel}>📳 Vibrationsmuster</Text>
-              <View style={dynamicStyles.pickerContainer}>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                 {['standard', 'intense', 'pulse', 'custom'].map(pattern => (
                   <TouchableOpacity
                     key={pattern}
-                    style={[
-                      dynamicStyles.pickerOption,
-                      profileData.vibration_pattern === pattern && dynamicStyles.pickerOptionActive
-                    ]}
-                    onPress={() => setProfileData({...profileData, vibration_pattern: pattern})}
+                    style={{
+                      backgroundColor: profileData.vibration_pattern === pattern ? colors.secondary + '30' : colors.card,
+                      borderWidth: 2,
+                      borderColor: profileData.vibration_pattern === pattern ? colors.secondary : colors.border,
+                      borderRadius: 12,
+                      paddingVertical: 12,
+                      paddingHorizontal: 16,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      minWidth: 80,
+                      shadowColor: profileData.vibration_pattern === pattern ? colors.secondary : 'transparent',
+                      shadowOffset: { width: 0, height: 0 },
+                      shadowOpacity: 0.3,
+                      shadowRadius: 8,
+                      elevation: profileData.vibration_pattern === pattern ? 8 : 0,
+                    }}
+                    onPress={() => {
+                      setProfileData({...profileData, vibration_pattern: pattern});
+                      // Test vibration pattern
+                      if (Platform.OS !== 'web') {
+                        switch(pattern) {
+                          case 'standard':
+                            Vibration.vibrate(100);
+                            break;
+                          case 'intense':
+                            Vibration.vibrate([200, 100, 200]);
+                            break;
+                          case 'pulse':
+                            Vibration.vibrate([50, 50, 50, 50, 50]);
+                            break;
+                          case 'custom':
+                            Vibration.vibrate([100, 200, 300, 200, 100]);
+                            break;
+                        }
+                      }
+                    }}
                   >
-                    <Text style={[
-                      dynamicStyles.pickerOptionText,
-                      profileData.vibration_pattern === pattern && dynamicStyles.pickerOptionTextActive
-                    ]}>
+                    <Text style={{
+                      color: profileData.vibration_pattern === pattern ? colors.secondary : colors.text,
+                      fontSize: 14,
+                      fontWeight: '600',
+                    }}>
                       {pattern === 'standard' ? '📳 Standard' : 
                        pattern === 'intense' ? '💥 Intensiv' :
-                       pattern === 'pulse' ? '🌊 Puls' : '⚙️ Benutzerdefiniert'}
+                       pattern === 'pulse' ? '🌊 Puls' : '⚙️ Custom'}
                     </Text>
                   </TouchableOpacity>
                 ))}
@@ -11414,23 +12019,75 @@ const MainApp = ({ appConfig, setAppConfig }) => {
             <View style={dynamicStyles.formGroup}>
               <Text style={dynamicStyles.formLabel}>🔋 Akku-schonender Modus</Text>
               <TouchableOpacity
-                style={[
-                  dynamicStyles.toggleButton,
-                  profileData.battery_saver_mode && dynamicStyles.toggleButtonActive
-                ]}
-                onPress={() => setProfileData({...profileData, battery_saver_mode: !profileData.battery_saver_mode})}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  backgroundColor: colors.card,
+                  borderWidth: 2,
+                  borderColor: profileData.battery_saver_mode ? colors.accent : colors.border,
+                  borderRadius: 12,
+                  padding: 16,
+                  shadowColor: profileData.battery_saver_mode ? colors.accent : 'transparent',
+                  shadowOffset: { width: 0, height: 0 },
+                  shadowOpacity: 0.3,
+                  shadowRadius: 8,
+                  elevation: profileData.battery_saver_mode ? 8 : 0,
+                }}
+                onPress={() => {
+                  const newMode = !profileData.battery_saver_mode;
+                  setProfileData({...profileData, battery_saver_mode: newMode});
+                  // Vibration feedback
+                  if (Platform.OS !== 'web') {
+                    Vibration.vibrate(newMode ? [100, 50, 100] : 50);
+                  }
+                  // Show feedback
+                  Alert.alert(
+                    newMode ? '🔋 Akku-Modus aktiviert' : '🔋 Akku-Modus deaktiviert',
+                    newMode ? 'Reduziert Hintergrund-Aktivitäten' : 'Normale Performance wiederhergestellt'
+                  );
+                }}
               >
-                <Ionicons 
-                  name={profileData.battery_saver_mode ? "battery-half" : "battery-full"} 
-                  size={20} 
-                  color={profileData.battery_saver_mode ? colors.warning : colors.success} 
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Ionicons 
+                    name={profileData.battery_saver_mode ? "battery-half" : "battery-full"} 
+                    size={24} 
+                    color={profileData.battery_saver_mode ? colors.accent : colors.text}
+                    style={{ marginRight: 12 }}
+                  />
+                  <View>
+                    <Text style={{
+                      fontSize: 16,
+                      fontWeight: '600',
+                      color: colors.text,
+                      marginBottom: 2,
+                    }}>
+                      Akku-schonender Modus
+                    </Text>
+                    <Text style={{
+                      fontSize: 12,
+                      color: colors.textMuted,
+                    }}>
+                      {profileData.battery_saver_mode ? 'Aktiv - Reduzierte Performance' : 'Deaktiviert - Normale Performance'}
+                    </Text>
+                  </View>
+                </View>
+                
+                <Switch
+                  value={profileData.battery_saver_mode || false}
+                  onValueChange={(value) => {
+                    setProfileData({...profileData, battery_saver_mode: value});
+                    if (Platform.OS !== 'web') {
+                      Vibration.vibrate(value ? [100, 50, 100] : 50);
+                    }
+                  }}
+                  trackColor={{ 
+                    false: colors.textMuted, 
+                    true: colors.accent 
+                  }}
+                  thumbColor={profileData.battery_saver_mode ? colors.accent : '#f4f3f4'}
+                  ios_backgroundColor={colors.textMuted}
                 />
-                <Text style={[
-                  dynamicStyles.toggleButtonText,
-                  profileData.battery_saver_mode && dynamicStyles.toggleButtonTextActive
-                ]}>
-                  {profileData.battery_saver_mode ? '🔋 Aktiviert' : '⚡ Deaktiviert'}
-                </Text>
               </TouchableOpacity>
             </View>
 
@@ -11456,10 +12113,7 @@ const MainApp = ({ appConfig, setAppConfig }) => {
                 ))}
               </View>
             </View>
-
-            {/* Schnellzugriff entfernt wie gewünscht */}
-
-            <View style={{ height: 40 }} />
+            
           </ScrollView>
         </SafeAreaView>
       </Modal>
@@ -16759,6 +17413,510 @@ Beispielinhalt:
         </KeyboardAvoidingView>
       </Modal>
 
+      {/* 🚀 ULTRA-MODERNES SETTINGS MODAL - ZAHNRAD FUNKTIONEN */}
+      <Modal
+        visible={showSettingsModal}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={() => setShowSettingsModal(false)}
+      >
+        <SafeAreaView style={[dynamicStyles.container, { backgroundColor: colors.background }]}>
+          
+          {/* Header */}
+          <View style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: 20,
+            borderBottomWidth: 1,
+            borderBottomColor: colors.border,
+          }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Ionicons name="settings" size={28} color={colors.primary} />
+              <Text style={{
+                fontSize: 24,
+                fontWeight: '800',
+                color: colors.text,
+                marginLeft: 12,
+                textTransform: 'uppercase',
+                letterSpacing: 1,
+              }}>
+                Einstellungen
+              </Text>
+            </View>
+            
+            <TouchableOpacity 
+              onPress={() => setShowSettingsModal(false)}
+              style={{
+                backgroundColor: colors.card,
+                padding: 12,
+                borderRadius: 12,
+                borderWidth: 1,
+                borderColor: colors.border,
+              }}
+            >
+              <Ionicons name="close" size={24} color={colors.text} />
+            </TouchableOpacity>
+          </View>
+
+          <ScrollView style={{ flex: 1, padding: 20 }}>
+            
+            {/* 🚨 NOTFALL-ALARM */}
+            <TouchableOpacity 
+              style={{
+                backgroundColor: 'rgba(255, 51, 51, 0.1)',
+                borderWidth: 2,
+                borderColor: '#FF3333',
+                borderRadius: 16,
+                padding: 20,
+                marginBottom: 20,
+                shadowColor: '#FF3333',
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: 0.5,
+                shadowRadius: 15,
+                elevation: 15,
+              }}
+              onPress={() => {
+                setShowSettingsModal(false);
+                setShowSOSModal(true); // RICHTIG VERLINKT: Öffnet das bestehende SOS-Modal
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{
+                  backgroundColor: 'rgba(255, 51, 51, 0.2)',
+                  padding: 12,
+                  borderRadius: 12,
+                  marginRight: 16,
+                }}>
+                  <Ionicons name="warning" size={32} color="#FF3333" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{
+                    fontSize: 18,
+                    fontWeight: '800',
+                    color: '#FFFFFF',
+                    textTransform: 'uppercase',
+                    letterSpacing: 1,
+                    marginBottom: 4,
+                  }}>
+                    🚨 NOTFALL-ALARM
+                  </Text>
+                  <Text style={{
+                    fontSize: 14,
+                    color: '#CCCCCC',
+                    fontWeight: '500',
+                  }}>
+                    SOS-Signal an alle Einheiten senden
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={24} color="#FF3333" />
+              </View>
+            </TouchableOpacity>
+
+            {/* ⚙️ ADMIN-DASHBOARD */}
+            {user?.role === 'admin' && (
+              <TouchableOpacity 
+                style={{
+                  backgroundColor: 'rgba(0, 100, 0, 0.1)',
+                  borderWidth: 2,
+                  borderColor: '#006400',
+                  borderRadius: 16,
+                  padding: 20,
+                  marginBottom: 20,
+                  shadowColor: '#006400',
+                  shadowOffset: { width: 0, height: 0 },
+                  shadowOpacity: 0.5,
+                  shadowRadius: 15,
+                  elevation: 15,
+                }}
+                onPress={() => {
+                  setShowSettingsModal(false);
+                  setShowAdminDashboardModal(true); // RICHTIG VERLINKT: Öffnet das Admin-Dashboard-Modal
+                }}
+              >
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <View style={{
+                    backgroundColor: 'rgba(0, 100, 0, 0.2)',
+                    padding: 12,
+                    borderRadius: 12,
+                    marginRight: 16,
+                  }}>
+                    <Ionicons name="construct" size={32} color="#006400" />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{
+                      fontSize: 18,
+                      fontWeight: '800',
+                      color: '#FFFFFF',
+                      textTransform: 'uppercase',
+                      letterSpacing: 1,
+                      marginBottom: 4,
+                    }}>
+                      ⚙️ ADMIN-DASHBOARD
+                    </Text>
+                    <Text style={{
+                      fontSize: 14,
+                      color: '#CCCCCC',
+                      fontWeight: '500',
+                    }}>
+                      System-Administration und Verwaltung
+                    </Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={24} color="#006400" />
+                </View>
+              </TouchableOpacity>
+            )}
+
+            {/* 👥 TEAM-VERWALTUNG */}
+            <TouchableOpacity 
+              style={{
+                backgroundColor: 'rgba(0, 255, 65, 0.1)',
+                borderWidth: 2,
+                borderColor: '#00FF41',
+                borderRadius: 16,
+                padding: 20,
+                marginBottom: 20,
+                shadowColor: '#00FF41',
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: 0.5,
+                shadowRadius: 15,
+                elevation: 15,
+              }}
+              onPress={() => {
+                setShowSettingsModal(false);
+                setActiveTab('team'); // RICHTIG VERLINKT: Wechselt zum Team-Tab
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{
+                  backgroundColor: 'rgba(0, 255, 65, 0.2)',
+                  padding: 12,
+                  borderRadius: 12,
+                  marginRight: 16,
+                }}>
+                  <Ionicons name="people" size={32} color="#00FF41" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{
+                    fontSize: 18,
+                    fontWeight: '800',
+                    color: '#FFFFFF',
+                    textTransform: 'uppercase',
+                    letterSpacing: 1,
+                    marginBottom: 4,
+                  }}>
+                    👥 TEAM-VERWALTUNG
+                  </Text>
+                  <Text style={{
+                    fontSize: 14,
+                    color: '#CCCCCC',
+                    fontWeight: '500',
+                  }}>
+                    Team-Status, Mitglieder und Einsätze
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={24} color="#00FF41" />
+              </View>
+            </TouchableOpacity>
+
+            {/* ⏰ SCHICHTEN */}
+            <TouchableOpacity 
+              style={{
+                backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                borderWidth: 2,
+                borderColor: '#FFD700',
+                borderRadius: 16,
+                padding: 20,
+                marginBottom: 20,
+                shadowColor: '#FFD700',
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: 0.5,
+                shadowRadius: 15,
+                elevation: 15,
+              }}
+              onPress={() => {
+                setShowSettingsModal(false);
+                setShowShiftModal(true); // RICHTIG VERLINKT: Öffnet das Schichten-Modal
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{
+                  backgroundColor: 'rgba(255, 215, 0, 0.2)',
+                  padding: 12,
+                  borderRadius: 12,
+                  marginRight: 16,
+                }}>
+                  <Ionicons name="time" size={32} color="#FFD700" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{
+                    fontSize: 18,
+                    fontWeight: '800',
+                    color: '#FFFFFF',
+                    textTransform: 'uppercase',
+                    letterSpacing: 1,
+                    marginBottom: 4,
+                  }}>
+                    ⏰ SCHICHTEN
+                  </Text>
+                  <Text style={{
+                    fontSize: 14,
+                    color: '#CCCCCC',
+                    fontWeight: '500',
+                  }}>
+                    Schichtpläne, Urlaub und Krankmeldungen
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={24} color="#FFD700" />
+              </View>
+            </TouchableOpacity>
+
+            {/* 📚 DATENBANK */}
+            <TouchableOpacity 
+              style={{
+                backgroundColor: 'rgba(138, 43, 226, 0.1)',
+                borderWidth: 2,
+                borderColor: '#8A2BE2',
+                borderRadius: 16,
+                padding: 20,
+                marginBottom: 20,
+                shadowColor: '#8A2BE2',
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: 0.5,
+                shadowRadius: 15,
+                elevation: 15,
+              }}
+              onPress={() => {
+                setShowSettingsModal(false);
+                setActiveTab('database'); // RICHTIG VERLINKT: Wechselt zur Datenbank
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{
+                  backgroundColor: 'rgba(138, 43, 226, 0.2)',
+                  padding: 12,
+                  borderRadius: 12,
+                  marginRight: 16,
+                }}>
+                  <Ionicons name="library" size={32} color="#8A2BE2" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{
+                    fontSize: 18,
+                    fontWeight: '800',
+                    color: '#FFFFFF',
+                    textTransform: 'uppercase',
+                    letterSpacing: 1,
+                    marginBottom: 4,
+                  }}>
+                    📚 DATENBANK
+                  </Text>
+                  <Text style={{
+                    fontSize: 14,
+                    color: '#CCCCCC',
+                    fontWeight: '500',
+                  }}>
+                    Personen, Vermisste und Gesuchte verwalten
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={24} color="#8A2BE2" />
+              </View>
+            </TouchableOpacity>
+
+            {/* 👤 PROFIL BEARBEITEN */}
+            <TouchableOpacity 
+              style={{
+                backgroundColor: 'rgba(255, 0, 255, 0.1)',
+                borderWidth: 2,
+                borderColor: '#FF00FF',
+                borderRadius: 16,
+                padding: 20,
+                marginBottom: 20,
+                shadowColor: '#FF00FF',
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: 0.5,
+                shadowRadius: 15,
+                elevation: 15,
+              }}
+              onPress={() => {
+                setShowSettingsModal(false);
+                setShowProfileModal(true);
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{
+                  backgroundColor: 'rgba(255, 0, 255, 0.2)',
+                  padding: 12,
+                  borderRadius: 12,
+                  marginRight: 16,
+                }}>
+                  <Ionicons name="person" size={32} color="#FF00FF" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{
+                    fontSize: 18,
+                    fontWeight: '800',
+                    color: '#FFFFFF',
+                    textTransform: 'uppercase',
+                    letterSpacing: 1,
+                    marginBottom: 4,
+                  }}>
+                    👤 PROFIL BEARBEITEN
+                  </Text>
+                  <Text style={{
+                    fontSize: 14,
+                    color: '#CCCCCC',
+                    fontWeight: '500',
+                  }}>
+                    {user?.username} • {user?.role}
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={24} color="#FF00FF" />
+              </View>
+            </TouchableOpacity>
+
+            {/* 🚪 LOGOUT */}
+            <TouchableOpacity 
+              style={{
+                backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                borderWidth: 2,
+                borderColor: '#FFD700',
+                borderRadius: 16,
+                padding: 20,
+                marginBottom: 40,
+                shadowColor: '#FFD700',
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: 0.5,
+                shadowRadius: 15,
+                elevation: 15,
+              }}
+              onPress={() => {
+                Alert.alert(
+                  '🚪 Abmelden',
+                  'Möchten Sie sich wirklich abmelden?',
+                  [
+                    { text: 'Abbrechen', style: 'cancel' },
+                    { 
+                      text: 'Abmelden', 
+                      style: 'destructive',
+                      onPress: () => {
+                        setShowSettingsModal(false);
+                        logout();
+                      }
+                    }
+                  ]
+                );
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{
+                  backgroundColor: 'rgba(255, 215, 0, 0.2)',
+                  padding: 12,
+                  borderRadius: 12,
+                  marginRight: 16,
+                }}>
+                  <Ionicons name="log-out" size={32} color="#FFD700" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{
+                    fontSize: 18,
+                    fontWeight: '800',
+                    color: '#FFFFFF',
+                    textTransform: 'uppercase',
+                    letterSpacing: 1,
+                    marginBottom: 4,
+                  }}>
+                    🚪 ABMELDEN
+                  </Text>
+                  <Text style={{
+                    fontSize: 14,
+                    color: '#CCCCCC',
+                    fontWeight: '500',
+                  }}>
+                    Sitzung beenden und zur Anmeldung zurückkehren
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={24} color="#FFD700" />
+              </View>
+            </TouchableOpacity>
+
+            {/* System Info */}
+            <View style={{
+              backgroundColor: colors.card,
+              borderRadius: 12,
+              padding: 16,
+              borderWidth: 1,
+              borderColor: colors.border,
+            }}>
+              <Text style={{
+                fontSize: 14,
+                color: colors.textMuted,
+                textAlign: 'center',
+                fontWeight: '500',
+              }}>
+                🔒 STADTWACHE SYSTEM v3.0{'\n'}
+                Sichere Verbindung • Verschlüsselte Übertragung
+              </Text>
+            </View>
+
+          </ScrollView>
+        </SafeAreaView>
+      </Modal>
+
+      {/* ⏰ SCHICHTEN-MODAL - NEU ERSTELLT */}
+      <Modal
+        visible={showShiftModal}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={() => setShowShiftModal(false)}
+      >
+        <SafeAreaView style={[dynamicStyles.container, { backgroundColor: colors.background }]}>
+          
+          {/* Header */}
+          <View style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: 20,
+            borderBottomWidth: 1,
+            borderBottomColor: colors.border,
+          }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Ionicons name="time" size={28} color="#FFD700" />
+              <Text style={{
+                fontSize: 24,
+                fontWeight: '800',
+                color: colors.text,
+                marginLeft: 12,
+                textTransform: 'uppercase',
+                letterSpacing: 1,
+              }}>
+                ⏰ Schichten
+              </Text>
+            </View>
+            
+            <TouchableOpacity 
+              onPress={() => setShowShiftModal(false)}
+              style={{
+                backgroundColor: colors.card,
+                padding: 12,
+                borderRadius: 12,
+                borderWidth: 1,
+                borderColor: colors.border,
+              }}
+            >
+              <Ionicons name="close" size={24} color={colors.text} />
+            </TouchableOpacity>
+          </View>
+
+          {/* Schichten Content - Verwende den bestehenden Screen */}
+          <View style={{ flex: 1 }}>
+            {renderShiftManagementScreen()}
+          </View>
+          
+        </SafeAreaView>
+      </Modal>
+
     </SafeAreaView>
   );
 };
@@ -16876,4 +18034,5 @@ const AppContent = ({ appConfig, setAppConfig }) => {
     <LoginScreen appConfig={appConfig} />
   );
 };
+
 
